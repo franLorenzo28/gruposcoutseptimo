@@ -1,0 +1,97 @@
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scrollbar-color: var(--color-muted) var(--color-paper);
+}
+
+.ng-home {
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-body);
+}
+
+.ng-home *,
+.ng-home *::before,
+.ng-home *::after {
+  box-sizing: border-box;
+}
+
+.ng-home :where(h1, h2, h3, h4) {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-synthesis: none;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.08;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.ng-home :where(p) {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.ng-home :where(img, video) {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.ng-home :where(a, button, [role="button"]) {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--dur-short);
+  transition-timing-function: var(--ease-out);
+}
+
+.ng-home ::selection {
+  background: var(--scout-yellow);
+  color: var(--color-ink);
+}
+
+.ng-home :where(a, button, [role="button"]):focus-visible,
+.ng-nav :where(a, button):focus-visible,
+.ng-footer :where(a, button):focus-visible {
+  outline: 2px solid var(--scout-yellow);
+  outline-offset: 3px;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+    --gap-columns: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-home *,
+  .ng-home *::before,
+  .ng-home *::after,
+  .ng-nav *,
+  .ng-nav *::before,
+  .ng-nav *::after,
+  .ng-footer *,
+  .ng-footer *::before,
+  .ng-footer *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -48,12 +48,12 @@ export function OptimizedImage({
 
   return (
     <div 
-      className={cn("relative overflow-hidden bg-muted", className)}
+      className={cn("relative overflow-clip bg-muted", className)}
       style={aspectRatio ? { aspectRatio } : undefined}
     >
       {/* Skeleton mientras carga */}
       {!isLoaded && (
-        <div className="absolute inset-0 animate-pulse bg-muted/40" />
+        <div className="absolute inset-0 motion-safe:animate-pulse motion-reduce:animate-none bg-muted/40" />
       )}
       
       <picture>

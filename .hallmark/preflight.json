@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-11",
+  "brandTruth": [
+    {
+      "source": "user prompt",
+      "preserved": "Scout website; red, yellow and black as the primary colors; responsive and modern direction."
+    },
+    {
+      "source": "src/styles/global.css:26,54-56,147",
+      "preserved": "Existing project red, yellow and black brand tokens and DM Sans body face."
+    }
+  ],
+  "preserved": [
+    {
+      "source": "src/lib/optimized-images.ts:6-18",
+      "detail": "Existing optimized group, troop, community and emblem photographs. The home hero uses the real group photo."
+    },
+    {
+      "source": "src/components/sections/SobreElGrupo.tsx:52-98,128-145",
+      "detail": "Existing unit descriptions and group figures retained without new claims. Confirm figures remain current before publication."
+    },
+    {
+      "source": "src/components/layout/NavegacionPrincipal.tsx:60-88,112-310",
+      "detail": "Existing public routes, language selector, theme toggle, sign-in and internal-platform destinations retained."
+    },
+    {
+      "source": "src/components/layout/PieDePagina.tsx:83-214",
+      "detail": "Existing unit links, address, contact and social destinations retained."
+    }
+  ],
+  "introduced": [
+    {
+      "source": "src/styles/nueva-gui/tokens.css:1-85",
+      "detail": "Responsive type and spacing scales, scout red/yellow/charcoal colors, warm paper, Fraunces display and DM Sans body tokens."
+    },
+    {
+      "source": "src/styles/nueva-gui/base.css:1-90",
+      "detail": "Scoped base styles, visible keyboard focus, clipping and reduced-motion behavior."
+    },
+    {
+      "source": "src/styles/nueva-gui.css:1-1052",
+      "detail": "Dark masthead and mobile navigation, photo-led home hero, editorial home sections, footer and responsive breakpoints."
+    },
+    {
+      "source": "src/components/sections/HeroInicio.tsx:10-42",
+      "detail": "Real-photo hero with visit and unit actions."
+    },
+    {
+      "source": "src/components/OptimizedImage.tsx:1-171",
+      "detail": "Image clipping and reduced-motion-safe loading pulse."
+    }
+  ],
+  "absent": [
+    "No stock-library or AI-generated scout imagery was added.",
+    "No new testimonials, figures, routes or authentication behavior were introduced."
+  ],
+  "visualReview": {
+    "method": "Playwright screenshots reviewed after page assets and headline loaded.",
+    "screenshots": [
+      ".hallmark/shots/hero-desktop.png (1440x900)",
+      ".hallmark/shots/hero-mobile.png (390x844)",
+      ".hallmark/shots/hero-narrow.png (320x700)",
+      ".hallmark/shots/historia-desktop.png (1440x900)",
+      ".hallmark/shots/movimiento-desktop.png (1440x900)",
+      ".hallmark/shots/tropa-desktop.png (1440x900)",
+      ".hallmark/shots/contacto-desktop.png (1440x900)"
+    ],
+    "hallmarkRender": "Unavailable because puppeteer-core is not installed; Playwright was already available in the project."
+  },
+  "routeAudit": {
+    "reviewed": ["/historia", "/movimiento-scout", "/unidades/tropa", "/contacto"],
+    "status": "Rendered for diagnosis only; page-specific redesigns remain pending.",
+    "handoff": "Improve text contrast over the history hero photo; preserve its timeline, figures and links. Preserve all contact form fields and submission logic."
+  },
+  "currentScope": "First implementation tranche: public navigation, footer and home page. Other public routes and the internal platform remain pending in progreso_nuevaGUI.md."
+}

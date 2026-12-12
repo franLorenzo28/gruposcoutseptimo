@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "theme": "Brand (by request)",
+  "shape": "Photographic field journal",
+  "axes": "warm light neutral paper / Fraunces display / scout red with yellow and dark charcoal",
+  "hero": "full-bleed real group photograph with visit and units actions",
+  "nav": "dark masthead, desktop links and responsive mobile sheet",
+  "footer": "contact colophon with current route links",
+  "imagery": "optimized real scout photography from src/assets",
+  "photos": [],
+  "entry": "The hero invites a first visit and links to the scout units",
+  "fingerprint": "real group photo, Fraunces headline, dark masthead, scout red and yellow",
+  "sections": [
+   "Hero photo",
+   "About the group",
+   "Community facts",
+   "Units",
+   "Scout values",
+   "Contact footer"
+  ],
+  "signature": "The Group Scout Séptimo community photo from its own archive",
+  "waived": [],
+  "prompt": "A completely new responsive modern scout interface with scout red, yellow and black; the public homepage is the first implementation tranche.",
+  "date": "2026-12-12"
+ }
+]

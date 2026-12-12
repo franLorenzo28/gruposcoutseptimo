@@ -1,0 +1,1052 @@
+/* Hallmark · shape: photographic field journal · genre: playful · theme: Brand (by request) · redesign: full · job: join · idea: the real community leads like a page from its field journal · vibe: cercana, scout, gráfica, aventurera, abierta · paper: warm light neutral · accent: scout red · display: Fraunces · body: DM Sans · hero: full-bleed community photo · nav: dark masthead · footer: contact colophon · signature: the group photo from its own archive */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, the existing home sections keep useful content while their card-heavy structure is flattened into a quieter editorial rhythm */
+@import "./nueva-gui/tokens.css";
+@import "./nueva-gui/base.css";
+
+.public-app-shell {
+  background-color: var(--color-paper);
+}
+
+.ng-home :where(a, button):active,
+.ng-nav :where(a, button):active,
+.ng-footer :where(a, button):active {
+  transform: translateY(1px);
+}
+
+.ng-home :where(button:disabled),
+.ng-nav :where(button:disabled),
+.ng-footer :where(button:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ng-nav {
+  width: 100%;
+  border: 0;
+  border-bottom: 3px solid var(--scout-red);
+  border-radius: 0;
+  background-color: var(--scout-black);
+  color: var(--color-accent-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  transition-property: background-color, border-color;
+  transition-duration: var(--dur-short);
+  transition-timing-function: var(--ease-out);
+}
+
+.ng-nav-scrolled {
+  border-color: var(--scout-yellow);
+  background-color: var(--scout-black);
+  box-shadow: none;
+}
+
+.ng-nav-inner {
+  width: 100%;
+  max-width: 1520px;
+  height: 76px !important;
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-md), 3vw, var(--space-2xl)) !important;
+}
+
+.ng-nav-brand {
+  color: var(--color-accent-ink) !important;
+  gap: var(--space-sm);
+}
+
+.ng-nav-mark {
+  border: 1px solid var(--scout-yellow) !important;
+  border-radius: 2px !important;
+  background-color: var(--scout-yellow) !important;
+  box-shadow: none !important;
+}
+
+.ng-nav-logo {
+  width: 40px;
+  height: 40px;
+  transition: none;
+}
+
+.ng-nav-name {
+  color: var(--color-accent-ink) !important;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.ng-nav-place {
+  color: var(--scout-yellow) !important;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ng-nav-links-track {
+  gap: var(--space-2xs);
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.ng-nav-link {
+  min-height: 44px;
+  border-radius: 0 !important;
+  color: var(--color-text-on-dark) !important;
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--dur-short);
+}
+
+.ng-nav-link:hover,
+.ng-nav-link[aria-expanded="true"] {
+  color: var(--scout-yellow) !important;
+  background: var(--color-control-on-dark-faint) !important;
+}
+
+.ng-nav-link[aria-current="page"] {
+  color: var(--scout-yellow) !important;
+  background: transparent !important;
+}
+
+.ng-nav-link[aria-current="page"] > span:last-child[aria-hidden="true"] {
+  height: 2px;
+  border-radius: 0;
+  background: var(--scout-yellow);
+}
+
+.ng-explore-menu {
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 2px !important;
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+  box-shadow: none !important;
+}
+
+.ng-explore-label {
+  color: var(--color-muted) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.ng-explore-link {
+  border-radius: 0 !important;
+  color: var(--color-ink) !important;
+}
+
+.ng-explore-link:hover {
+  background: var(--color-paper-2) !important;
+  color: var(--scout-red) !important;
+}
+
+.ng-nav-actions > button,
+.ng-nav-actions > a,
+.ng-nav-actions > span,
+.ng-nav-mobile-actions > span,
+.ng-nav-mobile-actions > button {
+  border-radius: 2px !important;
+}
+
+.ng-nav-theme-toggle {
+  border: 1px solid var(--color-control-on-dark-edge);
+  background: transparent;
+}
+
+.ng-nav-theme-toggle button,
+.ng-nav-menu-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-control-on-dark-edge) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  color: var(--color-accent-ink) !important;
+}
+
+.ng-nav-theme-toggle button:hover,
+.ng-nav-menu-button:hover {
+  border-color: var(--scout-yellow) !important;
+  color: var(--scout-yellow) !important;
+}
+
+.ng-nav-actions > button,
+.ng-nav-actions > a,
+.ng-nav-mobile-actions > button {
+  color: var(--color-accent-ink) !important;
+}
+
+.ng-nav-actions > button:not(.bg-primary),
+.ng-nav-actions > a:not(.bg-primary),
+.ng-nav-actions > span:not(.ng-nav-theme-toggle) button,
+.ng-nav-mobile-actions > span:not(.ng-nav-theme-toggle) button,
+.ng-nav-mobile-actions > button:not(.bg-primary) {
+  border: 1px solid var(--color-control-on-dark-edge) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--color-accent-ink) !important;
+}
+
+.ng-nav-mobile-actions > button[data-no-translate] {
+  min-width: 76px;
+  flex-shrink: 0;
+}
+
+.ng-nav-actions > button:hover,
+.ng-nav-actions > a:hover,
+.ng-nav-mobile-actions > button:hover {
+  background-color: var(--color-control-on-dark) !important;
+  color: var(--scout-yellow) !important;
+}
+
+.ng-nav-actions .bg-primary,
+.ng-nav-mobile-actions .bg-primary {
+  border: 1px solid var(--scout-yellow) !important;
+  background: var(--scout-yellow) !important;
+  color: var(--color-yellow-ink) !important;
+  box-shadow: none !important;
+}
+
+.ng-nav-actions .bg-primary:hover,
+.ng-nav-mobile-actions .bg-primary:hover {
+  border-color: var(--color-accent-ink) !important;
+  background: var(--color-accent-ink) !important;
+  color: var(--color-yellow-ink) !important;
+}
+
+.ng-nav-actions > span,
+.ng-nav-mobile-actions > span {
+  border-color: var(--color-rule-on-dark-soft) !important;
+  background: transparent !important;
+}
+
+.ng-mobile-panel {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+}
+
+.ng-mobile-panel__head {
+  background: var(--scout-black) !important;
+  color: var(--color-accent-ink) !important;
+}
+
+.ng-mobile-panel__title,
+.ng-mobile-panel__head h2,
+.ng-mobile-panel__head [data-slot="dialog-title"] {
+  color: var(--color-accent-ink) !important;
+}
+
+.ng-mobile-panel__description,
+.ng-mobile-panel__head p,
+.ng-mobile-panel__head [data-slot="dialog-description"] {
+  color: var(--color-text-on-dark-muted) !important;
+}
+
+.ng-mobile-panel__links {
+  background: var(--color-paper);
+}
+
+.ng-mobile-panel__links section > p {
+  color: var(--color-muted) !important;
+  font-size: 13px !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.ng-mobile-link {
+  border-radius: 2px !important;
+  color: var(--color-ink) !important;
+  background: transparent !important;
+}
+
+.ng-mobile-link:hover,
+.ng-mobile-link[aria-current="page"] {
+  border-color: var(--scout-red) !important;
+  background: var(--color-paper-2) !important;
+  color: var(--scout-red) !important;
+}
+
+.ng-mobile-panel__foot {
+  border-color: var(--color-rule) !important;
+  background: var(--color-paper) !important;
+}
+
+.ng-hero {
+  --hero-gutter: clamp(var(--space-lg), 9vw, var(--space-4xl));
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(42rem, calc(100svh - 76px), 62rem);
+  align-items: center;
+  overflow: clip;
+  background: var(--scout-black);
+  color: var(--color-accent-ink);
+}
+
+.ng-hero::after {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: min(34vw, 440px);
+  height: 6px;
+  background: var(--scout-yellow);
+  content: "";
+}
+
+.ng-hero__media,
+.ng-hero__scrim {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.ng-hero__image,
+.ng-hero__image > picture,
+.ng-hero__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ng-hero__image img {
+  object-fit: cover;
+  object-position: center 47%;
+}
+
+.ng-hero__scrim {
+  z-index: -1;
+  background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim-soft) 56%, var(--color-scrim-faint) 100%);
+}
+
+.ng-hero__content {
+  width: min(calc(100% - var(--hero-gutter) * 2), 1420px);
+  margin-inline: auto;
+  padding-block: clamp(var(--space-2xl), 12vh, var(--space-4xl)) var(--space-3xl);
+  animation: ng-hero-enter var(--dur-long) var(--ease-out) both;
+}
+
+.ng-hero__place {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: clamp(var(--space-lg), 3vw, var(--space-xl));
+  color: var(--scout-yellow);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ng-hero__place svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ng-hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  color: var(--color-accent-ink);
+  font-size: clamp(3.25rem, 7.1vw, 7.1rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.ng-hero__lead {
+  max-width: 52ch;
+  margin-top: var(--space-lg);
+  color: var(--color-text-on-photo);
+  font-size: clamp(1rem, 0.6vw + 0.9rem, 1.25rem);
+  line-height: 1.55;
+}
+
+.ng-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  margin-top: var(--space-2xl);
+}
+
+.ng-action {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ng-action svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.ng-action:hover svg {
+  transform: translateX(3px);
+}
+
+.ng-action--primary {
+  border: 1px solid var(--scout-red);
+  background: var(--scout-red);
+  color: var(--color-accent-ink);
+}
+
+.ng-action--primary:hover {
+  border-color: var(--scout-red-deep);
+  background: var(--scout-red-deep);
+  color: var(--color-accent-ink);
+}
+
+.ng-action:active {
+  transform: translateY(1px);
+}
+
+.ng-action--secondary {
+  border-bottom: 1px solid var(--color-rule-on-photo);
+  color: var(--color-accent-ink);
+  padding-inline: 0;
+}
+
+.ng-action--secondary:hover {
+  border-color: var(--scout-yellow);
+  color: var(--scout-yellow);
+}
+
+.ng-hero__since {
+  margin-top: var(--space-xl);
+  color: var(--color-text-on-photo-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ng-hero__scroll {
+  position: absolute;
+  right: clamp(var(--space-lg), 4.5vw, var(--space-2xl));
+  bottom: var(--space-lg);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ng-hero__scroll svg {
+  width: 18px;
+  height: 18px;
+  color: var(--scout-yellow);
+}
+
+@keyframes ng-hero-enter {
+  from { opacity: 0.65; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ng-story,
+.ng-units {
+  background: var(--color-paper) !important;
+  backdrop-filter: none !important;
+}
+
+.ng-story {
+  padding-block: clamp(var(--space-3xl), 10vw, var(--space-4xl));
+}
+
+.ng-story > .pointer-events-none {
+  display: none;
+}
+
+.ng-story__layout {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(var(--space-xl), 6vw, var(--space-3xl)) !important;
+}
+
+.ng-story__copy {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.ng-story__copy h2 {
+  max-width: 13ch;
+  margin-bottom: var(--space-lg) !important;
+  background: none !important;
+  color: var(--color-ink) !important;
+  font-size: clamp(2.35rem, 4.5vw, 4.8rem) !important;
+  line-height: 1.02;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.ng-story__copy p {
+  max-width: 58ch;
+  color: var(--color-ink-2) !important;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.ng-story__copy p + p {
+  margin-top: var(--space-sm);
+}
+
+.ng-story__copy p:last-of-type {
+  color: var(--scout-red) !important;
+  font-weight: 700;
+}
+
+.ng-story__copy .pt-6 {
+  padding-top: var(--space-lg);
+}
+
+.ng-story__copy .pt-6 a {
+  min-height: 48px;
+  border: 1px solid var(--color-rule);
+  border-radius: 0 !important;
+  background: transparent;
+  color: var(--color-ink) !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+
+.ng-story__copy .pt-6 a:hover {
+  border-color: var(--scout-red);
+  color: var(--scout-red) !important;
+}
+
+.ng-story__layout > :last-child > .grid {
+  gap: var(--space-sm);
+}
+
+.ng-story__layout .rounded-3xl {
+  border-radius: 2px !important;
+}
+
+.ng-story__photo-frame {
+  overflow: clip;
+  border: 1px solid var(--color-rule);
+}
+
+.ng-story__photo {
+  width: 100%;
+}
+
+.ng-story__layout .shadow-2xl,
+.ng-story__layout .shadow-lg {
+  box-shadow: none !important;
+}
+
+.ng-story__layout .border-border\/70 {
+  border-color: var(--color-rule) !important;
+}
+
+.ng-story__fact {
+  border: 0;
+  border-top: 2px solid var(--scout-red);
+  background: var(--color-paper-2) !important;
+  padding: var(--space-lg) !important;
+  backdrop-filter: none !important;
+}
+
+.ng-story__fact svg {
+  color: var(--scout-red);
+}
+
+.ng-story__fact p {
+  color: var(--color-ink-2) !important;
+}
+
+.ng-community {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  background: var(--scout-black);
+}
+
+.ng-community > .absolute {
+  inset: 0;
+}
+
+.ng-community > .absolute > div:last-child {
+  background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim-soft) 58%, var(--color-scrim-clear) 100%);
+}
+
+.ng-community h2 {
+  max-width: 18ch;
+  color: var(--color-accent-ink) !important;
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  line-height: 1.03;
+}
+
+.ng-community p {
+  max-width: 54ch;
+  color: var(--color-text-on-photo-soft) !important;
+  font-size: 17px;
+}
+
+.ng-community .ng-community-action {
+  min-height: 48px;
+  border: 1px solid var(--color-rule-on-photo) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--color-accent-ink) !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+
+.ng-community .ng-community-action:hover {
+  border-color: var(--scout-yellow) !important;
+  background: var(--color-control-on-dark) !important;
+  color: var(--scout-yellow) !important;
+}
+
+.ng-highlights {
+  padding-block: clamp(var(--space-xl), 7vw, var(--space-3xl)) !important;
+  background: var(--scout-black) !important;
+}
+
+.ng-highlights > div > div {
+  max-width: 1320px;
+  gap: 0 !important;
+}
+
+.ng-highlights .group {
+  border: 0;
+  border-top: 1px solid var(--color-rule-on-dark);
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: var(--space-lg) var(--space-lg) var(--space-md) 0 !important;
+  box-shadow: none !important;
+}
+
+.ng-stat {
+  padding: var(--space-lg) var(--space-lg) var(--space-md) 0 !important;
+}
+
+.ng-highlights .group:hover {
+  transform: none;
+}
+
+.ng-highlights .group > p:first-child {
+  color: var(--scout-yellow) !important;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 4rem) !important;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ng-highlights .group > p:nth-child(2) {
+  margin-top: var(--space-xs);
+  color: var(--color-accent-ink) !important;
+  font-size: 15px !important;
+  font-weight: 700;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+.ng-highlights .group > p:nth-child(3) {
+  margin-top: var(--space-xs);
+  color: var(--color-text-on-dark-soft) !important;
+  font-size: 14px;
+}
+
+.ng-units {
+  padding-block: clamp(var(--space-3xl), 10vw, var(--space-4xl));
+}
+
+.ng-units .max-w-7xl > .text-center {
+  max-width: 1320px;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.ng-units h2,
+.ng-units h3 {
+  color: var(--color-ink) !important;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+}
+
+.ng-units .max-w-7xl > .text-center p {
+  max-width: 56ch;
+  margin-inline: 0;
+  color: var(--color-muted) !important;
+  font-size: 17px;
+}
+
+.ng-units .grid.grid-cols-2 {
+  gap: 0 !important;
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.ng-units .grid.grid-cols-2 > .contents {
+  display: block;
+}
+
+.ng-units a:has(> div) {
+  height: 100%;
+  text-decoration: none;
+}
+
+.ng-units a > div {
+  height: 100%;
+  min-height: 210px;
+  border: 0 !important;
+  border-right: 1px solid var(--color-rule) !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--color-ink) !important;
+  box-shadow: none !important;
+  transition-property: background-color, color;
+}
+
+.ng-unit-card {
+  min-height: 210px;
+  border: 0 !important;
+  border-right: 1px solid var(--color-rule) !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition-property: background-color;
+}
+
+.ng-unit-card:hover {
+  background: var(--color-paper-2) !important;
+}
+
+.ng-units a:hover > div,
+.ng-units a:focus-visible > div {
+  background: var(--color-paper-2) !important;
+}
+
+.ng-units a > div > div {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.ng-unit-card__body {
+  min-height: 210px;
+  padding: var(--space-lg) !important;
+}
+
+.ng-units a h3 {
+  color: var(--color-ink) !important;
+  font-size: clamp(1.35rem, 2vw, 1.8rem) !important;
+}
+
+.ng-units a p {
+  color: var(--color-muted) !important;
+  font-size: 14px;
+}
+
+.ng-units a span:last-child {
+  color: var(--scout-red) !important;
+}
+
+.ng-pillars {
+  margin-top: clamp(var(--space-2xl), 8vw, var(--space-4xl));
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--color-paper-2) !important;
+  padding: clamp(var(--space-lg), 5vw, var(--space-2xl)) !important;
+  box-shadow: none !important;
+}
+
+.ng-pillars > div:first-child {
+  margin-bottom: var(--space-xl) !important;
+  text-align: left;
+}
+
+.ng-pillars > div:first-child p {
+  max-width: 58ch;
+  color: var(--color-muted) !important;
+  font-size: 16px;
+}
+
+.ng-pillars .ng-pillar-card {
+  border-top: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: var(--space-lg) var(--space-md) var(--space-xs) 0 !important;
+  box-shadow: none !important;
+}
+
+.ng-pillars .ng-pillar-card > div {
+  padding: var(--space-lg) var(--space-md) var(--space-xs) 0 !important;
+}
+
+.ng-pillars .ng-pillar-card h4 {
+  color: var(--color-ink) !important;
+  font-size: 19px;
+}
+
+.ng-pillars .ng-pillar-card p {
+  color: var(--color-muted) !important;
+  font-size: 15px;
+}
+
+.ng-footer {
+  border: 0 !important;
+  border-top: 3px solid var(--scout-red) !important;
+  background: var(--scout-black) !important;
+  color: var(--color-accent-ink) !important;
+  backdrop-filter: none !important;
+}
+
+.ng-footer__inner {
+  padding-block: clamp(var(--space-xl), 7vw, var(--space-3xl)) var(--space-lg) !important;
+}
+
+.ng-footer h3,
+.ng-footer .text-foreground,
+.ng-footer .text-xl {
+  color: var(--color-accent-ink) !important;
+}
+
+.ng-footer h3 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ng-footer p,
+.ng-footer span,
+.ng-footer li {
+  color: var(--color-text-on-dark-soft);
+}
+
+.ng-footer a {
+  color: var(--color-text-on-dark) !important;
+  text-decoration-color: transparent;
+  transition-property: color, text-decoration-color, background-color;
+}
+
+.ng-footer a:hover {
+  color: var(--scout-yellow) !important;
+  text-decoration-color: currentColor;
+}
+
+.ng-footer svg {
+  color: var(--scout-yellow);
+}
+
+.ng-footer .border-border\/40,
+.ng-footer .border-border\/70 {
+  border-color: var(--color-rule-on-dark-faint) !important;
+}
+
+.ng-footer .bg-muted\/60 {
+  border: 1px solid var(--color-control-on-dark-edge);
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.ng-footer .hover\:bg-primary:hover {
+  background: var(--scout-red) !important;
+  color: var(--color-accent-ink) !important;
+}
+
+.ng-footer .ng-social-link {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-control-on-dark-edge);
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--color-accent-ink) !important;
+  transition-property: color, background-color, border-color;
+}
+
+.ng-footer .ng-social-link:hover {
+  border-color: var(--scout-yellow);
+  background: var(--scout-red) !important;
+  color: var(--color-accent-ink) !important;
+}
+
+@media (max-width: 1179px) {
+  .ng-nav-inner {
+    height: 68px !important;
+  }
+
+  .ng-nav-mark {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  .ng-nav-mobile-actions > span {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ng-nav-mobile-actions > span button,
+  .ng-nav-mobile-actions > button {
+    width: 42px;
+    height: 42px;
+    color: var(--color-accent-ink) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .ng-hero {
+    --hero-gutter: var(--space-xl);
+    min-height: min(760px, calc(100svh - 68px));
+    align-items: flex-end;
+  }
+
+  .ng-hero__image img {
+    object-position: 57% center;
+  }
+
+  .ng-hero__scrim {
+    background: linear-gradient(180deg, var(--color-scrim-mobile) 0%, var(--color-scrim-mobile) 52%, var(--color-scrim) 100%);
+  }
+
+  .ng-hero__content {
+    width: calc(100% - var(--hero-gutter) * 2);
+    padding-block: var(--space-3xl) var(--space-3xl);
+  }
+
+  .ng-hero h1 {
+    max-width: 11ch;
+    font-size: clamp(3rem, 12vw, 5.2rem);
+  }
+
+  .ng-hero__lead {
+    max-width: 38ch;
+    margin-top: var(--space-md);
+  }
+
+  .ng-hero__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  .ng-hero__since {
+    margin-top: var(--space-lg);
+  }
+
+  .ng-hero__scroll {
+    display: none;
+  }
+
+  .ng-story__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ng-story__layout > :last-child > .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ng-community {
+    min-height: 440px;
+  }
+
+  .ng-community > div:last-child > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ng-community > div:last-child > div > div:last-child {
+    justify-content: flex-start;
+  }
+
+  .ng-highlights .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ng-highlights .group:nth-child(odd) {
+    border-right: 1px solid var(--color-rule-on-dark-soft);
+  }
+
+  .ng-highlights .group:nth-child(even) {
+    padding-left: var(--space-md) !important;
+  }
+
+  .ng-units .grid.grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ng-pillars .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ng-footer .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ng-footer .grid > div:first-child {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 460px) {
+  .ng-hero {
+    --hero-gutter: var(--space-lg);
+  }
+
+  .ng-nav-inner {
+    padding-inline: var(--space-sm) !important;
+  }
+
+  .ng-nav-mobile-actions {
+    gap: var(--space-2xs);
+  }
+
+  .ng-nav-mobile-actions > span,
+  .ng-nav-mobile-actions > span button,
+  .ng-nav-mobile-actions > button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ng-hero__content {
+    width: calc(100% - var(--hero-gutter) * 2);
+  }
+
+  .ng-hero h1 {
+    font-size: clamp(2.65rem, 13vw, 3.8rem);
+  }
+
+  .ng-action--primary {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ng-story__layout > :last-child > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ng-units .grid.grid-cols-2,
+  .ng-pillars .grid,
+  .ng-footer .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ng-units a > div {
+    min-height: 0;
+  }
+
+  .ng-highlights .group {
+    padding-right: var(--space-sm) !important;
+  }
+
+  .ng-footer .grid > div {
+    border-right: 0;
+    padding-right: 0;
+  }
+}
