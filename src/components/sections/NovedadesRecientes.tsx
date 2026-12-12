@@ -87,7 +87,7 @@ const NovedadesRecientes = () => {
   return (
     <div
       aria-label="Novedades del sitio"
-      className="pointer-events-none fixed right-0 top-1/2 z-[80] -translate-y-1/2"
+      className="nueva-news-panel pointer-events-none fixed right-0 top-1/2 z-[80] -translate-y-1/2"
     >
       <Sheet
         open={newsOpen}
@@ -101,8 +101,8 @@ const NovedadesRecientes = () => {
             type="button"
             className={
               hasOpenedNews
-                ? "pointer-events-auto hidden items-center justify-center rounded-l-xl rounded-r-none border border-r-0 border-primary/30 bg-background/95 shadow-md backdrop-blur-sm transition-colors hover:bg-background md:inline-flex md:h-auto md:w-auto md:gap-2 md:px-2.5 md:py-3"
-                : "pointer-events-auto group inline-flex items-center gap-2 rounded-l-xl rounded-r-none border border-r-0 border-primary/30 bg-background/95 px-2.5 py-3 shadow-md backdrop-blur-sm transition-colors hover:bg-background md:px-2.5 md:py-3"
+                ? "nueva-news-panel__trigger pointer-events-auto hidden items-center justify-center rounded-l-xl rounded-r-none border border-r-0 border-primary/30 bg-background/95 shadow-md backdrop-blur-sm transition-colors hover:bg-background md:inline-flex md:h-auto md:w-auto md:gap-2 md:px-2.5 md:py-3"
+                : "nueva-news-panel__trigger pointer-events-auto group inline-flex items-center gap-2 rounded-l-xl rounded-r-none border border-r-0 border-primary/30 bg-background/95 px-2.5 py-3 shadow-md backdrop-blur-sm transition-colors hover:bg-background md:px-2.5 md:py-3"
             }
             aria-label="Abrir novedades del sitio"
           >
@@ -116,7 +116,7 @@ const NovedadesRecientes = () => {
           </button>
         </SheetTrigger>
 
-        <SheetContent side="right" className="w-[92vw] max-w-sm sm:max-w-md">
+        <SheetContent side="right" className="nueva-news-panel__sheet w-[92vw] max-w-sm sm:max-w-md">
           <SheetHeader>
             <SheetTitle className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
@@ -131,7 +131,7 @@ const NovedadesRecientes = () => {
             {novedades.map((novedad) => (
               <article
                 key={novedad.id}
-                className="rounded-xl border border-border/70 bg-card/70 p-4"
+                className="nueva-news-panel__item rounded-xl border border-border/70 bg-card/70 p-4"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-primary/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">

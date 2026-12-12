@@ -83,14 +83,14 @@ const Historia = () => {
   ];
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
+    <div className="nueva-historia relative min-h-screen overflow-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_14%_22%,hsl(var(--primary)/0.14),transparent_42%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_86%_82%,hsl(45_85%_55%/0.12),transparent_46%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,hsl(var(--background)/0)_0%,hsl(var(--background)/0.55)_68%,hsl(var(--background)/0.9)_100%)]" />
       </div>
 
-      <section className="relative overflow-hidden pb-16 pt-28 sm:pt-32">
+      <section className="nueva-historia__hero relative overflow-hidden pb-16 pt-28 sm:pt-32">
         <div className="absolute inset-0" aria-hidden="true">
           <OptimizedImage
             src={heroImages.src}
@@ -105,20 +105,20 @@ const Historia = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-scout-black/72 via-scout-black/52 to-scout-black/24 dark:from-scout-black/90 dark:via-scout-black/70 dark:to-scout-black/35" />
         </div>
 
-        <div className="relative container mx-auto px-4">
-          <Reveal className="max-w-5xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/25 px-4 py-2 text-xs font-semibold text-white/95 backdrop-blur-sm sm:text-sm">
+        <div className="nueva-historia__hero-inner relative container mx-auto px-4">
+          <Reveal className="nueva-historia__hero-copy max-w-5xl">
+            <div className="nueva-historia__label mb-4 inline-flex items-center gap-2 rounded-full border border-white/35 bg-black/25 px-4 py-2 text-xs font-semibold text-white/95 backdrop-blur-sm sm:text-sm">
               <BookOpen className="h-4 w-4" />
               Memoria viva del Grupo Scout Séptimo
             </div>
-            <h1 className="text-4xl font-extrabold leading-[0.95] text-white [text-shadow:0_3px_14px_rgba(0,0,0,0.55)] sm:text-6xl md:text-7xl">
+            <h1 className="nueva-historia__title text-4xl font-extrabold leading-[0.95] text-white [text-shadow:0_3px_14px_rgba(0,0,0,0.55)] sm:text-6xl md:text-7xl">
               Nuestra historia,
               <span className="block text-primary">contada como camino</span>
             </h1>
-            <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/92 [text-shadow:0_2px_10px_rgba(0,0,0,0.45)] sm:text-lg md:text-xl">
+            <p className="nueva-historia__lead mt-6 max-w-3xl text-base leading-relaxed text-white/92 [text-shadow:0_2px_10px_rgba(0,0,0,0.45)] sm:text-lg md:text-xl">
               Más de seis décadas formando personas con propósito. Cada etapa dejó huellas en nuestros locales, en nuestras tradiciones y en la forma de vivir el servicio.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="nueva-historia__actions mt-8 flex flex-wrap gap-3">
               <Button
                 size="sm"
                 variant="outline"
@@ -136,9 +136,9 @@ const Historia = () => {
         </div>
       </section>
 
-      <section className="relative py-8 sm:py-10">
+      <section className="nueva-historia__facts relative py-8 sm:py-10">
         <div className="container mx-auto px-4">
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="nueva-historia__facts-grid grid gap-4 md:grid-cols-3">
             <Reveal>
               <Card className="h-full border-border/70 bg-card/80 shadow-lg">
                 <CardContent className="p-6">
@@ -175,7 +175,7 @@ const Historia = () => {
         </div>
       </section>
 
-      <section id="timeline" className="relative overflow-hidden py-10 sm:py-14">
+      <section id="timeline" className="nueva-historia__timeline relative overflow-hidden py-10 sm:py-14">
         <div className="absolute inset-0" aria-hidden="true">
           <OptimizedImage
             src={heroImages.src}
@@ -190,9 +190,9 @@ const Historia = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/72 to-background/92 dark:from-scout-black/25 dark:via-background/70 dark:to-background/90" />
         </div>
         <div className="container mx-auto px-4">
-          <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
+          <div className="nueva-historia__timeline-layout grid gap-8 lg:grid-cols-[320px_1fr]">
             <Reveal>
-              <aside className="space-y-4 rounded-3xl border border-border/70 bg-card/80 p-6 shadow-xl backdrop-blur-sm lg:sticky lg:top-28">
+              <aside className="nueva-historia__timeline-intro space-y-4 rounded-3xl border border-border/70 bg-card/80 p-6 shadow-xl backdrop-blur-sm lg:sticky lg:top-28">
                 <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                   <Calendar className="h-4 w-4" />
                   Timeline
@@ -204,18 +204,18 @@ const Historia = () => {
               </aside>
             </Reveal>
 
-            <div className="relative">
+            <div className="nueva-historia__timeline-track relative">
               <div className="absolute bottom-0 left-5 top-0 w-px bg-border/70 sm:left-1/2 sm:-translate-x-1/2" />
               <div className="space-y-8 sm:space-y-10">
                 {timeline.map((item, index) => (
                   <Reveal key={item.year + item.title}>
                     <article
-                      className={`relative grid gap-4 sm:grid-cols-2 sm:gap-8 ${
+                      className={`nueva-historia__moment relative grid gap-4 sm:grid-cols-2 sm:gap-8 ${
                         index % 2 !== 0 ? "sm:[&>*:first-child]:order-2" : ""
                       }`}
                     >
                       <div className="pl-12 sm:pl-0">
-                        <Card className="group h-full rounded-2xl border border-border/70 bg-card/90 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <Card className="nueva-historia__moment-card group h-full rounded-2xl border border-border/70 bg-card/90 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                           <CardContent className="flex h-full flex-col p-5 sm:p-6">
                             <div className="mb-3 flex items-center gap-3">
                               <Badge className="rounded-full px-3 py-1 text-sm">{item.year}</Badge>

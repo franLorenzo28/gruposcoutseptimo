@@ -17,31 +17,31 @@ export function AdminPlatformNav() {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/95 shadow-sm backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-[1480px] items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3 lg:px-8">
+    <header className="ng-admin-nav sticky top-0 z-50 border-b border-border bg-scout-black text-white">
+      <div className="mx-auto flex w-full max-w-[1520px] items-center justify-between gap-4 px-4 py-3 sm:px-8 lg:px-12">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
-            <ShieldCheck className="h-5 w-5" />
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-sm bg-scout-red text-white">
+            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold leading-tight text-foreground">
-              Panel admin
+            <p className="truncate text-xs font-bold uppercase leading-tight tracking-[.16em] text-white/65">
+              Séptimo · Operaciones
             </p>
-            <p className="hidden truncate text-xs text-muted-foreground sm:block">
-              Usuarios, permisos, contenido y operación del sitio
+            <p className="truncate font-display text-lg font-bold leading-tight text-white sm:text-xl">
+              Administración
             </p>
           </div>
         </div>
 
-        <Button asChild variant="ghost" size="sm" className="gap-1 rounded-full shrink-0">
+        <Button asChild variant="outline" size="sm" className="shrink-0 border-white/35 text-white hover:border-scout-yellow hover:bg-white/10 hover:text-white">
           <Link to="/interno">
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">Volver al interno</span>
           </Link>
         </Button>
       </div>
-      <nav aria-label="Secciones administrativas" className="mx-auto flex w-full max-w-[1480px] gap-1 overflow-x-auto px-3 pb-2 sm:px-6 lg:px-8">
-        {adminLinks.map(([label, path]) => {
+      <nav aria-label="Secciones administrativas" className="ng-admin-nav__chapters mx-auto flex w-full max-w-[1520px] gap-0 overflow-x-auto px-4 sm:px-8 lg:px-12">
+        {adminLinks.map(([label, path], index) => {
           const active = path === "/admin"
             ? location.pathname === path
             : location.pathname.startsWith(path);
@@ -51,11 +51,12 @@ export function AdminPlatformNav() {
               to={path}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                active && "bg-primary/10 text-primary ring-1 ring-primary/15",
+                "flex min-h-12 shrink-0 items-center gap-2 border-b-2 border-transparent px-4 text-xs font-bold text-white/65 transition-colors hover:text-white",
+                active && "border-scout-yellow text-white",
               )}
             >
-              {label}
+              <span className="font-mono text-[10px] text-scout-yellow/80">{String(index + 1).padStart(2, "0")}</span>
+              <span>{label}</span>
             </Link>
           );
         })}

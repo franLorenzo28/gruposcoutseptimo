@@ -150,78 +150,51 @@ const LOCALES: Local[] = [
 
 const Locales = () => {
   return (
-    <div className="min-h-screen">
-      <section className="relative overflow-hidden pb-8 pt-24 sm:pb-10 sm:pt-28 bg-gradient-to-b from-background via-background/95 to-muted/25">
-        <div className="container mx-auto px-4">
-          <Reveal className="max-w-5xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-4 py-2 text-xs font-semibold text-muted-foreground sm:text-sm">
-              <Building2 className="h-4 w-4 text-primary" />
-              Espacios del grupo
-            </div>
-            <h1 className="text-4xl font-extrabold leading-[0.95] sm:text-6xl md:text-7xl">
-              Locales
-              <span className="block text-primary">y sedes</span>
-            </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Recorrido por sedes historicas y actuales donde el Grupo Septimo desarrolla su vida scout.
-            </p>
-          </Reveal>
+    <main className="ng-public-community ng-locales-page">
+      <header className="ng-locales-masthead">
+        <p className="ng-kicker"><Building2 aria-hidden="true" /> Espacios del grupo</p>
+        <div className="ng-locales-heading">
+          <h1>Locales <span>y sedes</span></h1>
+          <p>Recorrido por sedes historicas y actuales donde el Grupo Septimo desarrolla su vida scout.</p>
         </div>
-      </section>
+        <p className="ng-locales-note">Registro de lugares</p>
+      </header>
 
-      <section className="py-8 sm:py-12 bg-background/70">
-        <div className="container mx-auto px-4">
-          {LOCALES.length === 0 ? (
-            <Reveal>
-              <Card className="mt-8 border border-dashed border-primary/35 bg-primary/5">
-                <CardContent className="p-8 text-center">
-                  <Badge variant="outline" className="border-primary/35 text-primary bg-background/70">
-                    Pendiente de importacion
-                  </Badge>
-                  <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-                    Esta pagina mostrara nombre, direccion y descripcion de cada sede cuando integremos el contenido de la wiki.
-                  </p>
-                </CardContent>
-              </Card>
-            </Reveal>
-          ) : (
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {LOCALES.map((local) => (
-                <Reveal key={local.id}>
-                  <Card className="h-full border-border/70 bg-card/85 shadow-md">
-                    <CardContent className="p-5">
-                      <h2 className="text-xl font-bold">{local.nombre}</h2>
-                      <p className="mt-2 text-sm font-semibold text-primary">{local.direccion}</p>
-                      {local.periodo && (
-                        <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                          {local.periodo}
-                        </p>
-                      )}
-                      <p className="mt-3 text-sm text-muted-foreground">{local.descripcion}</p>
-                      {local.hitos && local.hitos.length > 0 && (
-                        <ul className="mt-4 space-y-1.5">
-                          {local.hitos.map((hito) => (
-                            <li key={hito} className="text-xs text-muted-foreground flex items-start gap-2">
-                              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
-                              <span>{hito}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {local.referencia && (
-                        <p className="mt-4 text-[11px] text-muted-foreground/80 italic">
-                          Fuente: {local.referencia}
-                        </p>
-                      )}
-                    </CardContent>
-                  </Card>
-                </Reveal>
-              ))}
-            </div>
-          )}
-        </div>
+      <section className="ng-locales-register" aria-label="Sedes históricas y actuales">
+        {LOCALES.length === 0 ? (
+          <Reveal>
+            <Card className="ng-locales-empty">
+              <CardContent>
+                <Badge variant="outline">Pendiente de importacion</Badge>
+                <p>Esta pagina mostrara nombre, direccion y descripcion de cada sede cuando integremos el contenido de la wiki.</p>
+              </CardContent>
+            </Card>
+          </Reveal>
+        ) : (
+          <ol className="ng-locales-list">
+            {LOCALES.map((local, index) => (
+              <li key={local.id} className="ng-local-record">
+                <span className="ng-local-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <article>
+                  <div className="ng-local-record-top">
+                    <h2>{local.nombre}</h2>
+                    {local.periodo && <p>{local.periodo}</p>}
+                  </div>
+                  <p className="ng-local-address">{local.direccion}</p>
+                  <p className="ng-local-description">{local.descripcion}</p>
+                  {local.hitos && local.hitos.length > 0 && (
+                    <ul className="ng-local-milestones">
+                      {local.hitos.map((hito) => <li key={hito}>{hito}</li>)}
+                    </ul>
+                  )}
+                  {local.referencia && <p className="ng-local-source">Fuente: {local.referencia}</p>}
+                </article>
+              </li>
+            ))}
+          </ol>
+        )}
       </section>
-    </div>
+    </main>
   );
 };
 

@@ -133,8 +133,8 @@ export const JamboresMundiales = () => {
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
 
   return (
-    <div className="space-y-8">
-      <div>
+    <div className="nueva-world-jamboree space-y-8">
+      <div className="nueva-world-jamboree__intro">
         <h2 className="text-3xl font-bold mb-2">Jamborees Mundiales</h2>
         <p className="text-muted-foreground">
           Un Jamboree Scout Mundial es un gran campamento de scouts provenientes
@@ -145,17 +145,18 @@ export const JamboresMundiales = () => {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="nueva-world-jamboree__register grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {jamborees.map((jamboree) => (
           <button
             key={jamboree.year}
             onClick={() =>
               setSelectedYear(selectedYear === jamboree.year ? null : jamboree.year)
             }
-            className="text-left transition-transform hover:scale-105"
+            className="nueva-world-jamboree__entry text-left transition-transform hover:scale-105"
+            aria-pressed={selectedYear === jamboree.year}
           >
             <Card
-              className={`cursor-pointer transition-all ${
+              className={`nueva-world-jamboree__record cursor-pointer transition-all ${
                 selectedYear === jamboree.year
                   ? "ring-2 ring-primary bg-primary/5"
                   : "hover:shadow-lg"
@@ -201,7 +202,7 @@ export const JamboresMundiales = () => {
         ))}
       </div>
 
-      <Card className="bg-primary/10 border-primary/20">
+      <Card className="nueva-world-jamboree__note bg-primary/10 border-primary/20">
         <CardHeader>
           <h3 className="font-semibold flex items-center gap-2">
             <ArrowRight className="w-4 h-4" />

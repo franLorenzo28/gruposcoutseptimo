@@ -57,7 +57,7 @@ export default function InternalCalendarPage() {
   };
 
   return (
-    <section className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+    <section className="ng-internal-calendar mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       <InternalPageHeader
         eyebrow="Agenda interna"
         title="Calendario operativo"
@@ -74,7 +74,7 @@ export default function InternalCalendarPage() {
         }
       />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="ng-internal-filter-tabs flex flex-wrap gap-2">
         {allowedRamas.map((rama) => (
           <Button
             key={rama}
@@ -88,7 +88,7 @@ export default function InternalCalendarPage() {
         ))}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
+      <div className="ng-internal-calendar-layout grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
         <Card className="border-border/70 bg-card/85 shadow-sm">
           <CardContent className="space-y-4 p-5">
             <div className="flex items-center gap-2">

@@ -18,7 +18,7 @@ export default function InternalPlanningPage() {
   const allowedRamas = session.allowedRamas?.length ? session.allowedRamas : [session.rama];
   const upcoming = getUpcomingRamaEvents(readRamaEvents(activeRama));
 
-  return <section className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6">
+  return <section className="ng-internal-planning mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6">
     <InternalPageHeader eyebrow="Ciclo de actividades" title="Planificación" description="Consulta los próximos encuentros cargados en la agenda de tu unidad."
       meta={<Badge variant="outline">{ramaConfig[activeRama].titulo}</Badge>} />
     <p className="rounded-xl border border-secondary/40 bg-secondary/10 p-4 text-sm leading-relaxed">

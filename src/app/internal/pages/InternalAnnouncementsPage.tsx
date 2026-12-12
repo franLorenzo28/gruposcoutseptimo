@@ -17,7 +17,7 @@ export default function InternalAnnouncementsPage() {
   if (!session) return null;
 
   return (
-    <section className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+    <section className="ng-internal-announcements mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       <InternalPageHeader
         eyebrow="Canal interno"
         title="Anuncios y difusión"
@@ -34,7 +34,7 @@ export default function InternalAnnouncementsPage() {
         }
       />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="ng-internal-filter-tabs flex flex-wrap gap-2">
         {allowedRamas.map((rama) => (
           <Button
             key={rama}

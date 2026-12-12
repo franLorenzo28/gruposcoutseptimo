@@ -3,6 +3,8 @@ import { Compass, Sparkles, Heart, Users, Trophy, ArrowDown } from "lucide-react
 import { Reveal } from "@/components/Reveal";
 import { PageGridBackground } from "@/components/PageGridBackground";
 import NovedadesRecientes from "@/components/sections/NovedadesRecientes";
+import { OptimizedImage } from "@/components/OptimizedImage";
+import { getOptimizedImageProps } from "@/lib/optimized-images";
 import { cn } from "@/lib/utils";
 
 type Topic = {
@@ -97,6 +99,7 @@ const TOPICS: Topic[] = [
 const SECTION_IDS = TOPICS.map((t) => t.id);
 
 const MovimientoScout = () => {
+  const heroImages = getOptimizedImageProps("community");
   const [activeIndex, setActiveIndex] = useState(0);
   const [inViewSections, setInViewSections] = useState<Set<number>>(new Set());
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
@@ -199,10 +202,10 @@ const MovimientoScout = () => {
         `}
       </style>
 
-      <PageGridBackground className="theme-readable-page max-h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth">
+      <PageGridBackground className="nueva-movimiento theme-readable-page max-h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth">
         {/* Dot Navigation */}
         <nav
-          className="fixed right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-3"
+          className="nueva-movimiento__index fixed right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-3"
           aria-label="Navegación de secciones"
         >
           <button
@@ -258,8 +261,20 @@ const MovimientoScout = () => {
         {/* Hero Section */}
         <section
           ref={heroRef}
-        className="relative min-h-screen snap-start flex items-center justify-center overflow-hidden"
+          className="nueva-movimiento__hero relative min-h-screen snap-start flex items-center justify-center overflow-hidden"
       >
+          <div className="nueva-movimiento__photo absolute inset-0" aria-hidden="true">
+            <OptimizedImage
+              src={heroImages.src}
+              webpSrc={heroImages.webpSrc}
+              alt=""
+              className="h-full w-full"
+              objectFit="cover"
+              priority
+              width={1600}
+              height={1000}
+            />
+          </div>
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div className="absolute top-1/4 -right-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse" />
             <div className="absolute bottom-1/4 -left-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl hero-float-icon" />
@@ -274,9 +289,9 @@ const MovimientoScout = () => {
               transition: "transform 0.15s ease-out",
             }}
           >
-            <div className="max-w-5xl mx-auto text-center">
+            <div className="nueva-movimiento__hero-copy max-w-5xl mx-auto text-center">
               <Reveal delay={0} animationClassName="animate-in fade-in slide-in-from-bottom-4">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6 border border-primary/20 backdrop-blur-sm">
+                <div className="nueva-movimiento__hero-label inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6 border border-primary/20 backdrop-blur-sm">
                   <Compass className="w-4 h-4 text-primary [animation:spin-slow_8s_linear_infinite]" />
                   <span className="text-primary font-semibold text-sm tracking-wide">
                     55 Millones de Scouts en el Mundo
@@ -285,7 +300,7 @@ const MovimientoScout = () => {
               </Reveal>
 
               <Reveal delay={0.1} animationClassName="animate-in fade-in slide-in-from-bottom-6">
-                <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[0.9] tracking-tight">
+                <h1 className="nueva-movimiento__hero-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[0.9] tracking-tight">
                   <span className="bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-[shimmer_4s_linear_infinite] bg-clip-text text-transparent">
                     Movimiento
                   </span>
@@ -295,7 +310,7 @@ const MovimientoScout = () => {
               </Reveal>
 
               <Reveal delay={0.2} animationClassName="animate-in fade-in slide-in-from-bottom-6">
-                <p className="text-lg sm:text-xl md:text-2xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-12">
+                <p className="nueva-movimiento__hero-lead text-lg sm:text-xl md:text-2xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-12">
                   Un movimiento mundial de educación no formal que forma jóvenes a través de valores,
                   juego y actividades al aire libre
                 </p>
@@ -338,6 +353,7 @@ const MovimientoScout = () => {
               key={topic.id}
               ref={(el: HTMLElement | null) => { sectionRefs.current[index] = el; }}
               className={cn(
+              "nueva-movimiento__chapter",
               "relative min-h-screen snap-start flex items-center py-24 md:py-32 overflow-hidden",
               "border-t border-white/5 transition-colors duration-700",
                 isInView && "border-white/10"
@@ -385,6 +401,7 @@ const MovimientoScout = () => {
 
               <div className="w-full px-4 sm:px-6 lg:px-8 2xl:px-12 relative z-10">
                 <div className={cn(
+                  "nueva-movimiento__chapter-layout",
                   "max-w-6xl mx-auto grid gap-12 md:gap-16 items-center",
                   isEven ? "md:grid-cols-[1fr_1.2fr]" : "md:grid-cols-[1.2fr_1fr]"
                 )}>
@@ -409,6 +426,7 @@ const MovimientoScout = () => {
                         {/* Icon container */}
                         <div
                           className={cn(
+                            "nueva-movimiento__chapter-mark",
                             "w-32 h-32 md:w-44 md:h-44 rounded-3xl flex items-center justify-center",
                             "bg-gradient-to-br from-white/10 to-white/5 border border-white/10",
                             "shadow-2xl backdrop-blur-sm scroll-section-icon",
@@ -442,7 +460,7 @@ const MovimientoScout = () => {
                     delay={0.2}
                     animationClassName="animate-in fade-in slide-in-from-right-8"
                   >
-                    <div className="space-y-6">
+                    <div className="nueva-movimiento__chapter-copy space-y-6">
                       <div>
                         <p className={cn(
                           "text-xs font-semibold uppercase tracking-[0.2em] mb-2 transition-colors duration-500",

@@ -6,6 +6,8 @@ import { Reveal } from "@/components/Reveal";
 import { PageGridBackground } from "@/components/PageGridBackground";
 import { useNavigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
+import { OptimizedImage } from "@/components/OptimizedImage";
+import { getOptimizedImageProps } from "@/lib/optimized-images";
 
 const JamboresMundiales = lazy(() =>
   import("@/components/sections/JamboresMundiales").then(m => ({
@@ -55,18 +57,31 @@ const TIPO_LABEL: Record<TipoJamboree, string> = {
 
 const Jamborees = () => {
   const navigate = useNavigate();
+  const archiveImages = getOptimizedImageProps("hero");
   const panamericanos = JAMBOREES.filter((j) => j.tipo === "panamericano");
 
   return (
-    <PageGridBackground>
-      <section className="relative overflow-hidden pb-14 pt-28 sm:pt-32 bg-gradient-to-b from-background via-background/95 to-muted/25">
-        <div className="container mx-auto px-4">
-          <Reveal className="max-w-5xl">
+    <PageGridBackground className="nueva-jamborees">
+      <section className="nueva-jamborees__hero relative overflow-hidden pb-14 pt-28 sm:pt-32 bg-gradient-to-b from-background via-background/95 to-muted/25">
+        <div className="nueva-jamborees__hero-photo absolute inset-0" aria-hidden="true">
+          <OptimizedImage
+            src={archiveImages.src}
+            webpSrc={archiveImages.webpSrc}
+            alt=""
+            className="h-full w-full"
+            objectFit="cover"
+            priority
+            width={1920}
+            height={1080}
+          />
+        </div>
+        <div className="nueva-jamborees__hero-inner container mx-auto px-4">
+          <Reveal className="nueva-jamborees__hero-copy max-w-5xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-4 py-2 text-xs font-semibold text-muted-foreground sm:text-sm">
               <Globe2 className="h-4 w-4 text-primary" />
               Eventos internacionales
             </div>
-            <h1 className="text-4xl font-extrabold leading-[0.95] text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent sm:text-6xl md:text-7xl">
+            <h1 className="nueva-jamborees__title text-4xl font-extrabold leading-[0.95] text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent sm:text-6xl md:text-7xl">
               Jamborees
               <span className="block text-primary">Mundiales y Panamericanos</span>
             </h1>
@@ -77,9 +92,9 @@ const Jamborees = () => {
         </div>
       </section>
 
-      <section className="relative py-14 sm:py-16 overflow-hidden">
+      <section className="nueva-jamborees__index-section relative py-14 sm:py-16 overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="nueva-jamborees__metrics grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <Reveal>
               <Card className="h-full border-border/70 bg-card/80 shadow-lg">
                 <CardContent className="p-6">
@@ -134,10 +149,10 @@ const Jamborees = () => {
           ) : (
             <div className="relative mt-8 pt-8">
               {/* Cards Grid */}
-              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <div className="nueva-jamborees__field-notes grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {JAMBOREES.map((jamboree) => (
                 <Reveal key={jamboree.id}>
-                  <Card className="h-full border-border/70 bg-card/85 shadow-md transition-shadow duration-300 hover:shadow-lg flex flex-col">
+                  <Card className="nueva-jamborees__record h-full border-border/70 bg-card/85 shadow-md transition-shadow duration-300 hover:shadow-lg flex flex-col">
                     <CardContent className="p-6 md:p-8 flex-1">
                       <Badge className="mb-3">{TIPO_LABEL[jamboree.tipo]}</Badge>
                       <h2 className="text-xl font-bold">{jamboree.anio}</h2>
@@ -185,7 +200,7 @@ const Jamborees = () => {
         </div>      </section>
 
       {/* Jamborees Mundiales Section */}
-      <section className="py-14 sm:py-16">
+      <section className="nueva-jamborees__participation py-14 sm:py-16">
         <div className="container mx-auto px-4">
           <Reveal>
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-4 py-2 text-xs font-semibold text-muted-foreground sm:text-sm">
@@ -219,7 +234,7 @@ const Jamborees = () => {
       </section>
 
       {/* Jamborees Mundiales Historical Section */}
-      <section className="py-14 sm:py-20">
+      <section className="nueva-jamborees__world-history py-14 sm:py-20">
         <div className="container mx-auto px-4">
           <Reveal>
             <div className="mb-8">

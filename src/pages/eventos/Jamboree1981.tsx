@@ -25,8 +25,8 @@ const Jamboree1981 = () => {
   ];
 
   return (
-    <PageGridBackground>
-      <section className="relative overflow-hidden pb-12 pt-24 sm:pt-28 md:pt-32">
+    <PageGridBackground className="nueva-jamboree-detail nueva-jamboree-detail--1981">
+      <section className="nueva-jamboree-detail__masthead relative overflow-hidden pb-12 pt-24 sm:pt-28 md:pt-32">
         <div className="container mx-auto px-4">
           <Button
             variant="ghost"
@@ -67,7 +67,7 @@ const Jamboree1981 = () => {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="nueva-jamboree-detail__story py-16 sm:py-24">
         <div className="container mx-auto px-4">
           <Reveal className="mb-20 max-w-2xl">
             <p className="text-xs text-primary font-semibold mb-2">Narrativa de</p>

@@ -7,11 +7,11 @@ const Jamboree2014 = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen page-animate relative bg-gradient-to-br from-background via-background to-muted/40">
+    <div className="nueva-jamboree-detail nueva-jamboree-detail--2014 min-h-screen page-animate relative bg-gradient-to-br from-background via-background to-muted/40">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-accent/10 pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_150%_150%_at_50%_0%,var(--color-primary)_0%,transparent_50%)] opacity-5 pointer-events-none" />
       <div className="relative z-10">
-      <section className="relative overflow-hidden pb-12 pt-24 sm:pt-28 md:pt-32 bg-gradient-to-b from-background via-background/95 to-muted/25">
+      <section className="nueva-jamboree-detail__masthead relative overflow-hidden pb-12 pt-24 sm:pt-28 md:pt-32 bg-gradient-to-b from-background via-background/95 to-muted/25">
         <div className="container mx-auto px-4">
           <Button
             variant="ghost"
@@ -52,7 +52,7 @@ const Jamboree2014 = () => {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="nueva-jamboree-detail__story py-16 sm:py-24">
         <div className="container mx-auto px-4 max-w-4xl">
           <Reveal className="mb-16">
             <p className="text-xs text-primary font-semibold mb-2">Narrativa de</p>

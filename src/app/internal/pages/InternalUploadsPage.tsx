@@ -93,14 +93,14 @@ export default function InternalUploadsPage() {
     finally { setBusy(false); }
   };
 
-  return <section className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6">
+  return <section className="ng-internal-uploads mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6">
     <InternalPageHeader eyebrow="Progresión personal" title="Plan de Progresión Personal"
       description={session.accessType === "educador" ? "Consulta los archivos compartidos por integrantes de tu unidad." : "Guarda aquí tus archivos de progresión para consultarlos con tu equipo educativo."}
       meta={<Badge variant="outline">{ramaConfig[activeRama].titulo}</Badge>} />
-    {availableRamas.length > 1 && <div className="flex flex-wrap gap-2" aria-label="Seleccionar unidad">
+    {availableRamas.length > 1 && <div className="ng-internal-filter-tabs flex flex-wrap gap-2" aria-label="Seleccionar unidad">
       {availableRamas.map((rama) => <Button key={rama} variant={rama === activeRama ? "default" : "outline"} onClick={() => setActiveRama(rama)}>{ramaConfig[rama].titulo}</Button>)}
     </div>}
-    {canUpload && <div className="rounded-xl border border-border bg-card p-4">
+    {canUpload && <div className="ng-internal-upload-task rounded-xl border border-border bg-card p-4">
       <label htmlFor="ppp-upload" className="mb-2 block text-sm font-semibold">Subir archivos a mi progresión</label>
       <input id="ppp-upload" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" disabled={busy}
         onChange={(event) => void handleUpload(event)}
@@ -113,7 +113,7 @@ export default function InternalUploadsPage() {
     </div>}
     {loading ? <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Cargando archivos…</p>
       : files.length === 0 ? <Card><CardContent className="py-10 text-center text-sm text-muted-foreground">Todavía no hay archivos de progresión para esta unidad.</CardContent></Card>
-        : <ul className="space-y-3">{files.map((file) => <li key={file.id}><Card><CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+        : <ul className="ng-internal-file-list space-y-3">{files.map((file) => <li key={file.id}><Card><CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex min-w-0 items-center gap-3"><FileText className="size-5 shrink-0 text-primary" aria-hidden="true" /><div className="min-w-0">
             <p className="break-words text-sm font-semibold">{file.original_filename}</p>
             <p className="text-xs text-muted-foreground">{ownerNames[file.owner_id] || "Integrante"} · {formatFileSize(file.size_bytes)} · {new Date(file.created_at).toLocaleDateString("es-UY")}</p>

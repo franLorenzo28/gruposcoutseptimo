@@ -70,34 +70,48 @@ export default function PerfilPublic() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f2f2e9] text-[#193428] dark:bg-[#101d17] dark:text-[#f7f3e8]">
-      <div className="mx-auto max-w-3xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-[#5b6d5d] transition-colors hover:text-[#193d2a] dark:text-[#bccfbd] dark:hover:text-white"><ArrowLeft className="h-4 w-4" />Volver al inicio</Link>
-        <div className="mt-8 text-center">
-          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.23em] text-[#9b752c] dark:text-[#e5c579]"><Sparkles className="h-4 w-4" />Comunidad del Séptimo</p>
-          <h1 className="mt-3 font-serif text-4xl sm:text-5xl">Personas que hacen camino</h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">Una forma sencilla de conocernos y compartir lo que nos une.</p>
+    <main className="ng-public-community ng-profile-page">
+      <header className="ng-profile-masthead">
+        <Link to="/" className="ng-profile-back"><ArrowLeft aria-hidden="true" />Volver al inicio</Link>
+        <div className="ng-profile-section-label"><Sparkles aria-hidden="true" /> Comunidad del Séptimo</div>
+        <div className="ng-profile-heading">
+          <p className="ng-profile-index">Archivo de comunidad <span>·</span> Perfil público</p>
+          <h1>Personas que <em>hacen camino</em></h1>
+          <p>Una forma sencilla de conocernos y compartir lo que nos une.</p>
         </div>
+      </header>
 
-        {loading ? <p className="mt-12 text-center text-sm" role="status">Cargando perfil...</p> : profile ? (
-          <div className="mx-auto mt-10 max-w-lg">
-            <PublicProfileCard profile={profile} />
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              {user?.id === profile.user_id && <Button asChild variant="outline" className="rounded-xl"><Link to="/mi-perfil"><Pencil className="mr-2 h-4 w-4" />Editar mi perfil</Link></Button>}
-              {user?.internal_access === true && user.id !== profile.user_id && <Button type="button" disabled={followBusy} onClick={() => void toggleFollow()} className="rounded-xl"><span className="mr-2">{followStatus === "accepted" ? <Check className="h-4 w-4" /> : followStatus === "pending" ? <Clock3 className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}</span>{followBusy ? "Actualizando..." : followStatus === "accepted" ? "Siguiendo · dejar de seguir" : followStatus === "pending" ? "Solicitud pendiente · cancelar" : "Seguir"}</Button>}
-              <Button type="button" variant="outline" onClick={() => void copyLink()} className="rounded-xl">{copied ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}{copied ? "Enlace copiado" : "Compartir enlace"}</Button>
-            </div>
-            {error && <p role="alert" className="mt-4 text-center text-sm text-red-700 dark:text-red-300">{error}</p>}
+      {loading ? (
+        <p className="ng-profile-loading" role="status">Cargando perfil...</p>
+      ) : profile ? (
+        <section className="ng-profile-view" aria-label="Perfil de la comunidad">
+          <div className="ng-profile-context">
+            <span className="ng-profile-context-number">07</span>
+            <p>COMUNIDAD<br />EN MOVIMIENTO</p>
+            <span className="ng-profile-context-rule" />
+            <p className="ng-profile-context-note">Un espacio para compartir la historia y el camino de cada integrante.</p>
           </div>
-        ) : (
-          <section className="mx-auto mt-10 max-w-lg rounded-[28px] border border-[#d8dccd] bg-[#fbfaf6] p-8 text-center shadow-sm dark:border-white/10 dark:bg-[#18291f]">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#e9ebde] text-[#31513b] dark:bg-[#31513b] dark:text-white"><LockKeyhole className="h-6 w-6" /></span>
-            <h2 className="mt-5 font-serif text-2xl">{notFound ? "Perfil no disponible" : "No se pudo cargar el perfil"}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{notFound ? "Puede que su titular haya elegido mantenerlo privado o que el enlace ya no exista." : error || "Intentá nuevamente en unos instantes."}</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2"><Button asChild variant="outline" className="rounded-xl"><Link to="/">Volver al inicio</Link></Button><Button type="button" variant="ghost" className="rounded-xl" onClick={() => setRetryKey((current) => current + 1)}>Reintentar</Button></div>
-          </section>
-        )}
-      </div>
-    </div>
+          <div className="ng-profile-content">
+            <PublicProfileCard profile={profile} />
+            <div className="ng-profile-actions">
+              {user?.id === profile.user_id && <Button asChild variant="outline"><Link to="/mi-perfil"><Pencil aria-hidden="true" />Editar mi perfil</Link></Button>}
+              {user?.internal_access === true && user.id !== profile.user_id && <Button type="button" disabled={followBusy} onClick={() => void toggleFollow()}><span>{followStatus === "accepted" ? <Check aria-hidden="true" /> : followStatus === "pending" ? <Clock3 aria-hidden="true" /> : <UserPlus aria-hidden="true" />}</span>{followBusy ? "Actualizando..." : followStatus === "accepted" ? "Siguiendo · dejar de seguir" : followStatus === "pending" ? "Solicitud pendiente · cancelar" : "Seguir"}</Button>}
+              <Button type="button" variant="outline" onClick={() => void copyLink()}>{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? "Enlace copiado" : "Compartir enlace"}</Button>
+            </div>
+            {error && <p role="alert" className="ng-profile-error">{error}</p>}
+          </div>
+        </section>
+      ) : (
+        <section className="ng-profile-unavailable" aria-labelledby="profile-error-title">
+          <span><LockKeyhole aria-hidden="true" /></span>
+          <div>
+            <p className="ng-kicker">Perfil de la comunidad</p>
+            <h2 id="profile-error-title">{notFound ? "Perfil no disponible" : "No se pudo cargar el perfil"}</h2>
+            <p>{notFound ? "Puede que su titular haya elegido mantenerlo privado o que el enlace ya no exista." : error || "Intentá nuevamente en unos instantes."}</p>
+            <div className="ng-profile-actions"><Button asChild variant="outline"><Link to="/">Volver al inicio</Link></Button><Button type="button" variant="ghost" onClick={() => setRetryKey((current) => current + 1)}>Reintentar</Button></div>
+          </div>
+        </section>
+      )}
+    </main>
   );
 }

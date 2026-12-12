@@ -74,75 +74,32 @@ const VerificarEmail = () => {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25 flex items-center justify-center p-4">
-      <div className="max-w-md w-full">
-        <div className="bg-card border rounded-lg p-8 shadow-lg">
-          {/* Icon */}
-          <div className="flex justify-center mb-6">
-            {status === "loading" && (
-              <Loader2 className="w-16 h-16 text-primary animate-spin" />
-            )}
-            {status === "success" && (
-              <CheckCircle2 className="w-16 h-16 text-green-500" />
-            )}
-            {status === "error" && (
-              <XCircle className="w-16 h-16 text-destructive" />
-            )}
-          </div>
-
-          {/* Title */}
-          <h1 className="text-2xl font-bold text-center mb-4">
-            {status === "loading" && "Verificando email..."}
-            {status === "success" && "¡Email verificado!"}
-            {status === "error" && "Error de verificación"}
-          </h1>
-
-          {/* Message */}
-          <p className="text-center text-muted-foreground mb-6">
-            {message}
-          </p>
-
-          {/* Actions */}
-          <div className="space-y-3">
-            {status === "success" && (
-              <Button
-                className="w-full"
-                onClick={() => navigate("/mi-perfil?auth=login")}
-              >
-                Ir a mi perfil
-              </Button>
-            )}
-            
-            {status === "error" && (
-              <>
-                <Button
-                  className="w-full"
-                  onClick={() => navigate("/mi-perfil?auth=login")}
-                >
-                  Ir a mi perfil
-                </Button>
-                <Button
-                  variant="outline"
-                  className="w-full gap-2"
-                  onClick={() => navigate("/?auth=login")}
-                >
-                  <Mail className="w-4 h-4" />
-                  Volver a inicio de sesión
-                </Button>
-              </>
-            )}
-          </div>
+    <main className="ng-public-community ng-verification-page">
+      <div className="ng-verification-index" aria-hidden="true"><span>07</span><i /></div>
+      <section className={`ng-verification-sheet state-${status}`} aria-labelledby="verification-title" aria-live="polite">
+        <div className="ng-verification-status">
+          {status === "loading" && <Loader2 aria-hidden="true" />}
+          {status === "success" && <CheckCircle2 aria-hidden="true" />}
+          {status === "error" && <XCircle aria-hidden="true" />}
+          <span>{status === "loading" ? "Comprobando identidad" : status === "success" ? "Confirmación completa" : "Atención requerida"}</span>
         </div>
-
-        {/* Help text */}
-        <p className="text-center text-sm text-muted-foreground mt-6">
-          ¿Necesitas ayuda?{" "}
-          <a href="/contacto" className="text-primary hover:underline">
-            Contáctanos
-          </a>
-        </p>
-      </div>
-    </div>
+        <h1 id="verification-title">
+          {status === "loading" && "Verificando email..."}
+          {status === "success" && "¡Email verificado!"}
+          {status === "error" && "Error de verificación"}
+        </h1>
+        <p className="ng-verification-message">{message}</p>
+        <div className="ng-verification-progress" aria-hidden="true"><span className={status} /></div>
+        <div className="ng-verification-actions">
+          {status === "success" && <Button onClick={() => navigate("/mi-perfil?auth=login")}>Ir a mi perfil</Button>}
+          {status === "error" && <>
+            <Button onClick={() => navigate("/mi-perfil?auth=login")}>Ir a mi perfil</Button>
+            <Button variant="outline" onClick={() => navigate("/?auth=login")}><Mail aria-hidden="true" />Volver a inicio de sesión</Button>
+          </>}
+        </div>
+        <p className="ng-verification-help">¿Necesitas ayuda? <a href="/contacto">Contáctanos</a></p>
+      </section>
+    </main>
   );
 };
 

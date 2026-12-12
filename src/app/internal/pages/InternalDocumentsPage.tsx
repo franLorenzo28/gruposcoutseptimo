@@ -16,7 +16,7 @@ export default function InternalDocumentsPage() {
   if (!session) return null;
 
   return (
-    <section className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+    <section className="ng-internal-documents mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       <InternalPageHeader
         eyebrow="Centro documental"
         title="Documentos internos"
@@ -24,7 +24,7 @@ export default function InternalDocumentsPage() {
         meta={<Badge variant="outline" className="rounded-full bg-background/80">Unidad activa: {ramaConfig[activeRama].titulo}</Badge>}
       />
 
-      <div className="flex flex-wrap gap-2">
+      <div className="ng-internal-filter-tabs flex flex-wrap gap-2">
         {allowedRamas.map((rama) => (
           <Button
             key={rama}
@@ -38,7 +38,7 @@ export default function InternalDocumentsPage() {
         ))}
       </div>
 
-      <div className="rounded-[26px] border border-border/70 bg-card/85 p-4 shadow-[0_14px_40px_-28px_hsla(0,0%,0%,0.35)] sm:p-5">
+      <div className="ng-internal-documents-surface rounded-[26px] border border-border/70 bg-card/85 p-4 shadow-[0_14px_40px_-28px_hsla(0,0%,0%,0.35)] sm:p-5">
         <DocumentsList rama={activeRama} />
       </div>
     </section>

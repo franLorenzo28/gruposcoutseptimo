@@ -110,13 +110,13 @@ export function InternalResourceCollection({ title, description, category }: Pro
   };
 
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6">
+    <section className="ng-internal-resource-collection mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6">
       <InternalPageHeader eyebrow="Recursos por unidad" title={title} description={description}
         meta={<Badge variant="outline">{ramaConfig[activeRama].titulo}</Badge>} />
-      {allowedRamas.length > 1 && <div className="flex flex-wrap gap-2" aria-label="Seleccionar unidad">
+      {allowedRamas.length > 1 && <div className="ng-internal-filter-tabs flex flex-wrap gap-2" aria-label="Seleccionar unidad">
         {allowedRamas.map((rama) => <Button key={rama} variant={rama === activeRama ? "default" : "outline"} onClick={() => setActiveRama(rama)}>{ramaConfig[rama].titulo}</Button>)}
       </div>}
-      {canPublish && <div className="rounded-xl border border-border bg-card p-4">
+      {canPublish && <div className="ng-internal-upload-task rounded-xl border border-border bg-card p-4">
         <label htmlFor={`resource-upload-${category}`} className="mb-2 block text-sm font-semibold">Publicar archivos para {ramaConfig[activeRama].titulo}</label>
         <input id={`resource-upload-${category}`} type="file" multiple disabled={busy} onChange={(event) => void handleUpload(event)}
           accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,.txt,.csv,.zip"
@@ -129,7 +129,7 @@ export function InternalResourceCollection({ title, description, category }: Pro
       </div>}
       {loading ? <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Cargando archivos…</p>
         : documents.length === 0 ? <Card><CardContent className="py-10 text-center text-sm text-muted-foreground">Todavía no hay archivos publicados para {ramaConfig[activeRama].titulo}.</CardContent></Card>
-          : <ul className="space-y-3">{documents.map((document) => <li key={document.id}>
+          : <ul className="ng-internal-file-list space-y-3">{documents.map((document) => <li key={document.id}>
             <Card><CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div className="flex min-w-0 items-center gap-3"><FileText className="size-5 shrink-0 text-primary" aria-hidden="true" /><div className="min-w-0">
                 <p className="break-words text-sm font-semibold">{document.nombre}</p>

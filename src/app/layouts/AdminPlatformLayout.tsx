@@ -6,11 +6,11 @@ import { AdminPlatformNav } from "@/app/components/AdminPlatformNav";
 
 export function AdminPlatformLayout() {
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,hsla(var(--background)/1)_0%,hsla(var(--muted)/0.18)_100%)]">
+    <div className="ng-admin-root min-h-screen bg-background">
       <ScrollAlInicio />
       <SaltarAlContenido />
       <AdminPlatformNav />
-      <main id="main-content" tabIndex={-1} className="min-h-screen">
+      <main id="main-content" tabIndex={-1} className="ng-admin-body min-h-screen">
         <TransicionRuta>
           <Outlet />
         </TransicionRuta>

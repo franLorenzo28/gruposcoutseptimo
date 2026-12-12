@@ -222,13 +222,13 @@ const EventCard = ({ event, index, isAdmin, onUpdate }: {
   return (
     <Reveal delay={index * 0.08}>
       <Card
-        className="card-hover overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group h-full flex flex-col bg-background/70 backdrop-blur-sm shadow-sm hover:shadow-lg"
+        className="nueva-event-board__record card-hover overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group h-full flex flex-col bg-background/70 backdrop-blur-sm shadow-sm hover:shadow-lg"
         role="article"
         aria-labelledby={`event-title-${event.id}`}
       >
         <div className="relative">
-          <div className="h-2.5 bg-foreground/10 animate-gradient-x"></div>
-          <div className="relative aspect-video overflow-hidden border-b border-border/60 bg-card">
+          <div className="nueva-event-board__rule h-2.5 bg-foreground/10 animate-gradient-x"></div>
+          <div className="nueva-event-board__image-zone relative aspect-video overflow-hidden border-b border-border/60 bg-card">
             {imageFailed ? (
               <div className="relative flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-primary/10 via-card to-muted/45">
                 <div className="absolute inset-0 border border-border/60" aria-hidden="true" />
@@ -405,13 +405,13 @@ const MobileEventAccordion = ({ events }: {
             <AccordionItem
               key={event.id}
               value={`event-${event.id}`}
-              className="overflow-hidden rounded-xl border border-border/70 bg-background/70 backdrop-blur-sm"
+              className="nueva-event-board__accordion overflow-hidden rounded-xl border border-border/70 bg-background/70 backdrop-blur-sm"
             >
               <AccordionTrigger className="px-4 py-3 hover:no-underline">
-                <div className="min-w-0 text-left">
+                <div className="nueva-event-board__accordion-heading min-w-0 text-left">
                   <p className="text-base font-semibold leading-tight">{event.title}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{event.date}</p>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="nueva-event-board__labels mt-2 flex flex-wrap gap-2">
                     <span className="rounded-full bg-muted/30 px-2.5 py-1 text-[11px] font-semibold text-primary">
                       {event.type}
                     </span>
@@ -545,9 +545,9 @@ const Events = () => {
     <section
       aria-label="Eventos scouts"
       role="region"
-      className="container mx-auto py-8 sm:py-12"
+      className="nueva-event-board container mx-auto py-8 sm:py-12"
     >
-      <div className="mb-8 text-center">
+      <div className="nueva-event-board__heading mb-8 text-center">
         <Reveal>
           <div className="flex items-center justify-center gap-3">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
@@ -566,7 +566,7 @@ const Events = () => {
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="nueva-event-board__loading grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {[...Array(3)].map((_, i) => (
             <Card key={i} className="bg-muted/50 border-dashed animate-pulse">
               <div className="h-48 bg-muted rounded-t-lg"></div>
@@ -581,7 +581,7 @@ const Events = () => {
           ))}
         </div>
        ) : loadError ? (
-        <div role="alert" className="rounded-xl border border-destructive/40 bg-card px-6 py-8 text-center">
+        <div role="alert" className="nueva-event-board__feedback rounded-xl border border-destructive/40 bg-card px-6 py-8 text-center">
           <h3 className="text-xl font-semibold">No pudimos cargar la cartelera</h3>
           <p className="mt-2 text-sm text-muted-foreground">Intenta de nuevo o consúltanos por las próximas actividades.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -592,7 +592,7 @@ const Events = () => {
        ) : upcomingEvents.length > 0 ? (
          <>
            <MobileEventAccordion events={upcomingEvents} />
-           <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
+           <div className="nueva-event-board__desktop-list hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12">
              {upcomingEvents.map((event, index) => (
               <EventCard
                 key={event.id}
@@ -606,7 +606,7 @@ const Events = () => {
         </>
       ) : (
         <Reveal>
-          <div className="text-center py-16 px-6 bg-muted/30 rounded-lg border-2 border-dashed border-border">
+          <div className="nueva-event-board__empty text-center py-16 px-6 bg-muted/30 rounded-lg border-2 border-dashed border-border">
             <Calendar className="mx-auto h-12 w-12 text-muted-foreground" />
             <h3 className="mt-4 text-xl font-semibold">
               No hay eventos próximos
@@ -620,7 +620,7 @@ const Events = () => {
 
       {/* BAUEN Special Section */}
       <Reveal>
-        <Card className="bg-background/70 backdrop-blur-sm border-2 border-primary/30 shadow-xl group overflow-hidden mt-16">
+        <Card className="nueva-event-board__bauen bg-background/70 backdrop-blur-sm border-2 border-primary/30 shadow-xl group overflow-hidden mt-16">
           <CardContent className="p-6 sm:p-8 md:p-10">
             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex-1 space-y-5">

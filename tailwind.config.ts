@@ -18,6 +18,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ["var(--font-display, Fraunces)", "Georgia", "serif"],
+        body: ["var(--font-body, DM Sans)", "ui-sans-serif", "system-ui"],
+      },
       screens: {
         xs: "480px",
       },
@@ -74,9 +78,9 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        "scout-red": "hsl(var(--scout-red))",
-        "scout-yellow": "hsl(var(--scout-yellow))",
-        "scout-black": "hsl(var(--scout-black))",
+        "scout-red": "var(--scout-red)",
+        "scout-yellow": "var(--scout-yellow)",
+        "scout-black": "var(--scout-black)",
       },
       borderRadius: {
         lg: "var(--radius)",

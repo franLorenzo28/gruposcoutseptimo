@@ -730,12 +730,24 @@ const Auth = () => {
   };
 
   return (
-    <PageGridBackground className="overflow-hidden">
-      <div className="relative min-h-[100svh] flex items-center justify-center px-4 py-3 max-[390px]:px-3 text-foreground">
-        <div className="absolute inset-0 bg-gradient-to-br from-red-700 via-red-600 to-orange-400 dark:from-red-950 dark:via-red-900 dark:to-orange-800" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.35),transparent_55%)] dark:bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_55%)]" />
-        <div className="absolute -top-20 -right-16 h-64 w-64 rounded-full bg-white/20 dark:bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-white/15 dark:bg-white/5 blur-3xl" />
+    <PageGridBackground className="ng-auth-page">
+      <div className="ng-auth-layout">
+        <aside className="ng-auth-panel" aria-label="Grupo Scout Séptimo">
+          <Link to="/" className="ng-auth-brand">
+            <img src={logoImage} alt="" />
+            <span>Grupo Scout Séptimo</span>
+          </Link>
+          <p className="ng-auth-kicker">Montevideo · Uruguay</p>
+          <h1>Una comunidad que aprende haciendo.</h1>
+          <p className="ng-auth-lead">Un espacio para encontrarnos, compartir el camino y seguir construyendo experiencias scout.</p>
+          <div className="ng-auth-index" aria-label="Qué vas a encontrar">
+            <span><b>01</b> Comunidad</span>
+            <span><b>02</b> Actividades</span>
+            <span><b>03</b> Historias</span>
+          </div>
+          <p className="ng-auth-panel-note">La aventura se vive en equipo.</p>
+        </aside>
+        <div className="ng-auth-form">
       {showWhatsappContacts ? (
         <RegistroContactoWhatsApp
           nombreCompleto={recentSignupName}
@@ -748,11 +760,7 @@ const Auth = () => {
           errorMessage={inlineMessage}
         />
       ) : needsGoogleCompletion ? (
-        <Card className="w-full max-w-lg border border-white/30 dark:border-white/10 bg-background/85 dark:bg-background/80 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/20 via-orange-400/10 to-transparent" />
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-yellow-400/80" />
-          </div>
+        <Card className="ng-auth-card w-full max-w-lg relative overflow-hidden">
           <CardHeader className="text-center text-foreground relative z-10 px-5 pb-4 max-[390px]:px-4">
             <div className="flex justify-center mb-4">
               <div className="relative h-20 w-20 sm:h-24 sm:w-24">
@@ -915,29 +923,13 @@ const Auth = () => {
           </CardContent>
         </Card>
       ) : processingOAuth ? (
-        <Card className="w-full max-w-md border border-white/30 dark:border-white/10 bg-background/85 dark:bg-background/80 backdrop-blur-xl shadow-2xl">
+        <Card className="ng-auth-card w-full max-w-md">
           <CardContent className="pt-6">
             <PageLoader compact message="Procesando inicio de sesión con Google..." className="min-h-0 py-8" />
           </CardContent>
         </Card>
       ) : (
-        <Card className="w-full max-w-lg border border-white/30 dark:border-white/10 bg-background/85 dark:bg-background/80 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-          <div className="absolute inset-0 pointer-events-none">
-            <div
-              className={
-                isLogin
-                  ? "absolute inset-0 bg-gradient-to-br from-red-500/25 via-red-500/10 to-transparent"
-                  : "absolute inset-0 bg-gradient-to-br from-yellow-400/20 via-orange-400/10 to-transparent"
-              }
-            />
-            <div
-              className={
-                isLogin
-                  ? "absolute top-0 left-0 right-0 h-1.5 bg-red-600/80"
-                  : "absolute top-0 left-0 right-0 h-1.5 bg-yellow-400/80"
-              }
-            />
-          </div>
+        <Card className="ng-auth-card w-full max-w-lg relative overflow-hidden">
           <CardHeader className="text-center text-foreground relative z-10 px-4 pb-3 pt-4 sm:px-5">
             <div className="flex justify-center mb-2">
               <div className="relative h-14 w-14 sm:h-16 sm:w-16">
@@ -1303,6 +1295,7 @@ const Auth = () => {
           </CardContent>
         </Card>
       )}
+      </div>
       </div>
     </PageGridBackground>
   );

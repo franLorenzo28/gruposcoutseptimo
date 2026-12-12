@@ -139,27 +139,27 @@ export default function PublicAuthDialog() {
 
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) close(); }}>
-      <DialogContent className="max-h-[min(92dvh,780px)] max-w-md overflow-y-auto border-0 bg-[#fbfaf6] p-0 text-[#192820] shadow-[0_32px_100px_rgba(5,24,14,.4)] [&>button]:z-10 [&>button]:text-white dark:bg-[#16251d] dark:text-[#f6f3e9] sm:rounded-[28px]">
-        <div className="relative overflow-hidden bg-[#193b2c] px-8 pb-7 pt-8 text-[#f9f5e9]">
-          <span className="absolute -right-10 -top-16 h-48 w-48 rounded-full border-[28px] border-[#e5bd63]/20" aria-hidden="true" />
+      <DialogContent className="ng-public-auth-modal max-h-[min(92dvh,780px)] max-w-md overflow-y-auto bg-background p-0 text-foreground [&>button]:text-foreground">
+        <div className="relative overflow-hidden bg-scout-black px-6 pb-6 pt-7 text-white sm:px-8">
+          <span className="absolute inset-x-0 bottom-0 h-1 bg-scout-yellow" aria-hidden="true" />
           <div className="relative flex items-center gap-3">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 p-2"><img src={logo} alt="" className="h-10 w-10 object-contain" /></span>
-            <span className="text-[11px] font-bold uppercase tracking-[.22em] text-[#e5bd63]">Grupo Scout Séptimo</span>
+            <span className="grid h-12 w-12 place-items-center rounded-sm bg-scout-red p-2"><img src={logo} alt="" className="h-9 w-9 object-contain" /></span>
+            <span className="text-[11px] font-bold uppercase tracking-[.18em] text-scout-yellow">Grupo Scout Séptimo</span>
           </div>
           <DialogHeader className="relative mt-6 text-left">
-            <DialogTitle className="font-serif text-3xl font-semibold tracking-tight text-[#f9f5e9]">
+            <DialogTitle className="font-display text-3xl font-bold tracking-tight text-white">
               {mode === "login" ? "Qué bueno verte de nuevo" : "Sumate a la comunidad"}
             </DialogTitle>
-            <DialogDescription className="mt-1 text-sm leading-relaxed text-[#f9f5e9]/75">
+            <DialogDescription className="mt-1 text-sm leading-relaxed text-white/75">
               {mode === "login" ? "Ingresá a tu cuenta para explorar y cuidar tu perfil." : "Creá tu perfil público. El acceso interno lo habilita el administrador."}
             </DialogDescription>
           </DialogHeader>
         </div>
         <div className="space-y-5 px-8 pb-8 pt-6">
           <Tabs value={mode} onValueChange={(value) => setMode(value as Mode)}>
-            <TabsList className="grid h-11 w-full grid-cols-2 rounded-xl bg-[#e9e8dc] p-1 dark:bg-white/10">
-              <TabsTrigger value="login" className="rounded-lg">Ingresar</TabsTrigger>
-              <TabsTrigger value="register" className="rounded-lg">Crear cuenta</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="login">Ingresar</TabsTrigger>
+              <TabsTrigger value="register">Crear cuenta</TabsTrigger>
             </TabsList>
           </Tabs>
           <form className="space-y-4" onSubmit={submit}>

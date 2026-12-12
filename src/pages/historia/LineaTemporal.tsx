@@ -50,15 +50,15 @@ const Historia = () => {
   ];
 
   return (
-    <div className="min-h-screen">
-      <section className="relative overflow-hidden pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-background via-background/95 to-muted/25">
+    <div className="nueva-linea-temporal min-h-screen">
+      <section className="nueva-linea-temporal__hero relative overflow-hidden pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-background via-background/95 to-muted/25">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="bg-blob w-80 h-80 bg-primary/10 -top-20 -right-16 float-slow" />
           <div className="bg-blob w-72 h-72 bg-muted/20 -bottom-24 -left-10 drift-slow" />
           <div className="bg-blob w-20 h-20 sm:w-32 sm:h-32 bg-yellow-400/22 top-[57%] left-[6%] float-slow" />
         </div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
+        <div className="nueva-linea-temporal__hero-inner container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="nueva-linea-temporal__hero-copy max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 bg-muted/30 backdrop-blur-sm rounded-full mb-4 sm:mb-6 shadow-sm">
               <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
               <span className="text-primary font-semibold text-xs sm:text-sm md:text-base">
@@ -77,9 +77,9 @@ const Historia = () => {
         </div>
       </section>
 
-      <section className="section-padding bg-muted/35">
+      <section className="nueva-linea-temporal__archive section-padding bg-muted/35">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12 mb-12 sm:mb-16">
+          <div className="nueva-linea-temporal__origin grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12 mb-12 sm:mb-16">
             <div className="text-center lg:text-left">
               <OptimizedImage
                 src={emblemImages.src}
@@ -108,19 +108,19 @@ const Historia = () => {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="nueva-linea-temporal__track relative">
             <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-foreground/20"></div>
 
             <div className="space-y-12 sm:space-y-16">
               {milestones.map((milestone, index) => (
                 <div
                   key={index}
-                  className={`flex flex-col md:flex-row gap-6 sm:gap-8 items-center ${
+                  className={`nueva-linea-temporal__entry flex flex-col md:flex-row gap-6 sm:gap-8 items-center ${
                     index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                   }`}
                 >
                   <div className="flex-1">
-                    <Card className="card-hover border-2 hover:border-primary/50 transition-all duration-500 shadow-lg">
+                    <Card className="nueva-linea-temporal__entry-card card-hover border-2 hover:border-primary/50 transition-all duration-500 shadow-lg">
                       <CardContent className="p-5 sm:p-6 lg:p-8">
                         <div className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary mb-3 sm:mb-4 transition-transform duration-300 hover:scale-110">
                           {milestone.year}

@@ -1,22 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Reveal } from "@/components/Reveal";
 import NovedadesRecientes from "@/components/sections/NovedadesRecientes";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { getOptimizedImageProps } from "@/lib/optimized-images";
-import {
-  Archive,
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Search,
-  Sparkles,
-} from "lucide-react";
+import { Archive, ArrowLeft, ArrowRight, BookOpen, Search, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
-import { cn } from "@/lib/utils";
 
 type ArchiveSection = {
   title: string;

@@ -13,24 +13,24 @@ All colors MUST be HSL.
 
   :root {
     /* Core palette: background, surface and card */
-    --background: 220 18% 97%;
-    --foreground: 222 30% 10%;
-    --surface: 220 16% 94%;
-    --surface-foreground: 222 30% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 28% 12%;
+    --background: 42 35% 96%;
+    --foreground: 24 14% 13%;
+    --surface: 42 24% 92%;
+    --surface-foreground: 24 14% 13%;
+    --card: 42 38% 98%;
+    --card-foreground: 24 14% 13%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 28% 12%;
+    --popover: 42 38% 98%;
+    --popover-foreground: 24 14% 13%;
 
-    --primary: 0 78% 40%;
+    --primary: 0 78% 36%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 45 92% 54%;
     --secondary-foreground: 222 30% 10%;
 
-    --muted: 220 14% 89%;
-    --muted-foreground: 220 12% 35%;
+    --muted: 40 15% 89%;
+    --muted-foreground: 25 8% 35%;
 
     --accent: 45 96% 55%;
     --accent-foreground: 222 30% 10%;
@@ -38,22 +38,22 @@ All colors MUST be HSL.
   --accent-hover: 45 92% 50%;
   
   /* Nav hover - subtle and discrete */
-  --nav-hover: 220 14% 90%;
-  --nav-hover-foreground: 222 30% 10%;
+  --nav-hover: 40 18% 88%;
+  --nav-hover-foreground: 24 14% 13%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-  --border: 220 14% 65%;
-  --input: 220 14% 58%;
-    --ring: 0 92% 52%;
+  --border: 32 12% 73%;
+  --input: 32 12% 63%;
+    --ring: 48 95% 48%;
 
-    --radius: 0.75rem;
+    --radius: 0.25rem;
     
     /* Scout brand colors */
-    --scout-red: 0 100% 50%;
-    --scout-yellow: 45 85% 55%;
-    --scout-black: 0 0% 10%;
+    --scout-red: 0 78% 36%;
+    --scout-yellow: 48 95% 48%;
+    --scout-black: 24 14% 13%;
     
     /* Gradients */
     --gradient-hero: linear-gradient(135deg, hsl(0 100% 50%) 0%, hsl(20 100% 50%) 100%);
@@ -90,15 +90,15 @@ All colors MUST be HSL.
 
   .dark {
     /* Compact dark palette: app bg, raised surfaces, readable cards */
-    --background: 222 27% 8%;
-    --foreground: 210 25% 95%;
-    --surface: 222 21% 12%;
-    --surface-foreground: 210 24% 93%;
-    --card: 222 19% 15%;
-    --card-foreground: 210 22% 96%;
+    --background: 24 14% 10%;
+    --foreground: 42 25% 94%;
+    --surface: 24 13% 14%;
+    --surface-foreground: 42 25% 94%;
+    --card: 24 12% 16%;
+    --card-foreground: 42 25% 94%;
 
-    --popover: 222 19% 16%;
-    --popover-foreground: 210 24% 95%;
+    --popover: 24 12% 16%;
+    --popover-foreground: 42 25% 94%;
 
     --primary: 0 78% 45%;
     --primary-foreground: 0 0% 100%;
@@ -106,8 +106,8 @@ All colors MUST be HSL.
     --secondary: 45 92% 58%;
     --secondary-foreground: 222 30% 10%;
 
-    --muted: 222 17% 19%;
-    --muted-foreground: 215 12% 70%;
+    --muted: 24 10% 22%;
+    --muted-foreground: 38 10% 72%;
 
     --accent: 45 96% 62%;
     --accent-foreground: 222 30% 10%;
@@ -115,15 +115,15 @@ All colors MUST be HSL.
   --accent-hover: 45 94% 68%;
   
   /* Nav hover - subtle and discrete */
-  --nav-hover: 222 16% 22%;
-  --nav-hover-foreground: 210 22% 96%;
+  --nav-hover: 24 10% 24%;
+  --nav-hover-foreground: 42 25% 94%;
 
     --destructive: 0 70% 46%;
     --destructive-foreground: 0 0% 98%;
 
-  --border: 222 12% 34%;
-  --input: 222 12% 42%;
-    --ring: 0 90% 58%;
+  --border: 24 9% 34%;
+  --input: 24 9% 42%;
+    --ring: 48 95% 58%;
     --shadow-panel: 0 24px 72px -38px hsla(0 0% 0% / 0.88);
     
     --sidebar-background: 222 27% 8%;
@@ -144,7 +144,7 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'DM Sans', system-ui, sans-serif;
+    font-family: var(--font-body, 'DM Sans'), system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     font-size: clamp(0.95rem, 0.2vw + 0.9rem, 1.05rem);
     line-height: 1.65;
@@ -161,7 +161,7 @@ All colors MUST be HSL.
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold;
-    font-family: 'Fraunces', serif;
+    font-family: var(--font-display, 'Fraunces'), Georgia, serif;
     color: hsl(var(--foreground));
     text-wrap: balance;
   }
@@ -199,7 +199,7 @@ All colors MUST be HSL.
 
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
