@@ -21,7 +21,7 @@ const NotFound = () => {
           <p className="ng-eyebrow"><Compass className="h-4 w-4" /> Ruta no encontrada</p>
           <h1 className="mt-4 text-5xl sm:text-7xl">Este camino termina acá.</h1>
           <p className="mt-4 max-w-xl text-base text-muted-foreground">
-            La pagina que buscaste no existe o fue movida. Te ayudamos a retomar el camino.
+            La página que buscaste no existe o fue movida. Te ayudamos a retomar el camino.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild>

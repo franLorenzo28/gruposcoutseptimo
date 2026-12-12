@@ -639,19 +639,19 @@ const Events = () => {
                 <div className="flex flex-wrap gap-3">
                   <Badge
                     variant="outline"
-                    className="px-4 py-2 text-base bg-muted/30 text-primary border-primary/30 transition-transform hover:scale-105"
+                    className="nueva-event-board__tag px-4 py-2 text-base bg-muted/30 text-primary border-primary/30 transition-transform hover:scale-105"
                   >
                     Creado en 2004
                   </Badge>
                   <Badge
                     variant="secondary"
-                    className="px-4 py-2 text-base bg-muted/40 text-accent-foreground border-accent/30 transition-transform hover:scale-105"
+                    className="nueva-event-board__tag px-4 py-2 text-base bg-muted/40 text-accent-foreground border-accent/30 transition-transform hover:scale-105"
                   >
                     +300 Participantes
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="px-4 py-2 text-base bg-muted text-muted-foreground border-muted-foreground/20 transition-transform hover:scale-105"
+                    className="nueva-event-board__tag px-4 py-2 text-base bg-muted text-muted-foreground border-muted-foreground/20 transition-transform hover:scale-105"
                   >
                     Tradición Nacional
                   </Badge>

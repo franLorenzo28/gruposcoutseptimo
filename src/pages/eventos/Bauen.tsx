@@ -144,7 +144,7 @@ const Bauen = () => {
         `}
       </style>
 
-      <PageGridBackground className="nueva-bauen theme-readable-page scroll-smooth">
+      <PageGridBackground className="nueva-bauen scroll-smooth">
         {/* Dot Navigation */}
         <nav
           className="nueva-bauen__index fixed right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-3"
@@ -234,7 +234,7 @@ const Bauen = () => {
               <Reveal delay={0} animationClassName="animate-in fade-in slide-in-from-bottom-4">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6 border border-primary/20 backdrop-blur-sm">
                   <Flag className="w-4 h-4 text-primary [animation:bauen-spin-slow_8s_linear_infinite]" />
-                  <span className="text-primary font-semibold text-sm tracking-wide">
+                  <span className="nueva-bauen__hero-label-text font-semibold text-sm tracking-wide">
                     Desde 2004 — Competencia entre Grupos Scouts
                   </span>
                 </div>
@@ -249,13 +249,13 @@ const Bauen = () => {
               </Reveal>
 
               <Reveal delay={0.2} animationClassName="animate-in fade-in slide-in-from-bottom-6">
-                <p className="text-xl sm:text-2xl md:text-3xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-6">
+                <p className="nueva-bauen__hero-lead text-xl sm:text-2xl md:text-3xl max-w-3xl mx-auto leading-relaxed mb-6">
                   Construyendo juntos los ideales del Escultismo
                 </p>
               </Reveal>
 
               <Reveal delay={0.25} animationClassName="animate-in fade-in slide-in-from-bottom-6">
-                <p className="text-base sm:text-lg text-white/40 max-w-2xl mx-auto leading-relaxed mb-12">
+                <p className="nueva-bauen__hero-description text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-12">
                   Bauen significa <em className="text-primary/80 not-italic font-medium">"construir"</em>. Una excusa para conocer otros grupos, practicar la empatía y sentir el verdadero espíritu scout.
                 </p>
               </Reveal>

@@ -1,4 +1,3 @@
-﻿import { Reveal } from "@/components/Reveal";
 import { Users } from "lucide-react";
 
 const Compania = () => {

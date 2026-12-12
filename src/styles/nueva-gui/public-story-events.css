@@ -62,6 +62,34 @@ body {
   outline-offset: 3px;
 }
 
+body:has(.nueva-movimiento) nav[aria-label="Volver a la sección"],
+body:has(.nueva-bauen) nav[aria-label="Volver a la sección"],
+body:has(.nueva-historia) nav[aria-label="Volver a la sección"],
+body:has(.nueva-eventos) nav[aria-label="Volver a la sección"],
+body:has(.nueva-jamborees) nav[aria-label="Volver a la sección"] {
+  position: absolute;
+  inset-block-start: 84px;
+  inset-inline-end: clamp(var(--space-md), 3vw, var(--space-2xl));
+  z-index: var(--z-raised);
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0 !important;
+}
+
+body:has(.nueva-movimiento) nav[aria-label="Volver a la sección"] a,
+body:has(.nueva-bauen) nav[aria-label="Volver a la sección"] a,
+body:has(.nueva-historia) nav[aria-label="Volver a la sección"] a,
+body:has(.nueva-eventos) nav[aria-label="Volver a la sección"] a,
+body:has(.nueva-jamborees) nav[aria-label="Volver a la sección"] a {
+  min-height: 44px;
+  border: 1px solid var(--color-control-on-dark-edge) !important;
+  border-radius: 2px !important;
+  background: var(--scout-black-soft) !important;
+  padding-inline: var(--space-md) !important;
+  color: var(--color-text-on-dark) !important;
+}
+
 /* The group chronicle opens as an archive photograph, then turns into a dated register. */
 .nueva-historia__hero {
   min-height: min(760px, 82svh);
@@ -533,6 +561,10 @@ body {
   -webkit-text-fill-color: currentColor;
 }
 
+.nueva-movimiento__hero-label-text {
+  color: var(--color-text-on-photo) !important;
+}
+
 .nueva-movimiento__hero-label svg {
   color: var(--scout-yellow) !important;
 }
@@ -553,7 +585,7 @@ body {
 
 .nueva-movimiento__hero-title span:last-of-type {
   color: var(--scout-yellow) !important;
-  -webkit-text-fill-color: currentColor;
+  -webkit-text-fill-color: var(--scout-yellow) !important;
   text-shadow: none !important;
 }
 
@@ -567,7 +599,7 @@ body {
 .nueva-movimiento__hero button {
   min-height: 48px;
   border-radius: 2px !important;
-  color: var(--color-yellow-ink) !important;
+  color: var(--color-accent-ink) !important;
 }
 
 .nueva-movimiento__chapter {
@@ -764,6 +796,48 @@ body {
   border-radius: 2px !important;
 }
 
+.nueva-event-board__loading {
+  display: block !important;
+}
+
+.nueva-event-board__loading > div {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  column-gap: clamp(var(--space-lg), 4vw, var(--space-2xl));
+  min-height: 250px;
+  margin-block: var(--space-lg);
+  border: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  animation: none !important;
+}
+
+.nueva-event-board__loading > div > div:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  height: auto !important;
+  min-height: 250px;
+  border-radius: 0 !important;
+  background: var(--color-paper-2) !important;
+}
+
+.nueva-event-board__loading > div > div:nth-child(2) {
+  grid-column: 2;
+  padding: var(--space-md) 0 !important;
+}
+
+.nueva-event-board__loading > div > div:last-child {
+  grid-column: 2;
+  padding: 0 !important;
+}
+
+.nueva-event-board__loading [class*="bg-muted"] {
+  border-radius: 0 !important;
+  background: var(--color-paper-3) !important;
+}
+
 .nueva-event-board__desktop-list {
   display: block !important;
   margin-bottom: var(--space-2xl) !important;
@@ -954,6 +1028,17 @@ body {
   color: var(--color-text-on-dark) !important;
   font-size: var(--text-sm) !important;
   font-weight: 500 !important;
+}
+
+.nueva-event-board__bauen-content .nueva-event-board__tag {
+  border: 1px solid var(--color-rule-on-dark-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--color-text-on-dark) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
 }
 
 .nueva-event-board__bauen a button {
@@ -1379,6 +1464,10 @@ body {
   color: var(--scout-yellow) !important;
 }
 
+.nueva-bauen__hero-label-text {
+  color: var(--color-text-on-photo) !important;
+}
+
 .nueva-bauen__hero-title {
   text-align: left;
   font-size: clamp(5rem, 14vw, 12rem) !important;
@@ -1394,6 +1483,14 @@ body {
 .nueva-bauen__hero-copy p {
   max-width: 640px;
   margin-inline: 0 !important;
+  color: var(--color-text-on-photo-soft) !important;
+}
+
+.nueva-bauen__hero-lead {
+  color: var(--color-text-on-photo) !important;
+}
+
+.nueva-bauen__hero-description {
   color: var(--color-text-on-photo-soft) !important;
 }
 
@@ -1447,6 +1544,8 @@ body {
 
 .nueva-bauen__about > div:last-child > div > div:first-child p {
   color: var(--scout-red) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
 }
 
 .nueva-bauen__principles > div > div {
@@ -1541,6 +1640,11 @@ body {
   background: none !important;
   color: var(--scout-red) !important;
   animation: none !important;
+}
+
+.nueva-bauen__about h2 span,
+.nueva-bauen__unit-copy h2 span {
+  margin-inline-end: 0.18em;
 }
 
 .nueva-bauen__cta button {
@@ -1937,6 +2041,16 @@ body {
   .nueva-event-board__heading button {
     order: 1;
     align-self: flex-start;
+  }
+
+  .nueva-event-board__loading > div {
+    grid-template-columns: minmax(96px, 0.62fr) minmax(0, 1fr) !important;
+    min-height: 132px;
+    column-gap: var(--space-md);
+  }
+
+  .nueva-event-board__loading > div > div:first-child {
+    min-height: 132px;
   }
 
   .nueva-event-board__bauen-content > div {

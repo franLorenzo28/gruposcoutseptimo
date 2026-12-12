@@ -21,6 +21,13 @@
   background: hsl(var(--background));
 }
 
+.ng-route-return {
+  position: relative;
+  z-index: 1;
+  padding-top: 1rem !important;
+  padding-bottom: 0 !important;
+}
+
 .ng-auth-panel :focus-visible,
 .ng-staff-hero :focus-visible,
 .ng-veterans-hero :focus-visible,

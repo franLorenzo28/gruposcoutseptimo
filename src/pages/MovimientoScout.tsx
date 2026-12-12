@@ -202,7 +202,7 @@ const MovimientoScout = () => {
         `}
       </style>
 
-      <PageGridBackground className="nueva-movimiento theme-readable-page max-h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth">
+      <PageGridBackground className="nueva-movimiento max-h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth">
         {/* Dot Navigation */}
         <nav
           className="nueva-movimiento__index fixed right-4 md:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-3"
@@ -293,7 +293,7 @@ const MovimientoScout = () => {
               <Reveal delay={0} animationClassName="animate-in fade-in slide-in-from-bottom-4">
                 <div className="nueva-movimiento__hero-label inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6 border border-primary/20 backdrop-blur-sm">
                   <Compass className="w-4 h-4 text-primary [animation:spin-slow_8s_linear_infinite]" />
-                  <span className="text-primary font-semibold text-sm tracking-wide">
+                  <span className="nueva-movimiento__hero-label-text font-semibold text-sm tracking-wide">
                     55 Millones de Scouts en el Mundo
                   </span>
                 </div>
@@ -305,12 +305,12 @@ const MovimientoScout = () => {
                     Movimiento
                   </span>
                   <br />
-                  <span className="text-white/90 [text-shadow:0_0_40px_hsl(var(--primary)/0.3)]">Scout</span>
+                  <span className="nueva-movimiento__hero-second-word">Scout</span>
                 </h1>
               </Reveal>
 
               <Reveal delay={0.2} animationClassName="animate-in fade-in slide-in-from-bottom-6">
-                <p className="nueva-movimiento__hero-lead text-lg sm:text-xl md:text-2xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-12">
+                <p className="nueva-movimiento__hero-lead text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed mb-12">
                   Un movimiento mundial de educación no formal que forma jóvenes a través de valores,
                   juego y actividades al aire libre
                 </p>
