@@ -76,8 +76,8 @@ export default function Configuracion() {
   };
 
   return (
-    <PageGridBackground>
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
+    <PageGridBackground className="ng-internal-settings-background">
+      <div className="ng-internal-settings mx-auto max-w-7xl px-4 py-6 sm:py-10">
         <div className="mb-6 flex items-center gap-3">
           <Button
             variant="ghost"
@@ -93,7 +93,7 @@ export default function Configuracion() {
           </div>
         </div>
 
-        <div className="mb-5 grid grid-cols-2 gap-2 lg:hidden">
+        <div className="ng-internal-settings-mobile-tabs mb-5 grid grid-cols-2 gap-2 lg:hidden">
           {CONFIG_TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -116,8 +116,8 @@ export default function Configuracion() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[290px_minmax(0,1fr)]">
-          <aside className="hidden lg:block">
+        <div className="ng-internal-settings-layout grid grid-cols-1 gap-6 lg:grid-cols-[290px_minmax(0,1fr)]">
+          <aside className="ng-internal-settings-index hidden lg:block">
             <div className="sticky top-24 rounded-3xl border border-border/60 bg-card/80 p-3 backdrop-blur-sm">
               {groups.map((group) => (
                 <div key={group} className="mb-4 last:mb-0">
@@ -149,7 +149,7 @@ export default function Configuracion() {
             </div>
           </aside>
 
-          <section className="overflow-hidden rounded-3xl border border-border/60 bg-card/80 backdrop-blur-sm">
+          <section className="ng-internal-settings-panel overflow-hidden rounded-3xl border border-border/60 bg-card/80 backdrop-blur-sm">
             <div className="border-b border-border/60 px-5 py-4 sm:px-6">
               <h2 className="text-xl font-semibold">{activeTabConfig.label}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{activeTabConfig.description}</p>

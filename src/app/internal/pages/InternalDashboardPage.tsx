@@ -38,8 +38,7 @@ export default function InternalDashboardPage() {
   const localBackend = isLocalBackend();
   return (
     <section className="ng-internal-dashboard mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-10">
-      <InternalPageHeader eyebrow="Tu espacio en el Séptimo" title={`Hola, ${session.nombre.split(" ")[0]}`} description="Tu unidad, los próximos encuentros y lo que necesitas para participar."
-        meta={<Button asChild><Link to={`/interno/unidades/${session.rama}`}>Mi unidad · {primaryRama.titulo}<ArrowRight aria-hidden="true" /></Link></Button>} />
+      <InternalPageHeader eyebrow="Tu espacio en el Séptimo" title={`Hola, ${session.nombre.split(" ")[0]}`} description="Tu unidad, los próximos encuentros y lo que necesitas para participar." />
       <div className="ng-dashboard-workspace">
         <section className="ng-dashboard-agenda" aria-labelledby="upcoming-events">
           <div className="ng-dashboard-section-heading"><div><p>En la ruta</p><h2 id="upcoming-events">Próximos eventos</h2></div><Button asChild variant="outline" size="sm"><Link to="/interno/agenda">Ver agenda<ArrowRight aria-hidden="true" /></Link></Button></div>

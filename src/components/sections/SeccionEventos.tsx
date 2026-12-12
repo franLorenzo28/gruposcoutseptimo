@@ -222,7 +222,7 @@ const EventCard = ({ event, index, isAdmin, onUpdate }: {
   return (
     <Reveal delay={index * 0.08}>
       <Card
-        className="nueva-event-board__record card-hover overflow-hidden border-2 hover:border-primary/50 transition-all duration-300 group h-full flex flex-col bg-background/70 backdrop-blur-sm shadow-sm hover:shadow-lg"
+        className="nueva-event-board__record card-hover overflow-hidden border-2 hover:border-primary/50 transition-[border-color,transform,box-shadow] duration-300 group h-full flex flex-col bg-background/70 backdrop-blur-sm shadow-sm hover:shadow-lg"
         role="article"
         aria-labelledby={`event-title-${event.id}`}
       >
@@ -243,7 +243,7 @@ const EventCard = ({ event, index, isAdmin, onUpdate }: {
                 decoding="async"
                 width={640}
                 height={360}
-                className={`h-full w-full object-cover transition-all duration-500 ${isUnknown ? "blur-[2px] scale-105" : ""}`}
+                className={`h-full w-full object-cover transition-transform duration-500 ${isUnknown ? "blur-[2px] scale-105" : ""}`}
                 onError={() => setImageFailed(true)}
               />
             )}
@@ -258,7 +258,7 @@ const EventCard = ({ event, index, isAdmin, onUpdate }: {
             )}
           </div>
         </div>
-        <CardHeader className="space-y-3 p-4">
+        <CardHeader className="nueva-event-board__card-heading space-y-3 p-4">
           <div className="flex items-center justify-between gap-2">
             {isEditing ? (
               <Input
@@ -307,13 +307,13 @@ const EventCard = ({ event, index, isAdmin, onUpdate }: {
           ) : (
             <CardTitle
               id={`event-title-${event.id}`}
-              className="text-xl leading-tight text-foreground"
+              className="nueva-event-board__title text-xl leading-tight text-foreground"
             >
               {event.title}
             </CardTitle>
           )}
         </CardHeader>
-        <CardContent className="space-y-3 p-4 pt-0 flex-grow">
+        <CardContent className="nueva-event-board__card-content space-y-3 p-4 pt-0 flex-grow">
             <div className="space-y-2 text-sm text-foreground">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-primary shrink-0" />
@@ -621,7 +621,7 @@ const Events = () => {
       {/* BAUEN Special Section */}
       <Reveal>
         <Card className="nueva-event-board__bauen bg-background/70 backdrop-blur-sm border-2 border-primary/30 shadow-xl group overflow-hidden mt-16">
-          <CardContent className="p-6 sm:p-8 md:p-10">
+          <CardContent className="nueva-event-board__bauen-content p-6 sm:p-8 md:p-10">
             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex-1 space-y-5">
                 <div className="flex items-center">
@@ -661,7 +661,7 @@ const Events = () => {
                 <Button
                   size="lg"
                   variant="hero"
-                  className="w-full whitespace-nowrap text-base md:text-lg transition-all duration-300 hover:shadow-2xl hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="w-full whitespace-nowrap text-base md:text-lg transition-[transform,box-shadow,background-color] duration-300 hover:shadow-2xl hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   aria-label="Conoce más sobre BAUEN"
                 >
                   Conoce más sobre BAUEN

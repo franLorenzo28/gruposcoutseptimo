@@ -573,17 +573,17 @@ const Perfil = () => {
 
   if (loading) {
     return (
-      <div className="page-animate min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+      <div className="ng-internal-profile-editor page-animate min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
         <PageLoader message="Cargando tu perfil..." className="min-h-0 py-20" />
       </div>
     );
   }
 
   return (
-    <div className="page-animate min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
-      <div className="max-w-3xl mx-auto px-4 py-8">
+    <div className="ng-internal-profile-editor page-animate min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+      <div className="ng-internal-profile-editor-content max-w-3xl mx-auto px-4 py-8">
         {/* Header */}
-        <div className="flex items-center gap-4 mb-8">
+        <div className="ng-profile-edit-heading flex items-center gap-4 mb-8">
           <Button
             variant="ghost"
             size="icon"
@@ -635,7 +635,7 @@ const Perfil = () => {
         )}
 
         {/* Avatar Section */}
-        <div className="flex flex-col sm:flex-row items-center gap-6 mb-8 pb-8 border-b">
+        <div className="ng-profile-edit-identity flex flex-col sm:flex-row items-center gap-6 mb-8 pb-8 border-b">
           <div className="relative">
             <UserAvatar
               avatarUrl={avatarPreview || formData.avatar_url}

@@ -160,13 +160,13 @@ const Bauen = () => {
           >
             <span
               className={cn(
-                "h-2.5 w-2.5 rounded-full transition-all duration-500",
+                "h-2.5 w-2.5 rounded-full transition-[transform,background-color,opacity] duration-500",
                 activeSection === -1 ? "bg-primary scale-125 shadow-[0_0_8px] shadow-primary" : "bg-white/20 hover:bg-white/40"
               )}
             />
             <span
               className={cn(
-                "text-xs font-medium transition-all duration-300 opacity-0 group-hover:opacity-100",
+                "text-xs font-medium transition-[opacity,color] duration-300 opacity-0 group-hover:opacity-100",
                 activeSection === -1 ? "text-primary" : "text-white/60"
               )}
             >
@@ -182,7 +182,7 @@ const Bauen = () => {
             >
               <span
                 className={cn(
-                  "h-2.5 w-2.5 rounded-full transition-all duration-500",
+                  "h-2.5 w-2.5 rounded-full transition-[transform,background-color,opacity] duration-500",
                   activeSection === i
                     ? "bg-primary scale-125 shadow-[0_0_8px] shadow-primary"
                     : "bg-white/20 hover:bg-white/40"
@@ -190,7 +190,7 @@ const Bauen = () => {
               />
               <span
                 className={cn(
-                  "text-xs font-medium transition-all duration-300 opacity-0 group-hover:opacity-100 whitespace-nowrap",
+                  "text-xs font-medium transition-[opacity,color] duration-300 opacity-0 group-hover:opacity-100 whitespace-nowrap",
                   activeSection === i ? "text-primary" : "text-white/60"
                 )}
               >
@@ -264,7 +264,7 @@ const Bauen = () => {
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
                   <button
                     onClick={() => scrollToSection(1)}
-                    className="group relative inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-primary-foreground overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95"
+                    className="group relative inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-primary-foreground overflow-hidden transition-[transform,background-color,color] duration-300 hover:scale-105 active:scale-95"
                   >
                     <span className="absolute inset-0 bg-primary rounded-full" />
                     <span className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
@@ -321,7 +321,7 @@ const Bauen = () => {
           <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-amber-500/10 via-transparent to-transparent" aria-hidden="true" />
           <div
             className={cn(
-              "absolute top-1/2 -translate-y-1/2 -left-32 w-[40rem] h-[40rem] rounded-full blur-3xl transition-all duration-1000",
+              "absolute top-1/2 -translate-y-1/2 -left-32 w-[40rem] h-[40rem] rounded-full blur-3xl transition-[opacity,transform] duration-1000",
               "from-amber-400/30 to-amber-600/10",
               inViewSections.has(1) ? "opacity-40 scale-100" : "opacity-10 scale-75"
             )}
@@ -355,7 +355,7 @@ const Bauen = () => {
                 ].map((item, idx) => (
                   <Reveal key={idx} delay={0.1 + idx * 0.1}>
                     <div
-                      className="relative rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm transition-all duration-500 hover:bg-white/10 hover:border-white/20 group"
+                      className="relative rounded-2xl bg-white/5 border border-white/10 p-6 backdrop-blur-sm transition-[background-color,border-color] duration-500 hover:bg-white/10 hover:border-white/20 group"
                       style={{
                         animation: inViewSections.has(1) ? `bauen-fade-in-up 0.6s ease ${0.3 + idx * 0.12}s both` : undefined,
                       }}
@@ -401,7 +401,7 @@ const Bauen = () => {
 
               <div
                 className={cn(
-                  "absolute top-1/2 -translate-y-1/2 w-[40rem] h-[40rem] rounded-full blur-3xl transition-all duration-1000",
+                "absolute top-1/2 -translate-y-1/2 w-[40rem] h-[40rem] rounded-full blur-3xl transition-[opacity,transform] duration-1000",
                   isEven ? "-right-32" : "-left-32",
                   inViewSections.has(sectionIndex) ? "opacity-20 scale-100" : "opacity-5 scale-75"
                 )}
@@ -460,18 +460,18 @@ const Bauen = () => {
                             "w-32 h-32 md:w-44 md:h-44 rounded-3xl flex items-center justify-center",
                             "bg-gradient-to-br from-white/10 to-white/5 border border-white/10",
                             "shadow-2xl backdrop-blur-sm bauen-section-float",
-                            "transition-all duration-700",
+                            "transition-[opacity,transform] duration-700",
                             inViewSections.has(sectionIndex) ? "scale-100 opacity-100" : "scale-90 opacity-60"
                           )}
                         >
                           <rama.Icon
-                            className="w-16 h-16 md:w-24 md:h-24 transition-all duration-700"
+                            className="w-16 h-16 md:w-24 md:h-24 transition-transform duration-700"
                             style={{ color: rama.color }}
                           />
                         </div>
 
                         <div
-                          className="absolute -inset-4 -z-10 rounded-[2.5rem] blur-2xl transition-all duration-1000"
+                          className="absolute -inset-4 -z-10 rounded-[2.5rem] blur-2xl transition-[opacity,transform] duration-1000"
                           style={{
                             backgroundColor: rama.color + "30",
                             opacity: inViewSections.has(sectionIndex) ? 0.7 : 0,
@@ -567,7 +567,7 @@ const Bauen = () => {
               <Reveal delay={0.2}>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <button
-                    className="group relative inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-primary-foreground overflow-hidden transition-all duration-300 hover:scale-105 active:scale-95"
+                    className="group relative inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-primary-foreground overflow-hidden transition-[transform,background-color,color] duration-300 hover:scale-105 active:scale-95"
                   >
                     <span className="absolute inset-0 bg-primary rounded-full" />
                     <span className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />

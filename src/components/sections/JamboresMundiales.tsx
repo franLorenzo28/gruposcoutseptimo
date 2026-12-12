@@ -156,24 +156,24 @@ export const JamboresMundiales = () => {
             aria-pressed={selectedYear === jamboree.year}
           >
             <Card
-              className={`nueva-world-jamboree__record cursor-pointer transition-all ${
+              className={`nueva-world-jamboree__record cursor-pointer transition-[background-color,box-shadow] ${
                 selectedYear === jamboree.year
                   ? "ring-2 ring-primary bg-primary/5"
                   : "hover:shadow-lg"
               }`}
             >
-              <CardHeader className="pb-3">
+              <CardHeader className="nueva-world-jamboree__header pb-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-sm text-muted-foreground">{jamboree.year}</p>
                     <h3 className="font-bold text-lg">{jamboree.number} Jamboree</h3>
                   </div>
-                  <Badge variant="outline" className="text-xs">
+                  <Badge variant="outline" className="nueva-world-jamboree__country text-xs">
                     {jamboree.country}
                   </Badge>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-2">
+              <CardContent className="nueva-world-jamboree__content space-y-2">
                 <div>
                   <p className="text-sm font-semibold text-primary">
                     {jamboree.theme}
@@ -203,13 +203,13 @@ export const JamboresMundiales = () => {
       </div>
 
       <Card className="nueva-world-jamboree__note bg-primary/10 border-primary/20">
-        <CardHeader>
+        <CardHeader className="nueva-world-jamboree__note-header">
           <h3 className="font-semibold flex items-center gap-2">
             <ArrowRight className="w-4 h-4" />
             Información Histórica
           </h3>
         </CardHeader>
-        <CardContent className="space-y-2 text-sm">
+        <CardContent className="nueva-world-jamboree__note-content space-y-2 text-sm">
           <p>
             Los Jamborees Mundiales representan la quintaesencia del movimiento
             scout, reuniendo a miles de jóvenes de diferentes países y culturas

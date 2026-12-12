@@ -133,10 +133,10 @@ export default function PanelRama({ rama }: { rama: MiembroRama }) {
 
   return (
     <PageGridBackground>
-      <section className="container mx-auto px-4 py-5 sm:py-7">
+      <section className="ng-internal-branch container mx-auto px-4 py-5 sm:py-7">
         <div className="mx-auto max-w-7xl space-y-5 sm:space-y-6">
           <Reveal>
-            <header className="relative overflow-hidden rounded-[28px] border border-border/70 bg-[linear-gradient(135deg,hsl(var(--card))_0%,hsl(var(--card))_48%,hsla(var(--primary)/0.08)_100%)] p-4 shadow-[0_18px_50px_-24px_hsla(0,0%,0%,0.45)] sm:p-6 lg:p-7">
+            <header className="ng-internal-branch-intro relative overflow-hidden rounded-[28px] border border-border/70 bg-[linear-gradient(135deg,hsl(var(--card))_0%,hsl(var(--card))_48%,hsla(var(--primary)/0.08)_100%)] p-4 shadow-[0_18px_50px_-24px_hsla(0,0%,0%,0.45)] sm:p-6 lg:p-7">
               <div className="pointer-events-none absolute inset-0">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsla(var(--accent)/0.16),transparent_35%),radial-gradient(circle_at_85%_20%,hsla(var(--primary)/0.16),transparent_28%)]" />
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent" />
@@ -266,8 +266,8 @@ export default function PanelRama({ rama }: { rama: MiembroRama }) {
             </header>
           </Reveal>
 
-          <div className="grid gap-4 xl:grid-cols-12">
-            <section className="rounded-[26px] border border-border/70 bg-card/80 p-4 shadow-[0_14px_40px_-28px_hsla(0,0%,0%,0.4)] backdrop-blur sm:p-5 xl:col-span-8">
+          <div className="ng-internal-branch-grid grid gap-4 xl:grid-cols-12">
+            <section className="ng-internal-branch-docs rounded-[26px] border border-border/70 bg-card/80 p-4 shadow-[0_14px_40px_-28px_hsla(0,0%,0%,0.4)] backdrop-blur sm:p-5 xl:col-span-8">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <FileText className="h-5 w-5 text-primary" />

@@ -64,7 +64,7 @@ export default function Notificaciones() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6">
+    <div className="ng-internal-notifications mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6">
       <InternalPageHeader
         eyebrow="Actividad"
         title="Historial de notificaciones"
@@ -78,7 +78,7 @@ export default function Notificaciones() {
         }
       />
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="ng-internal-filter-tabs flex flex-wrap items-center gap-2">
         <Button
           size="sm"
           variant={filter === "all" ? "default" : "outline"}
@@ -109,7 +109,7 @@ export default function Notificaciones() {
           </CardContent>
         </Card>
       ) : (
-        <ul className="space-y-3">
+        <ul className="ng-internal-notification-list space-y-3">
           {visible.map((n) => {
             const isFollowRequest = n.type === "follow_request";
             const resolution = resolvedActions[n.id];

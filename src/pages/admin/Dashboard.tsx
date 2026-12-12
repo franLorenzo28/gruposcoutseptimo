@@ -1068,10 +1068,10 @@ export default function Dashboard({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background/95 to-primary/5 p-3 sm:p-5 md:p-8 animate-in fade-in duration-500">
-      <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8 md:space-y-10">
+    <div className="ng-admin-dashboard min-h-screen p-3 sm:p-5 md:p-8 animate-in fade-in duration-500">
+      <div className="ng-admin-dashboard__content max-w-7xl mx-auto space-y-6 sm:space-y-8 md:space-y-10">
         {/* Header */}
-        <Card className="relative overflow-hidden border-0 bg-background/60 backdrop-blur-xl shadow-lg ring-1 ring-border/50">
+        <Card className="ng-admin-dashboard__overview relative overflow-hidden border-0 bg-background/60 backdrop-blur-xl shadow-lg ring-1 ring-border/50">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-transparent pointer-events-none" />
           <div className="absolute -right-20 -top-20 w-64 h-64 bg-primary/10 blur-3xl rounded-full pointer-events-none" />
           <CardContent className="p-6 sm:p-8 relative z-10">
@@ -1110,7 +1110,7 @@ export default function Dashboard({
         </Card>
 
         {/* Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="ng-admin-dashboard__stats grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
           <Card className="relative overflow-hidden border-0 bg-background/60 backdrop-blur-sm shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ring-1 ring-border">
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 blur-2xl rounded-full -mr-16 -mt-16 pointer-events-none transition-all duration-500 group-hover:bg-blue-500/20" />
             <CardHeader className="pb-2">

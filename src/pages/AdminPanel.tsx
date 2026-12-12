@@ -12,7 +12,7 @@ export default function AdminPanel({ initialTab = "overview" }: AdminPanelProps)
   const navigate = useNavigate();
 
   return (
-    <div className="page-animate min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+    <div className="ng-admin-console page-animate min-h-screen bg-transparent">
       <Dashboard
         currentAccess={access}
         initialTab={initialTab}

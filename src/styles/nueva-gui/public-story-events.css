@@ -1,0 +1,2081 @@
+/* Hallmark · v2.0.0 · redesign: full · shape: scout archive / manifesto / field schedule · material: supplied group photography and recorded facts · signature: lived archive presented as a field atlas */
+/* Hallmark · pre-emit critique: the old pages repeat centred gradients and equal cards; this sheet gives the timeline, manifesto, event desk and narratives distinct reading patterns */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.nueva-historia,
+.nueva-linea-temporal,
+.nueva-movimiento,
+.nueva-eventos,
+.nueva-jamborees,
+.nueva-jambores-page,
+.nueva-bauen,
+.nueva-jamboree-detail {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+.nueva-historia :is(h1, h2, h3),
+.nueva-linea-temporal :is(h1, h2, h3),
+.nueva-movimiento :is(h1, h2, h3),
+.nueva-eventos :is(h1, h2, h3),
+.nueva-jamborees :is(h1, h2, h3),
+.nueva-jambores-page :is(h1, h2, h3),
+.nueva-bauen :is(h1, h2, h3),
+.nueva-jamboree-detail :is(h1, h2, h3) {
+  color: var(--color-ink) !important;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.nueva-historia :where(a, button),
+.nueva-linea-temporal :where(a, button),
+.nueva-movimiento :where(a, button),
+.nueva-eventos :where(a, button),
+.nueva-jamborees :where(a, button),
+.nueva-jambores-page :where(a, button),
+.nueva-bauen :where(a, button),
+.nueva-jamboree-detail :where(a, button) {
+  transition-property: color, background-color, border-color, transform, opacity;
+  transition-duration: var(--dur-short);
+  transition-timing-function: var(--ease-out);
+}
+
+.nueva-historia :where(a, button):focus-visible,
+.nueva-linea-temporal :where(a, button):focus-visible,
+.nueva-movimiento :where(a, button):focus-visible,
+.nueva-eventos :where(a, button):focus-visible,
+.nueva-jamborees :where(a, button):focus-visible,
+.nueva-jambores-page :where(a, button):focus-visible,
+.nueva-bauen :where(a, button):focus-visible,
+.nueva-jamboree-detail :where(a, button):focus-visible,
+.nueva-news-panel :where(button, a):focus-visible {
+  outline: 3px solid var(--scout-yellow) !important;
+  outline-offset: 3px;
+}
+
+/* The group chronicle opens as an archive photograph, then turns into a dated register. */
+.nueva-historia__hero {
+  min-height: min(760px, 82svh);
+  display: flex;
+  align-items: end;
+  padding-block: clamp(132px, 18vh, 190px) clamp(56px, 8vh, 92px) !important;
+  background: var(--scout-black);
+}
+
+.nueva-historia__hero > div:first-child img {
+  object-position: center 45%;
+}
+
+.nueva-historia__hero > div:first-child > div:last-child {
+  background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim-soft) 47%, var(--color-scrim-clear) 100%);
+}
+
+.nueva-historia__hero-inner {
+  width: min(100% - 2 * var(--space-lg), var(--container));
+  margin-inline: auto;
+}
+
+.nueva-historia__hero-copy {
+  max-width: 900px;
+  margin-inline: 0;
+}
+
+.nueva-historia__label {
+  border: 0 !important;
+  border-left: 4px solid var(--scout-yellow) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 2px 0 2px var(--space-md) !important;
+  color: var(--color-text-on-photo) !important;
+  backdrop-filter: none !important;
+  font-size: var(--text-sm) !important;
+}
+
+.nueva-historia__title {
+  max-width: 850px;
+  font-size: var(--text-display) !important;
+  line-height: 0.98 !important;
+  font-weight: 700 !important;
+}
+
+.nueva-historia__title span {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-historia__lead {
+  max-width: 620px;
+  color: var(--color-text-on-photo-soft) !important;
+  font-size: var(--text-lead) !important;
+  text-shadow: none !important;
+}
+
+.nueva-historia__actions button {
+  min-height: 48px;
+  border: 1px solid var(--color-rule-on-dark) !important;
+  border-radius: 2px !important;
+  background: var(--scout-yellow) !important;
+  color: var(--color-yellow-ink) !important;
+  font-weight: 700;
+}
+
+.nueva-historia__facts {
+  padding-block: 0 !important;
+  background: var(--color-paper-2);
+}
+
+.nueva-historia__facts-grid {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-lg);
+  gap: 0 !important;
+}
+
+.nueva-historia__facts-grid > div {
+  min-width: 0;
+}
+
+.nueva-historia__fact {
+  min-height: 116px;
+  border: 0 !important;
+  border-left: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nueva-historia__facts-grid > div:first-child .nueva-historia__fact {
+  border-left: 0 !important;
+}
+
+.nueva-historia__fact-content {
+  padding: var(--space-md) var(--space-lg) !important;
+}
+
+.nueva-historia__facts-grid p:first-child {
+  color: var(--scout-red) !important;
+  font-family: var(--font-display);
+  font-size: var(--text-section) !important;
+  line-height: 1;
+}
+
+.nueva-historia__facts-grid p:last-child {
+  margin-top: var(--space-xs) !important;
+  color: var(--color-muted) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.nueva-historia__timeline {
+  padding-block: var(--space-3xl) !important;
+  background: var(--color-paper);
+}
+
+.nueva-historia__timeline > div:first-child img {
+  opacity: 0.035 !important;
+}
+
+.nueva-historia__timeline > div:first-child > div:last-child {
+  background: linear-gradient(180deg, var(--color-paper-2), var(--color-paper)) !important;
+}
+
+.nueva-historia__timeline-layout {
+  max-width: var(--container);
+  margin-inline: auto;
+  grid-template-columns: minmax(240px, 0.62fr) minmax(0, 1.38fr) !important;
+  gap: clamp(var(--space-xl), 6vw, var(--space-3xl)) !important;
+}
+
+.nueva-historia__timeline-intro {
+  top: 110px !important;
+  align-self: start;
+  border: 0 !important;
+  border-top: 8px solid var(--scout-red) !important;
+  border-radius: 0 !important;
+  background: var(--scout-black) !important;
+  padding: clamp(var(--space-lg), 4vw, var(--space-2xl)) !important;
+  color: var(--color-text-on-dark) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.nueva-historia__timeline-intro :is(h2, p) {
+  color: var(--color-text-on-dark) !important;
+}
+
+.nueva-historia__timeline-intro h2 {
+  font-size: var(--text-display-s) !important;
+  line-height: 1.02;
+}
+
+.nueva-historia__timeline-intro > div {
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-historia__timeline-track > div:first-child {
+  left: 0 !important;
+  width: 2px !important;
+  transform: none !important;
+  background: var(--color-rule) !important;
+}
+
+.nueva-historia__moment {
+  grid-template-columns: minmax(0, 1fr) !important;
+  padding-left: clamp(var(--space-lg), 5vw, var(--space-3xl));
+}
+
+.nueva-historia__moment > div:first-child {
+  grid-column: 1 !important;
+  padding-left: 0 !important;
+}
+
+.nueva-historia__moment > div:nth-child(2) {
+  display: none;
+}
+
+.nueva-historia__moment-card {
+  border: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out) !important;
+}
+
+.nueva-historia__moment-card:hover {
+  transform: translateX(6px) !important;
+  border-color: var(--scout-red) !important;
+  box-shadow: none !important;
+}
+
+.nueva-historia__moment-card > div {
+  padding: var(--space-lg) 0 !important;
+}
+
+.nueva-historia__year {
+  min-width: 74px;
+  border-radius: 0 !important;
+  background: var(--scout-yellow) !important;
+  color: var(--color-yellow-ink) !important;
+  font-size: var(--text-md) !important;
+}
+
+.nueva-historia__moment-card :is(h3, p) {
+  color: var(--color-ink) !important;
+}
+
+.nueva-historia__moment-card h3 {
+  font-size: var(--text-title) !important;
+}
+
+.nueva-historia__moment-card p:not([class*="text-primary"]) {
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-historia__moment-card p[class*="text-primary"] {
+  color: var(--scout-red) !important;
+}
+
+.nueva-historia__moment > div:last-child {
+  left: 0 !important;
+  top: var(--space-xl) !important;
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 0 !important;
+  background: var(--scout-red) !important;
+  box-shadow: 0 0 0 5px var(--color-paper) !important;
+}
+
+/* Separate chronology page: an emblem-led opening and a continuous archive strip. */
+.nueva-linea-temporal__hero {
+  padding-block: 132px var(--space-2xl) !important;
+  background: var(--color-paper-2) !important;
+}
+
+.nueva-linea-temporal__hero-inner {
+  max-width: var(--container);
+}
+
+.nueva-linea-temporal__hero-copy {
+  max-width: 1040px !important;
+  margin: 0 !important;
+  text-align: left !important;
+}
+
+.nueva-linea-temporal__hero-copy > div:first-child {
+  margin-bottom: var(--space-md) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.nueva-linea-temporal__hero-copy > div:first-child :is(svg, span) {
+  color: var(--scout-red) !important;
+}
+
+.nueva-linea-temporal__hero-copy h1 {
+  max-width: 900px;
+  margin-bottom: var(--space-md) !important;
+  font-size: var(--text-display) !important;
+  line-height: 1 !important;
+}
+
+.nueva-linea-temporal__hero-copy p {
+  max-width: 690px;
+  margin-inline: 0 !important;
+  color: var(--color-ink-2) !important;
+  font-size: var(--text-lead) !important;
+}
+
+.nueva-linea-temporal__archive {
+  padding-block: var(--space-2xl) var(--space-3xl) !important;
+  background: var(--color-paper) !important;
+}
+
+.nueva-linea-temporal__origin {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr) !important;
+  align-items: center;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.nueva-linea-temporal__origin img {
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.nueva-linea-temporal__origin h2 {
+  max-width: 800px;
+  font-size: var(--text-section) !important;
+  line-height: 1.05;
+}
+
+.nueva-linea-temporal__origin p {
+  color: var(--color-ink-2) !important;
+  font-size: var(--text-md) !important;
+}
+
+.nueva-linea-temporal__track {
+  max-width: 1024px;
+  margin-inline: auto;
+  padding-top: var(--space-2xl);
+}
+
+.nueva-linea-temporal__track > div:first-child {
+  left: 14px !important;
+  width: 2px !important;
+  transform: none !important;
+  background: var(--color-rule) !important;
+}
+
+.nueva-linea-temporal__entry {
+  display: grid !important;
+  grid-template-columns: 32px minmax(0, 1fr) !important;
+  gap: var(--space-lg) !important;
+  align-items: start !important;
+  margin-block: var(--space-xl) !important;
+}
+
+.nueva-linea-temporal__entry > div:first-child {
+  grid-column: 2;
+  width: auto !important;
+}
+
+.nueva-linea-temporal__entry > div:nth-child(2) {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  z-index: 1;
+  padding-top: var(--space-md);
+}
+
+.nueva-linea-temporal__entry > div:nth-child(2) > div {
+  width: 13px !important;
+  height: 13px !important;
+  border: 3px solid var(--color-paper) !important;
+  border-radius: 0 !important;
+  background: var(--scout-red) !important;
+  box-shadow: 0 0 0 1px var(--scout-red) !important;
+}
+
+.nueva-linea-temporal__entry > div:last-child {
+  display: none;
+}
+
+.nueva-linea-temporal__entry-card {
+  border: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nueva-linea-temporal__entry-content {
+  padding: var(--space-md) 0 !important;
+}
+
+.nueva-linea-temporal__year {
+  color: var(--scout-red) !important;
+  font-family: var(--font-display);
+  font-size: var(--text-section) !important;
+  line-height: 1;
+}
+
+.nueva-linea-temporal__entry-card :is(h3, p) {
+  color: var(--color-ink) !important;
+}
+
+.nueva-linea-temporal__entry-card p {
+  color: var(--color-ink-2) !important;
+}
+
+/* Movement page becomes a manifesto with a visible section index and open reading columns. */
+.nueva-movimiento {
+  max-height: none !important;
+  overflow-y: visible !important;
+  scroll-snap-type: none !important;
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+}
+
+.nueva-movimiento__index {
+  right: var(--space-lg) !important;
+  display: flex !important;
+  gap: var(--space-xs) !important;
+  padding: var(--space-md) !important;
+  border-left: 1px solid var(--color-rule-on-dark-soft);
+  background: var(--scout-black);
+  transform: translateY(-50%) !important;
+}
+
+.nueva-movimiento__index button {
+  min-height: 44px;
+}
+
+.nueva-movimiento__index button > span:first-child {
+  width: 5px !important;
+  height: 24px !important;
+  border-radius: 0 !important;
+  background: var(--color-rule-on-dark-soft) !important;
+  box-shadow: none !important;
+}
+
+.nueva-movimiento__index button[aria-label="Ir al inicio"] > span:first-child {
+  background: var(--scout-yellow) !important;
+}
+
+.nueva-movimiento__index button > span:last-child {
+  position: static;
+  opacity: 1 !important;
+  color: var(--color-text-on-dark) !important;
+  font-size: var(--text-xs) !important;
+}
+
+.nueva-movimiento__index button > span:last-child[class*="text-primary"] {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-movimiento__hero {
+  min-height: min(760px, 84svh) !important;
+  justify-content: flex-start !important;
+  padding-block: 140px var(--space-3xl) !important;
+  background: var(--scout-black) !important;
+  scroll-snap-align: none !important;
+}
+
+.nueva-movimiento__photo img {
+  object-position: center 42%;
+}
+
+.nueva-movimiento__hero::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim-soft) 44%, var(--color-scrim-clear) 100%);
+}
+
+.nueva-movimiento__hero > div[aria-hidden="true"]:not(.nueva-movimiento__photo) {
+  display: none;
+}
+
+.nueva-movimiento__hero-copy {
+  max-width: var(--container) !important;
+  margin-inline: auto !important;
+  text-align: left !important;
+}
+
+.nueva-movimiento__hero-label {
+  border: 0 !important;
+  border-left: 4px solid var(--scout-yellow) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 2px 0 2px var(--space-md) !important;
+  color: var(--color-text-on-photo) !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+.nueva-movimiento__hero-label svg {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-movimiento__hero-title {
+  max-width: 780px;
+  font-size: clamp(4rem, 11vw, 9rem) !important;
+  line-height: 0.86 !important;
+  text-align: left;
+}
+
+.nueva-movimiento__hero-title span:first-child {
+  background: none !important;
+  color: var(--color-text-on-photo) !important;
+  -webkit-text-fill-color: currentColor;
+  animation: none !important;
+}
+
+.nueva-movimiento__hero-title span:last-of-type {
+  color: var(--scout-yellow) !important;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none !important;
+}
+
+.nueva-movimiento__hero-lead {
+  max-width: 660px !important;
+  margin-inline: 0 !important;
+  color: var(--color-text-on-photo-soft) !important;
+  font-size: var(--text-lead) !important;
+}
+
+.nueva-movimiento__hero button {
+  min-height: 48px;
+  border-radius: 2px !important;
+  color: var(--color-yellow-ink) !important;
+}
+
+.nueva-movimiento__chapter {
+  min-height: unset !important;
+  padding-block: clamp(var(--space-2xl), 8vw, var(--space-4xl)) !important;
+  overflow: clip !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+  background: var(--color-paper) !important;
+  scroll-snap-align: none !important;
+}
+
+.nueva-movimiento__chapter > div[aria-hidden="true"] {
+  display: none !important;
+}
+
+.nueva-movimiento__chapter-layout {
+  max-width: var(--container) !important;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) !important;
+  gap: clamp(var(--space-lg), 6vw, var(--space-3xl)) !important;
+  align-items: start !important;
+}
+
+.nueva-movimiento__chapter-layout > div:last-child {
+  max-width: 760px;
+}
+
+.nueva-movimiento__chapter-mark {
+  width: clamp(160px, 22vw, 300px) !important;
+  height: clamp(160px, 22vw, 300px) !important;
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: var(--color-paper-2) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+.nueva-movimiento__chapter-mark svg {
+  width: 44% !important;
+  height: 44% !important;
+  color: var(--scout-red) !important;
+}
+
+.nueva-movimiento__chapter-copy > div:first-child p {
+  margin-bottom: var(--space-sm) !important;
+  color: var(--scout-red) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.nueva-movimiento__chapter-copy h2 {
+  color: var(--color-ink) !important;
+  font-size: var(--text-section) !important;
+  line-height: 1 !important;
+}
+
+.nueva-movimiento__chapter-copy h2 span {
+  animation: none !important;
+}
+
+.nueva-movimiento__chapter-copy > div:nth-child(2) p {
+  color: var(--color-ink-2) !important;
+  font-size: var(--text-md) !important;
+}
+
+.nueva-movimiento__chapter-copy ul {
+  border: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding-inline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.nueva-movimiento__chapter-copy li,
+.nueva-movimiento__chapter-copy li span:last-child {
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-movimiento__chapter-copy li > span:first-child {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 0 !important;
+  background: var(--scout-red) !important;
+}
+
+.nueva-movimiento__chapter-copy > p {
+  border-color: var(--scout-red) !important;
+  color: var(--color-muted) !important;
+}
+
+/* Event desk: a dated programme, with photos and action controls kept in each record. */
+.nueva-eventos__hero {
+  padding-block: 132px var(--space-2xl) !important;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper-2) !important;
+}
+
+.nueva-eventos__hero > div:first-child > div:not(:last-child) {
+  display: none;
+}
+
+.nueva-eventos__masthead {
+  max-width: var(--container) !important;
+  margin-inline: auto !important;
+}
+
+.nueva-eventos__breadcrumb {
+  margin-bottom: var(--space-xl) !important;
+  color: var(--color-muted) !important;
+  font-size: var(--text-sm) !important;
+}
+
+.nueva-eventos__breadcrumb a {
+  color: var(--scout-red) !important;
+}
+
+.nueva-eventos__title {
+  max-width: 960px;
+  margin-bottom: var(--space-md) !important;
+  font-size: var(--text-display) !important;
+  line-height: 0.94 !important;
+}
+
+.nueva-eventos__title span {
+  color: var(--scout-red) !important;
+}
+
+.nueva-eventos__lead {
+  max-width: 690px !important;
+  color: var(--color-ink-2) !important;
+  font-size: var(--text-lead) !important;
+}
+
+.nueva-eventos__calendar {
+  color: var(--color-muted) !important;
+  font-size: var(--text-sm) !important;
+}
+
+.nueva-eventos__calendar svg {
+  color: var(--scout-red) !important;
+}
+
+.nueva-eventos__hero button {
+  min-height: 48px;
+  border-radius: 2px !important;
+  background: var(--scout-red) !important;
+  color: var(--color-accent-ink) !important;
+}
+
+.nueva-eventos__board-frame {
+  max-width: var(--container) !important;
+  padding-block: var(--space-2xl) var(--space-3xl) !important;
+}
+
+.nueva-event-board {
+  padding-block: 0 !important;
+}
+
+.nueva-event-board__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.62fr);
+  align-items: end;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg) !important;
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid var(--scout-red);
+  text-align: left !important;
+}
+
+.nueva-event-board__heading > div {
+  display: contents;
+}
+
+.nueva-event-board__heading h2 {
+  font-size: var(--text-section) !important;
+  line-height: 1;
+}
+
+.nueva-event-board__heading p {
+  margin: 0 !important;
+  color: var(--color-muted) !important;
+  font-size: var(--text-sm) !important;
+}
+
+.nueva-event-board__heading button {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  min-height: 44px;
+  border-radius: 2px !important;
+}
+
+.nueva-event-board__desktop-list {
+  display: block !important;
+  margin-bottom: var(--space-2xl) !important;
+}
+
+.nueva-event-board__record {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  column-gap: clamp(var(--space-lg), 4vw, var(--space-2xl));
+  margin-block: var(--space-lg);
+  border: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.nueva-event-board__record > div:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding-top: var(--space-md);
+}
+
+.nueva-event-board__rule {
+  height: 3px !important;
+  background: var(--scout-yellow) !important;
+  animation: none !important;
+}
+
+.nueva-event-board__image-zone {
+  flex: 1;
+  min-height: 280px;
+  aspect-ratio: 4 / 3 !important;
+  border: 0 !important;
+  background: var(--color-paper-2) !important;
+}
+
+.nueva-event-board__image-zone img {
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.nueva-event-board__record:hover .nueva-event-board__image-zone img {
+  transform: scale(1.025);
+}
+
+.nueva-event-board__card-heading {
+  grid-column: 2;
+  padding: var(--space-md) 0 var(--space-sm) !important;
+}
+
+.nueva-event-board__card-heading span {
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding-inline: 0 !important;
+  color: var(--scout-red) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.nueva-event-board__title {
+  font-size: var(--text-title) !important;
+  line-height: 1.1;
+}
+
+.nueva-event-board__card-content {
+  grid-column: 2;
+  padding: 0 0 var(--space-md) !important;
+}
+
+.nueva-event-board__card-content > div:first-child > div {
+  align-items: flex-start;
+  gap: var(--space-sm) !important;
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-event-board__card-content svg {
+  color: var(--scout-red) !important;
+}
+
+.nueva-event-board__record input {
+  min-height: 40px;
+  border-radius: 2px !important;
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+}
+
+.nueva-event-board__record button {
+  min-height: 44px;
+  border-radius: 2px !important;
+}
+
+.nueva-event-board__record [class*="rounded-full"] {
+  border-radius: 0 !important;
+}
+
+.nueva-event-board__accordion {
+  border-radius: 0 !important;
+  border-inline: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.nueva-event-board__accordion-heading p:first-child {
+  font-family: var(--font-display);
+  font-size: var(--text-title) !important;
+}
+
+.nueva-event-board__accordion-heading p:nth-child(2) {
+  color: var(--color-muted) !important;
+}
+
+.nueva-event-board__labels > span {
+  border-radius: 0 !important;
+}
+
+.nueva-event-board__feedback,
+.nueva-event-board__empty {
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: var(--color-paper-2) !important;
+  color: var(--color-ink) !important;
+  text-align: left !important;
+}
+
+.nueva-event-board__feedback h3,
+.nueva-event-board__empty h3 {
+  color: var(--color-ink) !important;
+  font-family: var(--font-display);
+}
+
+.nueva-event-board__feedback p,
+.nueva-event-board__empty p {
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-event-board__feedback button,
+.nueva-event-board__empty button {
+  min-height: 44px;
+  border-radius: 2px !important;
+}
+
+.nueva-event-board__bauen {
+  margin-top: var(--space-3xl) !important;
+  border: 0 !important;
+  border-top: 6px solid var(--scout-red) !important;
+  border-radius: 0 !important;
+  background: var(--scout-black) !important;
+  color: var(--color-text-on-dark) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.nueva-event-board__bauen-content {
+  padding: clamp(var(--space-lg), 5vw, var(--space-3xl)) !important;
+}
+
+.nueva-event-board__bauen :is(h3, p) {
+  color: var(--color-text-on-dark) !important;
+}
+
+.nueva-event-board__bauen h3 {
+  font-size: var(--text-section) !important;
+}
+
+.nueva-event-board__bauen p {
+  max-width: 760px;
+  color: var(--color-text-on-dark-soft) !important;
+}
+
+.nueva-event-board__bauen svg {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-event-board__bauen-content [class*="rounded-full"] {
+  min-height: 36px;
+  border: 1px solid var(--color-rule-on-dark-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--color-text-on-dark) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 500 !important;
+}
+
+.nueva-event-board__bauen a button {
+  min-height: 48px;
+  border-radius: 2px !important;
+  background: var(--scout-yellow) !important;
+  color: var(--color-yellow-ink) !important;
+}
+
+/* Jamboree archive: a field index followed by a compact, selectable chronology. */
+.nueva-jamborees__hero {
+  min-height: 530px;
+  display: flex;
+  align-items: end;
+  padding-block: 150px var(--space-2xl) !important;
+  background: var(--scout-black) !important;
+}
+
+.nueva-jamborees__hero-photo img {
+  object-position: center 44%;
+}
+
+.nueva-jamborees__hero::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim-soft) 57%, var(--color-scrim-clear) 100%);
+}
+
+.nueva-jamborees__hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--space-lg), var(--container));
+  margin-inline: auto;
+}
+
+.nueva-jamborees__hero-copy {
+  max-width: 850px !important;
+}
+
+.nueva-jamborees__hero-copy > div:first-child {
+  border: 0 !important;
+  border-left: 4px solid var(--scout-yellow) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 2px 0 2px var(--space-md) !important;
+  color: var(--color-text-on-photo) !important;
+}
+
+.nueva-jamborees__hero-copy > div:first-child svg {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-jamborees__title {
+  max-width: 800px;
+  font-size: var(--text-display) !important;
+  line-height: 0.96 !important;
+  color: var(--color-text-on-photo) !important;
+}
+
+.nueva-jamborees__title span {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-jamborees__hero-copy > p {
+  max-width: 650px;
+  color: var(--color-text-on-photo-soft) !important;
+}
+
+.nueva-jamborees__index-section,
+.nueva-jamborees__participation,
+.nueva-jamborees__world-history {
+  padding-block: var(--space-3xl) !important;
+  background: var(--color-paper) !important;
+}
+
+.nueva-jamborees__metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  margin-bottom: var(--space-2xl);
+  border-block: 1px solid var(--color-rule);
+}
+
+.nueva-jamborees__metric {
+  height: 100%;
+  border: 0 !important;
+  border-left: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nueva-jamborees__metrics > div:first-child .nueva-jamborees__metric {
+  border-left: 0 !important;
+}
+
+.nueva-jamborees__metric-content {
+  padding: var(--space-lg) !important;
+}
+
+.nueva-jamborees__metrics svg {
+  color: var(--scout-red) !important;
+}
+
+.nueva-jamborees__metrics p:nth-child(2) {
+  color: var(--scout-red) !important;
+  font-family: var(--font-display);
+  font-size: var(--text-section) !important;
+}
+
+.nueva-jamborees__metrics p:last-child {
+  color: var(--color-muted) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.nueva-jamborees__field-notes {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  border-top: 1px solid var(--color-rule);
+}
+
+.nueva-jamborees__record {
+  height: 100%;
+  border: 0 !important;
+  border-right: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color var(--dur-short) var(--ease-out) !important;
+}
+
+.nueva-jamborees__record:hover {
+  background: var(--color-paper-2) !important;
+  box-shadow: none !important;
+}
+
+.nueva-jamborees__record-content {
+  padding: clamp(var(--space-md), 3vw, var(--space-xl)) !important;
+}
+
+.nueva-jamborees__type {
+  border-radius: 0 !important;
+  background: var(--scout-yellow) !important;
+  color: var(--color-yellow-ink) !important;
+}
+
+.nueva-jamborees__record :is(h2, p) {
+  color: var(--color-ink) !important;
+}
+
+.nueva-jamborees__record p[class*="text-primary"] {
+  color: var(--scout-red) !important;
+}
+
+.nueva-jamborees__participation > div > div:first-child,
+.nueva-jamborees__world-history > div > div:first-child {
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.nueva-jamborees :is(h2, p) {
+  color: var(--color-ink) !important;
+}
+
+.nueva-jamborees p[class*="text-muted"] {
+  color: var(--color-muted) !important;
+}
+
+.nueva-jamborees__world-record {
+  border-radius: 0 !important;
+}
+
+.nueva-world-jamboree {
+  display: grid;
+  gap: var(--space-xl);
+  color: var(--color-ink);
+}
+
+.nueva-world-jamboree__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-xl);
+  align-items: end;
+  padding-bottom: var(--space-lg);
+  border-bottom: 2px solid var(--scout-red);
+}
+
+.nueva-world-jamboree__intro h2 {
+  margin: 0 !important;
+  font-size: var(--text-section) !important;
+}
+
+.nueva-world-jamboree__intro p {
+  margin: 0 !important;
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-world-jamboree__register {
+  display: block !important;
+  border-top: 1px solid var(--color-rule);
+}
+
+.nueva-world-jamboree__entry {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  background: transparent;
+  padding: 0;
+  color: var(--color-ink);
+}
+
+.nueva-world-jamboree__record {
+  display: grid;
+  grid-template-columns: minmax(92px, 0.35fr) minmax(0, 1fr) minmax(120px, 0.45fr);
+  align-items: center;
+  gap: var(--space-lg);
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+
+.nueva-world-jamboree__entry:hover .nueva-world-jamboree__record,
+.nueva-world-jamboree__entry[aria-pressed="true"] .nueva-world-jamboree__record {
+  background: var(--color-paper-2) !important;
+  box-shadow: inset 4px 0 var(--scout-red) !important;
+}
+
+.nueva-world-jamboree__header {
+  padding: var(--space-lg) 0 !important;
+}
+
+.nueva-world-jamboree__header > div {
+  align-items: flex-start;
+}
+
+.nueva-world-jamboree__header p {
+  color: var(--scout-red) !important;
+  font-family: var(--font-display);
+  font-size: var(--text-title) !important;
+}
+
+.nueva-world-jamboree__header h3 {
+  font-size: var(--text-md) !important;
+}
+
+.nueva-world-jamboree__country {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--scout-yellow) !important;
+  color: var(--color-yellow-ink) !important;
+}
+
+.nueva-world-jamboree__content {
+  display: contents;
+}
+
+.nueva-world-jamboree__content > div:first-child {
+  padding-block: var(--space-lg);
+}
+
+.nueva-world-jamboree__content p {
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-world-jamboree__content p:first-child {
+  color: var(--scout-red) !important;
+  font-size: var(--text-md) !important;
+}
+
+.nueva-world-jamboree__content > div:last-child {
+  grid-column: 2 / -1;
+  border-top: 1px solid var(--color-rule) !important;
+  padding: var(--space-md) 0 var(--space-lg) !important;
+}
+
+.nueva-world-jamboree__note {
+  border: 0 !important;
+  border-top: 4px solid var(--scout-yellow) !important;
+  border-radius: 0 !important;
+  background: var(--scout-black) !important;
+  color: var(--color-text-on-dark) !important;
+  box-shadow: none !important;
+}
+
+.nueva-world-jamboree__note :is(h3, p) {
+  color: var(--color-text-on-dark) !important;
+}
+
+.nueva-world-jamboree__note-header {
+  padding-bottom: var(--space-sm) !important;
+}
+
+.nueva-world-jamboree__note-content {
+  color: var(--color-text-on-dark-soft) !important;
+}
+
+.nueva-world-jamboree__note-content p:last-child {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-jambores-page {
+  padding-bottom: var(--space-3xl);
+}
+
+.nueva-jambores-page__masthead {
+  border: 0 !important;
+  border-top: 5px solid var(--scout-red) !important;
+  background: var(--color-paper-2);
+}
+
+.nueva-jambores-page__masthead-inner {
+  max-width: var(--container) !important;
+  padding-block: var(--space-xl) !important;
+}
+
+.nueva-jambores-page__title-block {
+  max-width: 940px;
+  padding-left: clamp(var(--space-lg), 8vw, var(--space-3xl));
+  border-left: 1px solid var(--color-rule);
+}
+
+.nueva-jambores-page__title {
+  font-size: var(--text-display) !important;
+}
+
+.nueva-jambores-page__title-block > p {
+  max-width: 700px;
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-jambores-page__content {
+  max-width: var(--container) !important;
+  padding-top: var(--space-2xl) !important;
+}
+
+/* BAUEN is a real activity field guide: the group photograph anchors the story, units form chapters. */
+.nueva-bauen {
+  max-height: none !important;
+  overflow-y: visible !important;
+  scroll-snap-type: none !important;
+  background: var(--color-paper) !important;
+}
+
+.nueva-bauen__index {
+  right: var(--space-lg) !important;
+  display: flex !important;
+  gap: var(--space-xs) !important;
+  padding: var(--space-md) !important;
+  border-left: 1px solid var(--color-rule-on-dark-soft);
+  background: var(--scout-black);
+  transform: translateY(-50%) !important;
+}
+
+.nueva-bauen__index button {
+  min-height: 44px;
+}
+
+.nueva-bauen__index button > span:first-child {
+  width: 5px !important;
+  height: 24px !important;
+  border-radius: 0 !important;
+  background: var(--color-rule-on-dark-soft) !important;
+  box-shadow: none !important;
+}
+
+.nueva-bauen__index button > span:first-child[class*="bg-primary"] {
+  background: var(--scout-yellow) !important;
+}
+
+.nueva-bauen__index button > span:last-child {
+  position: static;
+  opacity: 1 !important;
+  color: var(--color-text-on-dark) !important;
+}
+
+.nueva-bauen__hero {
+  min-height: min(760px, 84svh) !important;
+  justify-content: flex-start !important;
+  padding-block: 148px var(--space-3xl) !important;
+  background: var(--scout-black) !important;
+  scroll-snap-align: none !important;
+}
+
+.nueva-bauen__photo img {
+  object-position: center 45%;
+}
+
+.nueva-bauen__hero::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim-soft) 44%, var(--color-scrim-clear) 100%);
+}
+
+.nueva-bauen__hero > div[aria-hidden="true"]:not(.nueva-bauen__photo) {
+  display: none;
+}
+
+.nueva-bauen__hero-copy {
+  max-width: var(--container) !important;
+  margin-inline: auto !important;
+  text-align: left !important;
+}
+
+.nueva-bauen__hero-copy .inline-flex.items-center {
+  border: 0 !important;
+  border-left: 4px solid var(--scout-yellow) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 2px 0 2px var(--space-md) !important;
+  color: var(--color-text-on-photo) !important;
+}
+
+.nueva-bauen__hero-copy .inline-flex.items-center svg {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-bauen__hero-title {
+  text-align: left;
+  font-size: clamp(5rem, 14vw, 12rem) !important;
+  line-height: 0.82 !important;
+}
+
+.nueva-bauen__hero-title span {
+  background: none !important;
+  color: var(--scout-yellow) !important;
+  animation: none !important;
+}
+
+.nueva-bauen__hero-copy p {
+  max-width: 640px;
+  margin-inline: 0 !important;
+  color: var(--color-text-on-photo-soft) !important;
+}
+
+.nueva-bauen__hero-copy p em {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-bauen__hero button {
+  min-height: 48px;
+  border-radius: 2px !important;
+}
+
+.nueva-bauen__hero-copy > div:last-child > div {
+  border-radius: 0 !important;
+  background: var(--color-control-on-dark) !important;
+}
+
+.nueva-bauen__about,
+.nueva-bauen__unit,
+.nueva-bauen__cta {
+  min-height: unset !important;
+  padding-block: clamp(var(--space-2xl), 8vw, var(--space-4xl)) !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+  background: var(--color-paper) !important;
+  scroll-snap-align: none !important;
+}
+
+.nueva-bauen__about > div[aria-hidden="true"],
+.nueva-bauen__unit > div[aria-hidden="true"],
+.nueva-bauen__unit > div[style],
+.nueva-bauen__cta > div[aria-hidden="true"] {
+  display: none !important;
+}
+
+.nueva-bauen__about h2,
+.nueva-bauen__unit h2,
+.nueva-bauen__cta h2 {
+  color: var(--color-ink) !important;
+}
+
+.nueva-bauen__about h2 {
+  font-size: var(--text-section) !important;
+}
+
+.nueva-bauen__about p,
+.nueva-bauen__unit p,
+.nueva-bauen__cta p {
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-bauen__about > div:last-child > div > div:first-child p {
+  color: var(--scout-red) !important;
+}
+
+.nueva-bauen__principles > div > div {
+  min-height: 200px;
+  border: 0 !important;
+  border-top: 3px solid var(--scout-red) !important;
+  border-radius: 0 !important;
+  background: var(--color-paper-2) !important;
+  padding: var(--space-lg) !important;
+  backdrop-filter: none !important;
+}
+
+.nueva-bauen__principles > div > div > div:first-child {
+  display: none;
+}
+
+.nueva-bauen__principles :is(h3, p) {
+  color: var(--color-ink) !important;
+}
+
+.nueva-bauen__principles h3 {
+  font-size: var(--text-title) !important;
+}
+
+.nueva-bauen__principles p {
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-bauen__unit-layout {
+  max-width: var(--container) !important;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr) !important;
+  gap: clamp(var(--space-xl), 8vw, var(--space-3xl)) !important;
+}
+
+.nueva-bauen__unit-layout > div:first-child > div > div:first-child {
+  width: clamp(160px, 22vw, 280px) !important;
+  height: clamp(160px, 22vw, 280px) !important;
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: var(--color-paper-2) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+.nueva-bauen__unit-layout > div:first-child svg {
+  color: var(--scout-red) !important;
+}
+
+.nueva-bauen__unit-copy > div:first-child p {
+  color: var(--scout-red) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.nueva-bauen__unit-copy h2 {
+  font-size: var(--text-section) !important;
+}
+
+.nueva-bauen__unit-copy h2 span {
+  animation: none !important;
+}
+
+.nueva-bauen__unit-copy p {
+  font-size: var(--text-md) !important;
+}
+
+.nueva-bauen__unit-copy button {
+  min-height: 46px;
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 2px !important;
+  color: var(--scout-red) !important;
+}
+
+.nueva-bauen__cta {
+  background: var(--color-paper-2) !important;
+  text-align: left !important;
+}
+
+.nueva-bauen__cta > div:last-child > div {
+  max-width: var(--container) !important;
+  text-align: left !important;
+}
+
+.nueva-bauen__cta h2 {
+  max-width: 800px;
+  font-size: var(--text-section) !important;
+}
+
+.nueva-bauen__cta h2 span {
+  background: none !important;
+  color: var(--scout-red) !important;
+  animation: none !important;
+}
+
+.nueva-bauen__cta button {
+  min-height: 48px;
+  border-radius: 2px !important;
+}
+
+/* Long-form jamboree records read as testimony and travel notes, not cloned event cards. */
+.nueva-jamboree-detail {
+  background: var(--color-paper) !important;
+}
+
+.nueva-jamboree-detail > div:first-child {
+  background: var(--color-paper) !important;
+}
+
+.nueva-jamboree-detail__masthead {
+  padding-block: 126px var(--space-2xl) !important;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper-2) !important;
+}
+
+.nueva-jamboree-detail__masthead > div {
+  max-width: var(--container) !important;
+}
+
+.nueva-jamboree-detail__masthead > div > button {
+  min-height: 44px;
+  margin-bottom: var(--space-xl) !important;
+  border-radius: 2px !important;
+  color: var(--scout-red) !important;
+}
+
+.nueva-jamboree-detail__masthead h1 {
+  max-width: 1000px;
+  font-size: var(--text-display) !important;
+  line-height: 0.98 !important;
+  color: var(--color-ink) !important;
+}
+
+.nueva-jamboree-detail__masthead h1 span {
+  color: var(--scout-red) !important;
+}
+
+.nueva-jamboree-detail__masthead :is(svg, .text-primary) {
+  color: var(--scout-red) !important;
+}
+
+.nueva-jamboree-detail__masthead > div > div > div:first-child {
+  border: 0 !important;
+  border-left: 4px solid var(--scout-yellow) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 2px 0 2px var(--space-md) !important;
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-jamboree-detail__masthead > div > div > div:first-child svg {
+  color: var(--scout-red) !important;
+}
+
+.nueva-jamboree-detail__masthead > div > div > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 !important;
+  max-width: 940px;
+  margin-top: var(--space-xl) !important;
+  border-top: 1px solid var(--color-rule);
+}
+
+.nueva-jamboree-detail__masthead > div > div > div:last-child > div {
+  min-height: 60px;
+  align-items: flex-start;
+  border-left: 1px solid var(--color-rule);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-jamboree-detail__masthead > div > div > div:last-child > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.nueva-jamboree-detail__story {
+  padding-block: var(--space-3xl) !important;
+  background: var(--color-paper) !important;
+}
+
+.nueva-jamboree-detail__story > div {
+  max-width: min(100% - 2 * var(--space-lg), 1030px) !important;
+}
+
+.nueva-jamboree-detail__story > div > div:first-child {
+  max-width: 760px;
+  margin-bottom: var(--space-xl) !important;
+  border-left: 4px solid var(--scout-red);
+  padding-left: var(--space-lg);
+}
+
+.nueva-jamboree-detail__story > div > div:first-child p:first-child {
+  color: var(--scout-red) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 600;
+}
+
+.nueva-jamboree-detail__story > div > div:first-child :is(h2, p) {
+  color: var(--color-ink) !important;
+}
+
+.nueva-jamboree-detail__story > div > div:first-child h2 {
+  font-size: var(--text-title) !important;
+}
+
+.nueva-jamboree-detail__story > div > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: var(--space-3xl);
+  row-gap: var(--space-xl);
+}
+
+.nueva-jamboree-detail__story > div > div:last-child > div {
+  max-width: none !important;
+  margin: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  padding: var(--space-md) 0 0 !important;
+}
+
+.nueva-jamboree-detail__story > div > div:last-child > div:nth-child(even) {
+  margin-top: var(--space-xl) !important;
+}
+
+.nueva-jamboree-detail__story h3 {
+  color: var(--scout-red) !important;
+  font-family: var(--font-body) !important;
+  font-size: var(--text-md) !important;
+  font-weight: 700 !important;
+  letter-spacing: normal !important;
+}
+
+.nueva-jamboree-detail__story p {
+  color: var(--color-ink-2) !important;
+  font-size: var(--text-md) !important;
+  line-height: 1.7 !important;
+}
+
+.nueva-jamboree-detail__story a {
+  color: var(--scout-red) !important;
+}
+
+.nueva-jamboree-detail__story [class*="border-primary"] {
+  min-height: 36px;
+  border-radius: 0 !important;
+  border-color: var(--color-rule) !important;
+  background: var(--color-paper-2) !important;
+  color: var(--color-ink) !important;
+}
+
+.nueva-jamboree-detail--2014 .nueva-jamboree-detail__story > div > div:last-child > div:first-child,
+.nueva-jamboree-detail--2023 .nueva-jamboree-detail__story > div > div:last-child > div:first-child {
+  grid-column: 1 / -1;
+  max-width: 760px !important;
+  padding-block: var(--space-lg) !important;
+}
+
+/* The floating news desk keeps its dialog behavior while reading like a compact bulletin. */
+.nueva-news-panel__trigger {
+  min-width: 46px;
+  min-height: 48px;
+  border: 1px solid var(--scout-red) !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  background: var(--scout-black) !important;
+  color: var(--color-text-on-dark) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.nueva-news-panel__trigger svg {
+  color: var(--scout-yellow) !important;
+}
+
+.nueva-news-panel__trigger span {
+  color: var(--color-text-on-dark) !important;
+  font-size: var(--text-xs) !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+.nueva-news-panel__sheet {
+  border-left: 5px solid var(--scout-red) !important;
+  border-radius: 0 !important;
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+}
+
+.nueva-news-panel__sheet :is(h2, h3, p) {
+  color: var(--color-ink) !important;
+}
+
+.nueva-news-panel__sheet h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-title) !important;
+}
+
+.nueva-news-panel__sheet h2 svg {
+  color: var(--scout-red) !important;
+}
+
+.nueva-news-panel__item {
+  border: 0 !important;
+  border-top: 1px solid var(--color-rule) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding-inline: 0 !important;
+}
+
+.nueva-news-panel__item > div:first-child > span:first-child {
+  border-radius: 0 !important;
+  background: var(--scout-yellow) !important;
+  color: var(--color-yellow-ink) !important;
+}
+
+.nueva-news-panel__item > div:first-child > span:last-child {
+  color: var(--color-muted) !important;
+}
+
+.nueva-news-panel__item p {
+  color: var(--color-ink-2) !important;
+}
+
+.nueva-news-panel__item button {
+  min-height: 44px;
+  border-radius: 2px !important;
+  background: var(--scout-red) !important;
+  color: var(--color-accent-ink) !important;
+}
+
+@media (max-width: 760px) {
+  .nueva-historia__hero,
+  .nueva-movimiento__hero,
+  .nueva-bauen__hero,
+  .nueva-jamborees__hero {
+    min-height: 680px !important;
+    align-items: end !important;
+    padding-block: 132px var(--space-xl) !important;
+  }
+
+  .nueva-historia__hero-inner,
+  .nueva-jamborees__hero-inner {
+    width: min(100% - 2 * var(--space-md), var(--container));
+  }
+
+  .nueva-historia__hero > div:first-child > div:last-child,
+  .nueva-movimiento__hero::after,
+  .nueva-bauen__hero::after,
+  .nueva-jamborees__hero::after {
+    background: linear-gradient(0deg, var(--color-scrim) 0%, var(--color-scrim-soft) 62%, var(--color-scrim-clear) 100%) !important;
+  }
+
+  .nueva-historia__title,
+  .nueva-movimiento__hero-title,
+  .nueva-bauen__hero-title,
+  .nueva-jamborees__title,
+  .nueva-jamboree-detail__masthead h1 {
+    font-size: clamp(2.7rem, 12vw, 4.4rem) !important;
+  }
+
+  .nueva-historia__facts-grid {
+    grid-template-columns: 1fr !important;
+    padding-inline: var(--space-md);
+  }
+
+  .nueva-historia__fact,
+  .nueva-historia__facts-grid > div:first-child .nueva-historia__fact {
+    min-height: unset;
+    border-left: 0 !important;
+    border-top: 1px solid var(--color-rule) !important;
+  }
+
+  .nueva-historia__facts-grid > div:first-child .nueva-historia__fact {
+    border-top: 0 !important;
+  }
+
+  .nueva-historia__fact-content {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0 !important;
+  }
+
+  .nueva-historia__facts-grid p:first-child {
+    min-width: 70px;
+    font-size: var(--text-title) !important;
+  }
+
+  .nueva-historia__timeline {
+    padding-block: var(--space-2xl) !important;
+  }
+
+  .nueva-historia__timeline-layout {
+    display: block !important;
+  }
+
+  .nueva-historia__timeline-intro {
+    position: static !important;
+    margin-bottom: var(--space-xl);
+    padding: var(--space-lg) !important;
+  }
+
+  .nueva-historia__timeline-track > div:first-child {
+    left: 5px !important;
+  }
+
+  .nueva-historia__moment {
+    padding-left: var(--space-lg);
+  }
+
+  .nueva-historia__moment > div:last-child {
+    left: 5px !important;
+    width: 11px !important;
+    height: 11px !important;
+  }
+
+  .nueva-linea-temporal__hero {
+    padding-top: 120px !important;
+  }
+
+  .nueva-linea-temporal__hero-copy h1 {
+    font-size: clamp(2.6rem, 11vw, 4rem) !important;
+  }
+
+  .nueva-linea-temporal__origin {
+    grid-template-columns: 1fr !important;
+  }
+
+  .nueva-linea-temporal__origin img {
+    max-height: 260px;
+  }
+
+  .nueva-linea-temporal__entry {
+    gap: var(--space-sm) !important;
+  }
+
+  .nueva-linea-temporal__entry-card > div:first-child {
+    font-size: var(--text-title) !important;
+  }
+
+  .nueva-movimiento__index,
+  .nueva-bauen__index {
+    display: none !important;
+  }
+
+  .nueva-movimiento__hero {
+    min-height: 720px !important;
+    padding-bottom: var(--space-3xl) !important;
+  }
+
+  .nueva-movimiento__hero > div:nth-last-child(1) {
+    display: none;
+  }
+
+  .nueva-movimiento__chapter-layout,
+  .nueva-bauen__unit-layout {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-xl) !important;
+  }
+
+  .nueva-movimiento__chapter-layout > div:first-child,
+  .nueva-bauen__unit-layout > div:first-child {
+    order: 0 !important;
+  }
+
+  .nueva-movimiento__chapter-mark,
+  .nueva-bauen__unit-layout > div:first-child > div > div:first-child {
+    width: 112px !important;
+    height: 112px !important;
+  }
+
+  .nueva-eventos__hero {
+    padding-top: 120px !important;
+  }
+
+  .nueva-eventos__title {
+    font-size: clamp(2.7rem, 11vw, 4rem) !important;
+  }
+
+  .nueva-event-board__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nueva-event-board__heading button {
+    order: 1;
+    align-self: flex-start;
+  }
+
+  .nueva-event-board__bauen-content > div {
+    align-items: flex-start !important;
+  }
+
+  .nueva-jamborees__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .nueva-jamborees__metrics > div:nth-child(odd) .nueva-jamborees__metric {
+    border-left: 0 !important;
+  }
+
+  .nueva-jamborees__metrics > div:nth-child(n + 3) .nueva-jamborees__metric {
+    border-top: 1px solid var(--color-rule) !important;
+  }
+
+  .nueva-jamborees__field-notes {
+    grid-template-columns: 1fr !important;
+  }
+
+  .nueva-jamborees__record {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--color-rule) !important;
+  }
+
+  .nueva-jamborees__participation,
+  .nueva-jamborees__world-history,
+  .nueva-jamborees__index-section {
+    padding-block: var(--space-2xl) !important;
+  }
+
+  .nueva-world-jamboree__intro {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .nueva-world-jamboree__record {
+    grid-template-columns: minmax(70px, 0.3fr) minmax(0, 1fr) !important;
+    gap: var(--space-md);
+  }
+
+  .nueva-world-jamboree__header {
+    padding-block: var(--space-md) !important;
+  }
+
+  .nueva-world-jamboree__content > div:first-child {
+    grid-column: 2;
+    padding-block: var(--space-md);
+  }
+
+  .nueva-world-jamboree__content > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .nueva-world-jamboree__header > div {
+    flex-direction: column;
+  }
+
+  .nueva-jambores-page__masthead-inner,
+  .nueva-jambores-page__content {
+    padding-inline: var(--space-md) !important;
+  }
+
+  .nueva-jambores-page__title-block {
+    padding-left: var(--space-md);
+  }
+
+  .nueva-jambores-page__title {
+    font-size: clamp(2.5rem, 10vw, 4rem) !important;
+  }
+
+  .nueva-bauen__hero {
+    min-height: 720px !important;
+  }
+
+  .nueva-bauen__about > div:last-child > div > div:first-child {
+    text-align: left !important;
+  }
+
+  .nueva-bauen__principles {
+    grid-template-columns: 1fr !important;
+  }
+
+  .nueva-bauen__cta > div:last-child > div {
+    padding-inline: var(--space-md) !important;
+  }
+
+  .nueva-jamboree-detail__masthead {
+    padding-top: 120px !important;
+  }
+
+  .nueva-jamboree-detail__masthead > div > div > div:last-child {
+    grid-template-columns: 1fr !important;
+  }
+
+  .nueva-jamboree-detail__masthead > div > div > div:last-child > div,
+  .nueva-jamboree-detail__masthead > div > div > div:last-child > div:first-child {
+    min-height: 44px;
+    border-left: 0;
+    border-bottom: 1px solid var(--color-rule);
+    padding-inline: 0;
+  }
+
+  .nueva-jamboree-detail__story > div > div:last-child {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-lg);
+  }
+
+  .nueva-jamboree-detail__story > div > div:last-child > div:nth-child(even) {
+    margin-top: 0 !important;
+  }
+
+  .nueva-jamboree-detail--2014 .nueva-jamboree-detail__story > div > div:last-child > div:first-child,
+  .nueva-jamboree-detail--2023 .nueva-jamboree-detail__story > div > div:last-child > div:first-child {
+    grid-column: auto;
+  }
+
+  .nueva-news-panel {
+    top: auto !important;
+    bottom: 22%;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nueva-historia *,
+  .nueva-linea-temporal *,
+  .nueva-movimiento *,
+  .nueva-eventos *,
+  .nueva-jamborees *,
+  .nueva-jambores-page *,
+  .nueva-bauen *,
+  .nueva-jamboree-detail *,
+  .nueva-news-panel * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -88,8 +88,14 @@ export default function RestablecerPassword() {
     }
   };
 
-  return <section className="mx-auto w-full max-w-md px-4 py-12">
-    <Card>
+  return <section className="ng-recovery">
+    <aside className="ng-recovery__note">
+      <p className="ng-eyebrow">Cuenta · Seguridad</p>
+      <h1>{verification ? "Confirmá tu correo." : resetMode ? "Volvé al camino." : "Recuperá tu acceso."}</h1>
+      <p className="mt-5 max-w-md text-muted-foreground">{verification ? "Completá la verificación para seguir usando tu cuenta." : resetMode ? "Elegí una contraseña nueva para continuar con tu cuenta." : "Pedí un enlace seguro y seguí las instrucciones que lleguen a tu correo."}</p>
+    </aside>
+    <div className="ng-recovery__form">
+    <Card className="ng-recovery__card">
       <CardHeader>
         <Link to="/" className="mb-3 text-sm underline underline-offset-4">Volver al sitio público</Link>
         <CardTitle>{verification ? "Verifica tu correo" : resetMode ? "Nueva contraseña" : "Recupera tu cuenta"}</CardTitle>
@@ -117,5 +123,6 @@ export default function RestablecerPassword() {
         <Button asChild variant="link"><Link to={done && !local ? "/mi-perfil" : "/?auth=login"}>{done && !local ? "Continuar a mi cuenta" : "Volver a iniciar sesión"}</Link></Button>
       </CardContent>
     </Card>
+    </div>
   </section>;
 }

@@ -397,12 +397,12 @@ export default function Mensajes() {
 
   return (
     <EmailVerificationGuard featureName="Mensajes" verifiedToastMode="once-per-login">
-      <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25 pb-4">
+      <div className="ng-internal-messages-page min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25 pb-4">
         <div className="mx-auto max-w-6xl px-3 py-2 sm:px-6 sm:py-6">
-          <div className="h-[calc(100dvh-6.5rem)] max-h-[960px] overflow-hidden rounded-3xl border border-border/70 bg-card/55 shadow-xl backdrop-blur-sm sm:h-[calc(100dvh-8rem)]">
-            <div className="grid h-full min-h-0 lg:grid-cols-[340px_1fr]">
+          <div className="ng-internal-messages-workspace h-[calc(100dvh-6.5rem)] max-h-[960px] overflow-hidden rounded-3xl border border-border/70 bg-card/55 shadow-xl backdrop-blur-sm sm:h-[calc(100dvh-8rem)]">
+            <div className="ng-internal-messages-grid grid h-full min-h-0 lg:grid-cols-[340px_1fr]">
               <aside
-                className={`border-r border-border/60 bg-background/75 ${
+                className={`ng-internal-messages-list border-r border-border/60 bg-background/75 ${
                   conversationId ? "hidden lg:flex" : "flex"
                 } min-h-0 flex-col`}
               >
@@ -539,7 +539,7 @@ export default function Mensajes() {
                 </div>
               </aside>
 
-              <section className={`${!conversationId ? "hidden lg:flex" : "flex"} h-full min-h-0 flex-col overflow-hidden`}>
+              <section className={`ng-internal-conversation ${!conversationId ? "hidden lg:flex" : "flex"} h-full min-h-0 flex-col overflow-hidden`}>
                 <div className="flex items-center gap-3 border-b border-border/60 bg-background/65 px-3 py-3 sm:px-5">
                   {conversationId && (
                     <Button
@@ -584,7 +584,7 @@ export default function Mensajes() {
                   <>
                     <div
                       ref={messagesContainerRef}
-                      className="min-h-0 flex-1 overflow-auto bg-[radial-gradient(circle_at_top,hsl(var(--primary)/0.06),transparent_42%)] p-3 sm:p-5"
+                      className="ng-internal-message-feed min-h-0 flex-1 overflow-auto bg-[radial-gradient(circle_at_top,hsl(var(--primary)/0.06),transparent_42%)] p-3 sm:p-5"
                     >
                       <div className="space-y-3">
                         {history.hasMore && (
@@ -632,7 +632,7 @@ export default function Mensajes() {
                                 )}
 
                                 <div
-                                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-sm sm:max-w-[72%] ${
+                                  className={`ng-internal-message-bubble max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-sm sm:max-w-[72%] ${
                                     isMine
                                       ? "rounded-br-md bg-primary text-primary-foreground"
                                       : "rounded-bl-md border border-border/60 bg-background"

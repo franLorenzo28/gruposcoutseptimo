@@ -400,7 +400,7 @@ const Usuarios = () => {
       verifiedToastScope="comuni7"
     >
     {loading ? (
-      <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+      <div className="ng-internal-users-page min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
         <div className="flex items-center justify-center py-20">
           <div className="relative">
             <div className="w-14 h-14 rounded-full border-[5px] border-muted border-t-primary animate-spin"></div>
@@ -411,7 +411,7 @@ const Usuarios = () => {
         </div>
       </div>
     ) : (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+    <div className="ng-internal-users-page min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
       <div className="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
         {/* Header moderno */}
         <div className="mb-6 sm:mb-8 space-y-4">

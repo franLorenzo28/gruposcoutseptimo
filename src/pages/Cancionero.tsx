@@ -104,8 +104,6 @@ const Cancionero = () => {
   const [openCanciones, setOpenCanciones] = useState<string[]>(["animas"]);
   const [openDanzas, setOpenDanzas] = useState<string[]>([]);
   const [expandedRegistro, setExpandedRegistro] = useState<string | null>(null);
-  const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
-  const heroRef = useRef<HTMLDivElement | null>(null);
 
   const toggleCancion = (id: string) => {
     setOpenCanciones((prev) =>
@@ -148,14 +146,6 @@ const Cancionero = () => {
   useEffect(() => {
     loadAudios();
     checkAdmin();
-  }, []);
-
-  useEffect(() => {
-    const handleMouse = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight });
-    };
-    window.addEventListener("mousemove", handleMouse);
-    return () => window.removeEventListener("mousemove", handleMouse);
   }, []);
 
   const handleAudioUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -211,124 +201,42 @@ const Cancionero = () => {
     }
   };
 
-  const heroParallax = {
-    x: (mousePos.x - 0.5) * 15,
-    y: (mousePos.y - 0.5) * 15,
-  };
-
   return (
-    <>
-      <style>
-        {`
-          @keyframes canc-float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            33% { transform: translateY(-10px) rotate(2deg); }
-            66% { transform: translateY(5px) rotate(-1deg); }
-          }
-          @keyframes canc-float-slow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-          }
-          @keyframes canc-shimmer {
-            0% { background-position: -200% center; }
-            100% { background-position: 200% center; }
-          }
-          @keyframes canc-spin-slow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-          }
-          @keyframes canc-fade-in-up {
-            from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
-            to { opacity: 1; transform: translateY(0); filter: blur(0); }
-          }
-          @keyframes canc-note-drift {
-            0% { transform: translateY(0px) rotate(0deg); opacity: 0.15; }
-            50% { transform: translateY(-30px) rotate(15deg); opacity: 0.25; }
-            100% { transform: translateY(-60px) rotate(-10deg); opacity: 0; }
-          }
-          .canc-hero-float { animation: canc-float-slow 6s ease-in-out infinite; }
-          .canc-hero-float-2 { animation: canc-float-slow 8s ease-in-out 2s infinite; }
-          .canc-note { animation: canc-note-drift 4s ease-in-out infinite; }
-          .canc-note-2 { animation: canc-note-drift 5s ease-in-out 1s infinite; }
-          .canc-note-3 { animation: canc-note-drift 6s ease-in-out 2s infinite; }
-          @media (prefers-reduced-motion: reduce) {
-            .canc-hero-float, .canc-hero-float-2, .canc-note, .canc-note-2, .canc-note-3 { animation: none; }
-          }
-        `}
-      </style>
-
-      <PageGridBackground className="theme-readable-page">
+    <PageGridBackground className="theme-readable-page ng-public-community ng-songbook-page">
         {/* Hero */}
-        <section
-          ref={heroRef}
-          className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-24 sm:pt-32"
-        >
-          <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-            <div className="absolute top-1/4 -right-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute bottom-1/4 -left-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl canc-hero-float" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.06),transparent_60%)]" />
-
-            {/* Floating music notes */}
-            <div className="absolute top-[20%] left-[10%] text-primary/15 text-4xl canc-note pointer-events-none select-none" aria-hidden="true">♪</div>
-            <div className="absolute top-[30%] right-[15%] text-accent/15 text-3xl canc-note-2 pointer-events-none select-none" aria-hidden="true">♫</div>
-            <div className="absolute bottom-[25%] left-[20%] text-primary/10 text-5xl canc-note-3 pointer-events-none select-none" aria-hidden="true">♩</div>
-            <div className="absolute top-[60%] right-[25%] text-accent/10 text-2xl canc-note pointer-events-none select-none" aria-hidden="true">♬</div>
-          </div>
-
-          <div
-            className="w-full px-4 sm:px-6 lg:px-8 relative z-10"
-            style={{
-              transform: `translate(${heroParallax.x * 0.5}px, ${heroParallax.y * 0.5}px)`,
-              transition: "transform 0.15s ease-out",
-            }}
-          >
-            <div className="max-w-5xl mx-auto text-center">
+        <section className="ng-songbook-cover" aria-labelledby="songbook-title">
+          <div className="ng-songbook-cover-inner">
+            <div className="ng-songbook-heading">
               <Reveal delay={0} animationClassName="animate-in fade-in slide-in-from-bottom-4">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6 border border-primary/20 backdrop-blur-sm">
-                  <Music className="w-4 h-4 text-primary [animation:canc-spin-slow_8s_linear_infinite]" />
-                  <span className="text-primary font-semibold text-sm tracking-wide">
-                    Archivo musical scout
-                  </span>
-                </div>
+                <p className="ng-kicker"><Music aria-hidden="true" /> Archivo musical scout</p>
               </Reveal>
 
               <Reveal delay={0.1} animationClassName="animate-in fade-in slide-in-from-bottom-6">
-                <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[0.85] tracking-tight">
-                  <span className="bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] animate-[canc-shimmer_4s_linear_infinite] bg-clip-text text-transparent">
-                    Cancionero
-                  </span>
-                  <br />
-                  <span className="text-white/90 [text-shadow:0_0_40px_hsl(var(--primary)/0.3)]">
-                    del Grupo Séptimo
-                  </span>
-                </h1>
+                <h1 id="songbook-title">Cancionero <em>del Grupo Séptimo</em></h1>
               </Reveal>
 
               <Reveal delay={0.2} animationClassName="animate-in fade-in slide-in-from-bottom-6">
-                <p className="text-lg sm:text-xl md:text-2xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-12">
+                <p className="ng-songbook-intro">
                   Canciones y danzas tradicionales que narran nuestra historia.
                   Explora cada sección para descubrir letras, notas y ritmos.
                 </p>
               </Reveal>
 
               <Reveal delay={0.3} animationClassName="animate-in fade-in slide-in-from-bottom-6">
-                <div className="flex flex-wrap justify-center gap-4">
+                <div className="ng-songbook-index">
                   {[
                     { icon: Music, label: "Canciones", count: CANCIONES_DATA.length },
                     { icon: Disc3, label: "Danzas", count: DANZAS_DATA.length },
                     { icon: Volume2, label: "Audios", count: "Archivo" },
-                  ].map((stat, idx) => (
+                  ].map((stat) => (
                     <div
                       key={stat.label}
-                      className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm"
-                      style={{
-                        animation: `canc-fade-in-up 0.5s ease ${0.4 + idx * 0.1}s both`,
-                      }}
+                      className="ng-songbook-index-item"
                     >
-                      <stat.icon className="w-5 h-5 text-primary" />
-                      <div className="text-left">
-                        <p className="text-xs text-white/40 uppercase tracking-wider">{stat.label}</p>
-                        <p className="text-sm font-bold text-white/80">{stat.count}</p>
+                      <stat.icon aria-hidden="true" />
+                      <div>
+                        <p>{stat.label}</p>
+                        <strong>{stat.count}</strong>
                       </div>
                     </div>
                   ))}
@@ -339,18 +247,14 @@ const Cancionero = () => {
         </section>
 
         {/* Content */}
-        <section className="py-14 sm:py-20 bg-background/70">
-          <div className="container mx-auto px-4">
-            <div className="grid gap-8">
+        <section className="ng-songbook-content">
+          <div className="ng-songbook-columns">
               {/* Canciones */}
               <Reveal>
-                <Card className="border-border/50 bg-gradient-to-br from-card via-card to-card/80 shadow-xl overflow-hidden">
-                  <div className="h-1 bg-gradient-to-r from-primary via-accent to-primary" />
-                  <CardContent className="p-6 md:p-8">
+                <Card className="ng-songbook-section ng-songbook-song-section">
+                  <CardContent>
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 canc-hero-float">
-                        <Music className="h-6 w-6 text-primary" />
-                      </div>
+                      <Music aria-hidden="true" />
                       <div>
                         <h2 className="text-2xl font-bold">Canciones</h2>
                         <p className="text-sm text-muted-foreground">Cantos tradicionales del grupo</p>
@@ -365,7 +269,7 @@ const Cancionero = () => {
                           onOpenChange={() => toggleCancion(cancion.id)}
                         >
                           <CollapsibleTrigger asChild>
-                            <button className="w-full flex items-center justify-between p-4 rounded-lg border border-border/50 bg-gradient-to-r from-background/60 to-background/40 hover:from-background/80 hover:to-background/60 hover:border-primary/30 transition-all duration-200 text-left group">
+                            <button className="ng-songbook-toggle">
                               <span className="font-semibold text-lg group-hover:text-primary transition-colors">{cancion.titulo}</span>
                               <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform duration-200", openCanciones.includes(cancion.id) && "rotate-180")} />
                             </button>
@@ -378,7 +282,7 @@ const Cancionero = () => {
                                 onOpenChange={() => setExpandedRegistro(expandedRegistro === registro.id ? null : registro.id)}
                               >
                                 <CollapsibleTrigger asChild>
-                                  <button className="w-full flex items-center justify-between p-3 rounded-md border border-border/40 bg-background/50 hover:bg-background/80 hover:border-primary/20 transition-all duration-200 text-left ml-2 group">
+                                  <button className="ng-songbook-toggle ng-songbook-record-toggle">
                                     <span className="font-medium group-hover:text-primary transition-colors">{registro.titulo}</span>
                                     <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform duration-200", expandedRegistro === registro.id && "rotate-180")} />
                                   </button>
@@ -420,13 +324,10 @@ const Cancionero = () => {
 
               {/* Danzas */}
               <Reveal>
-                <Card className="border-border/50 bg-gradient-to-br from-card via-card to-card/80 shadow-xl overflow-hidden">
-                  <div className="h-1 bg-gradient-to-r from-accent via-primary to-accent" />
-                  <CardContent className="p-6 md:p-8">
+                <Card className="ng-songbook-section ng-songbook-dance-section">
+                  <CardContent>
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-accent/20 to-primary/10 canc-hero-float-2">
-                        <Disc3 className="h-6 w-6 text-accent" />
-                      </div>
+                      <Disc3 aria-hidden="true" />
                       <div>
                         <h2 className="text-2xl font-bold">Danzas</h2>
                         <p className="text-sm text-muted-foreground">Ritmos y movimientos tradicionales</p>
@@ -441,7 +342,7 @@ const Cancionero = () => {
                           onOpenChange={() => toggleDanza(danza.id)}
                         >
                           <CollapsibleTrigger asChild>
-                            <button className="w-full flex items-center justify-between p-4 rounded-lg border border-border/50 bg-gradient-to-r from-background/60 to-background/40 hover:from-background/80 hover:to-background/60 hover:border-accent/30 transition-all duration-200 text-left group">
+                            <button className="ng-songbook-toggle">
                               <span className="font-semibold text-lg group-hover:text-accent transition-colors">{danza.titulo}</span>
                               <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform duration-200", openDanzas.includes(danza.id) && "rotate-180")} />
                             </button>
@@ -478,11 +379,10 @@ const Cancionero = () => {
             </div>
 
             {/* Audio Repository */}
-            <div className="mt-12">
+            <div className="ng-songbook-audio-area">
               <Reveal>
-                <Card className="border-border/50 bg-gradient-to-br from-card via-card to-card/80 shadow-xl overflow-hidden">
-                  <div className="h-1 bg-gradient-to-r from-primary/50 via-primary to-primary/50" />
-                  <CardContent className="p-6 md:p-8">
+                <Card className="ng-songbook-section ng-audio-section">
+                  <CardContent>
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
@@ -528,7 +428,7 @@ const Cancionero = () => {
                     ) : (
                       <div className="mt-6 space-y-3">
                         {audios.map((audio) => (
-                          <div key={audio.path} className="rounded-xl border border-border/40 bg-gradient-to-r from-background/60 to-background/40 p-5 hover:border-primary/20 transition-colors">
+                          <div key={audio.path} className="ng-songbook-audio-record">
                             <div className="flex items-center gap-3 mb-3">
                               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
                                 <Music className="h-5 w-5 text-primary" />
@@ -567,10 +467,8 @@ const Cancionero = () => {
                 </Card>
               </Reveal>
             </div>
-          </div>
         </section>
-      </PageGridBackground>
-    </>
+    </PageGridBackground>
   );
 };
 

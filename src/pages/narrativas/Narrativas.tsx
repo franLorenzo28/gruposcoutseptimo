@@ -215,7 +215,7 @@ export default function Narrativas() {
 
   if (viewMode === "edit") {
     return (
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <section className="ng-internal-narratives ng-internal-narratives-editor mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
         <InternalPageHeader
           eyebrow="Narrativas"
           title={selectedNarrativa ? "Editar Narrativa" : "Nueva Narrativa"}
@@ -238,7 +238,7 @@ export default function Narrativas() {
 
   // Vista de lista
   return (
-    <section className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+    <section className="ng-internal-narratives mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       {/* Header */}
       <InternalPageHeader
         eyebrow="Identidad y Grupo"
@@ -247,7 +247,7 @@ export default function Narrativas() {
       />
 
       {/* Barra de búsqueda y acciones */}
-      <div className="flex gap-4 flex-col sm:flex-row mb-2">
+      <div className="ng-internal-narratives-tools flex gap-4 flex-col sm:flex-row mb-2">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
           <Input
@@ -281,7 +281,7 @@ export default function Narrativas() {
         <div className="space-y-4">
           <Accordion
             type="multiple"
-            className="space-y-2"
+            className="ng-internal-narratives-index space-y-2"
           >
             {sortedYearSections.map((yearSection) => {
               const narrativas = groupedNarrativas[yearSection] || [];

@@ -198,8 +198,9 @@ All colors MUST be HSL.
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid hsl(var(--foreground));
     outline-offset: 3px;
+    box-shadow: 0 0 0 5px hsl(var(--ring));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -607,22 +608,5 @@ All colors MUST be HSL.
   .animation-delay-4000 {
     animation-delay: 4s;
   }
-
-  .app-grid {
-    background-image:
-      linear-gradient(hsl(var(--foreground) / 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--foreground) / 0.025) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: linear-gradient(to bottom, black, transparent 82%);
-  }
-
-  .public-app-shell {
-    background-image: linear-gradient(to bottom, hsl(var(--background)), hsl(var(--surface) / 0.45) 54%, hsl(var(--background)));
-  }
-
-  .internal-app-shell {
-    background-image: linear-gradient(145deg, hsl(var(--background)), hsl(var(--surface) / 0.7) 48%, hsl(var(--background)));
-  }
-
 
 }

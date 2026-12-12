@@ -303,9 +303,6 @@ const Scoutpedia = () => {
 
   const activeTopic = filteredTopics.find((t) => t.id === expandedTopicId) ?? filteredTopics[0];
 
-  const minGridCards = 6;
-  const placeholderCount = Math.max(0, minGridCards - filteredTopics.length);
-
   const handleAdd = useCallback(async () => {
     const newId = `topic-${Date.now()}`;
     const newTopic: Topic = {
@@ -393,178 +390,142 @@ const Scoutpedia = () => {
   }, [isSupabaseMode]);
 
   return (
-    <PageGridBackground>
+    <PageGridBackground className="ng-public-community ng-scoutpedia-page">
       {/* Hero Section */}
-      <section className="pt-20 pb-14 bg-gradient-to-b from-background via-background/95 to-muted/25">
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="bg-blob w-40 h-40 bg-muted/30 -top-8 -right-8 float-slow" />
-          <div className="bg-blob w-32 h-32 bg-muted/30 -bottom-10 -left-8 drift-slow" />
-        </div>
-        <div className="max-w-5xl px-4 sm:px-6 mx-auto">
-          <Reveal className="max-w-none text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-muted/30 rounded-full mb-4">
-              <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
-              <span className="text-primary font-semibold text-sm">Archivo - Scoutpedia</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              Scoutpedia
-            </h1>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed mb-2">
-              Diccionario vivo de personas, obras y conceptos del Grupo Séptimo.
-            </p>
-            {loadFailed && <p role="status" className="text-sm text-muted-foreground">No pudimos cargar las últimas actualizaciones. Mostramos el contenido de referencia.</p>}
-          </Reveal>
-        </div>
+      <section className="ng-scoutpedia-cover" aria-labelledby="scoutpedia-title">
+        <p className="ng-kicker"><BookOpen aria-hidden="true" /> Archivo <span aria-hidden="true">/</span> Scoutpedia</p>
+        <h1 id="scoutpedia-title">Scoutpedia</h1>
+        <p>Diccionario vivo de personas, obras y conceptos del Grupo Séptimo.</p>
+        {loadFailed && <p role="status" className="ng-scoutpedia-load-note">No pudimos cargar las últimas actualizaciones. Mostramos el contenido de referencia.</p>}
       </section>
 
       {/* Content Section */}
-      <section className="py-8 sm:py-10">
-        <div className="max-w-6xl px-4 sm:px-6 mx-auto">
+      <section className="ng-scoutpedia-content" aria-label="Índice de Scoutpedia">
           {/* Category Tabs */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="flex-1 rounded-full border border-border/70 bg-card/60 px-2 py-2">
-              <div className="flex flex-wrap items-center gap-2">
+          <div className="ng-scoutpedia-toolbar">
+            <nav className="ng-scoutpedia-categories" aria-label="Categorías de Scoutpedia">
                 {CATEGORIES.map((cat) => (
                   <button
+                    type="button"
                     key={cat.key}
                     onClick={() => setActiveCategory(cat.key)}
-                    className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
-                      activeCategory === cat.key
-                        ? "bg-primary text-primary-foreground shadow-md"
-                        : "bg-muted/30 text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-                    }`}
+                    aria-pressed={activeCategory === cat.key}
+                    className={activeCategory === cat.key ? "is-active" : undefined}
                   >
                     {cat.label}
                   </button>
                 ))}
-              </div>
-            </div>
+            </nav>
             {isAdmin && (
-              <div className="flex gap-2 ml-auto">
-                <Button size="sm" variant="outline" onClick={handleAdd} className="gap-1.5">
-                  <Plus className="h-3.5 w-3.5" />
-                  Nuevo
-                </Button>
-                <Button size="sm" variant="outline" onClick={handleReset}>
-                  Reset
-                </Button>
+              <div className="ng-scoutpedia-admin-actions">
+                <Button size="sm" variant="outline" onClick={handleAdd}><Plus aria-hidden="true" />Nuevo</Button>
+                <Button size="sm" variant="outline" onClick={handleReset}>Reset</Button>
               </div>
             )}
           </div>
 
-          {/* Grid Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Topic index and reading pane */}
+          <div className="ng-scoutpedia-layout">
             {/* Left Column - Topic List */}
-            <div className="lg:col-span-7 grid grid-cols-2 auto-rows-min gap-3">
-              {filteredTopics.map((topic) => {
+            <nav className="ng-scoutpedia-index" aria-label="Temas de Scoutpedia">
+              {filteredTopics.map((topic, index) => {
                 const Icon = iconMap[topic.icon] || BookOpen;
                 const isExpanded = expandedTopicId === topic.id;
                 
                 return (
                   <div
                     key={topic.id}
-                    className={`relative rounded-xl border bg-card/60 transition-all min-h-[140px] ${
-                      isExpanded
-                        ? "border-primary/50 bg-primary/10 shadow-lg"
-                        : "border-border/60 hover:border-primary/40"
-                    }`}
+                    className={`ng-scoutpedia-entry ${isExpanded ? "is-active" : ""}`}
                   >
                     <button
+                      type="button"
                       onClick={() => setExpandedTopicId(isExpanded ? null : topic.id)}
-                      className="w-full h-full flex items-start gap-3 p-4 pr-9 text-left"
+                      aria-expanded={isExpanded}
+                      className="ng-scoutpedia-entry-button"
                     >
-                      <div className={`transition-transform shrink-0 ${isExpanded ? "rotate-90" : ""}`}>
-                        <ChevronDown className="h-4 w-4 text-primary" />
-                      </div>
-                      <Icon className="h-5 w-5 text-primary shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/70 line-clamp-1">
-                          {topic.eyebrow}
-                        </span>
-                        <h3 className="text-sm font-bold leading-tight mt-0.5">{topic.title}</h3>
-                        <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{topic.summary}</p>
-                      </div>
+                      <span className="ng-scoutpedia-entry-number">{String(index + 1).padStart(2, "0")}</span>
+                      <Icon aria-hidden="true" />
+                      <span className="ng-scoutpedia-entry-copy">
+                        <small>{topic.eyebrow}</small>
+                        <strong>{topic.title}</strong>
+                        <span>{topic.summary}</span>
+                      </span>
+                      <span className="ng-scoutpedia-entry-expand" aria-hidden="true">
+                        <ChevronDown />
+                      </span>
                     </button>
                     {isAdmin && (
                       <button
                         aria-label={`Eliminar ${topic.title}`}
                         onClick={() => handleDelete(topic.id)}
-                        className="absolute right-1 top-1 h-7 w-7 text-muted-foreground/50 hover:text-destructive flex items-center justify-center rounded transition-colors shrink-0"
+                        className="ng-scoutpedia-delete"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 aria-hidden="true" />
                       </button>
                     )}
                   </div>
                 );
               })}
-              {Array.from({ length: placeholderCount }).map((_, idx) => (
-                <div
-                  key={`placeholder-${idx}`}
-                  aria-hidden="true"
-                  className="rounded-xl border border-border/40 bg-card/40 min-h-[100px]"
-                />
-              ))}
-            </div>
+            </nav>
 
             {/* Right Column - Content */}
-            <div className="lg:col-span-5">
+            <div className="ng-scoutpedia-reading">
               {activeTopic ? (
                 <Reveal>
-                  <div className="sticky top-6 w-full rounded-2xl border border-primary/30 bg-card/60 p-8 sm:p-10 md:p-12 shadow-2xl">
-                    <div className="flex items-start gap-5 mb-6">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted/40 shrink-0">
+                  <article className="ng-scoutpedia-article">
+                    <header>
+                      <div className="ng-scoutpedia-article-icon">
                         {(() => {
                           const Icon = iconMap[activeTopic.icon] || BookOpen;
                           return <Icon className="h-8 w-8 text-primary" />;
                         })()}
                       </div>
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-primary/70 mb-2">
+                        <p>
                           Profundizando
                         </p>
-                        <h3 className="text-2xl sm:text-3xl font-black leading-tight">
+                        <h2>
                           {activeTopic.title}
-                        </h3>
+                        </h2>
                       </div>
-                    </div>
+                    </header>
 
-                    <div className="space-y-5 text-muted-foreground border-l border-primary/30 pl-6">
+                    <div className="ng-scoutpedia-article-body">
                       {activeTopic.paragraphs.map((paragraph, idx) => (
-                        <p key={idx} className="text-base sm:text-lg leading-relaxed">
+                        <p key={idx}>
                           {paragraph}
                         </p>
                       ))}
 
                       {activeTopic.bullets && activeTopic.bullets.length > 0 && (
-                        <ul className="space-y-3.5 rounded-xl bg-muted/25 p-6">
+                        <ul className="ng-scoutpedia-bullets">
                           {activeTopic.bullets.map((bullet, idx) => (
-                            <li key={idx} className="flex items-start gap-4">
-                              <span className="mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
-                              <span className="text-base">{bullet}</span>
+                            <li key={idx}>
+                              <span aria-hidden="true">→</span>
+                              <span>{bullet}</span>
                             </li>
                           ))}
                         </ul>
                       )}
 
                       {activeTopic.note && (
-                        <div className="rounded-xl bg-muted/20 border border-border/30 p-6">
-                          <p className="text-base italic text-muted-foreground/90">
+                        <div className="ng-scoutpedia-note">
+                          <p>
                             {activeTopic.note}
                           </p>
                         </div>
                       )}
                     </div>
-                  </div>
+                  </article>
                 </Reveal>
               ) : (
-                <div className="text-center py-16 text-muted-foreground">
-                  <BookOpen className="h-12 w-12 mx-auto mb-3 opacity-40" />
-                  <p className="text-sm">Seleccioná un tema para ver el contenido</p>
+                <div className="ng-scoutpedia-empty">
+                  <BookOpen aria-hidden="true" />
+                  <p>Seleccioná un tema para ver el contenido</p>
                 </div>
               )}
             </div>
           </div>
-        </div>
       </section>
 
       <NovedadesRecientes />

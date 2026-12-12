@@ -162,7 +162,7 @@ export default function MiPerfilPublico() {
           <aside className="ng-my-profile-preview">
             <div className="ng-preview-heading"><p>Vista previa</p><span>01 / PERFIL</span></div>
             <p className="ng-preview-caption">Así se verá tu presentación cuando guardes los cambios.</p>
-            <PublicProfileCard profile={draft} avatarPreview={avatarPreview} />
+            <PublicProfileCard profile={draft} avatarPreview={avatarPreview} className="ng-public-profile-card" />
             <section className="ng-access-status">
               <ShieldCheck aria-hidden="true" />
               <div><p>{saved.internal_access ? "Acceso interno habilitado" : "Cuenta pública"}</p><span>{saved.internal_access ? "Podés entrar a la plataforma interna." : "El administrador habilita el acceso interno."}</span></div>

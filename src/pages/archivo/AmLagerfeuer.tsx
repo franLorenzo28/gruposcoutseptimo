@@ -135,40 +135,27 @@ const AmLagerfeuer = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
-      {/* Hero */}
-      <section className="pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 bg-gradient-to-b from-background via-background/95 to-muted/25">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 bg-muted/30 backdrop-blur-sm rounded-full mb-4 sm:mb-6 shadow-sm">
-              <Flame className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
-              <span className="text-primary font-semibold text-xs sm:text-sm md:text-base">
-                Tradición Scout
-              </span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6">
-              Am Lagerfeuer
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 sm:mb-8 leading-relaxed max-w-3xl mx-auto">
-              Repositorio de nuestras reuniones nocturnas alrededor del fuego.
-              Aquá encontrarás los registros de cada Am Lagerfeuer: cantos,
-              historias y momentos compartidos que forman parte de nuestra
-              historia scout.
-            </p>
-          </div>
-        </div>
-      </section>
+    <main className="ng-public-community ng-lagerfeuer-page">
+      <header className="ng-lagerfeuer-cover">
+        <p className="ng-kicker"><Flame aria-hidden="true" /> Tradición Scout <span>/</span> Archivo</p>
+        <div><p className="ng-lagerfeuer-edition">REGISTRO DE ENCUENTROS</p><h1>Am <em>Lagerfeuer</em></h1></div>
+        <p className="ng-lagerfeuer-intro">
+          Repositorio de nuestras reuniones nocturnas alrededor del fuego.
+          Aquá encontrarás los registros de cada Am Lagerfeuer: cantos,
+          historias y momentos compartidos que forman parte de nuestra
+          historia scout.
+        </p>
+      </header>
 
       {/* Lista de Am Lagerfeuers */}
-      <section className="section-padding">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto">
+      <section className="ng-lagerfeuer-archive" aria-label="Registros de Am Lagerfeuer">
+          <div className="ng-lagerfeuer-archive-heading"><p className="ng-kicker">Biblioteca de encuentros</p><h2>Ediciones disponibles</h2></div>
             {/* Admin Upload Section */}
             {isAdmin && (
-              <Card className="mb-6 border-2 border-primary/30">
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex flex-col sm:flex-row items-center gap-4">
-                    <div className="flex-1">
+              <Card className="ng-lagerfeuer-upload">
+                <CardContent>
+                  <div>
+                    <div>
                       <h3 className="font-semibold mb-1">
                         Subir Am Lagerfeuer (Admin)
                       </h3>
@@ -200,53 +187,39 @@ const AmLagerfeuer = () => {
             )}
 
             {loading ? (
-              <div className="text-center py-12">
+              <div className="ng-lagerfeuer-state" role="status">
                 <p className="text-muted-foreground">Cargando archivos...</p>
               </div>
             ) : lagerfeuers.length === 0 ? (
-              <div className="text-center py-12">
-                <Flame className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <div className="ng-lagerfeuer-state">
+                <Flame aria-hidden="true" />
                 <p className="text-muted-foreground">
                   No hay Am Lagerfeuers disponibles aún
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8">
+              <ol className="ng-lagerfeuer-list">
                 {lagerfeuers.map((event, index) => (
-                  <Card
+                  <li
                     key={index}
-                    className="card-hover border-2 hover:border-primary/50 transition-all duration-500 overflow-hidden group"
                   >
-                    <div className="h-2 bg-foreground/10"></div>
-                    <CardContent className="p-5 sm:p-6 lg:p-8">
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                        <div className="flex-1 space-y-3">
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-muted/30 rounded-xl flex items-center justify-center">
-                              <Flame className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
-                            </div>
-                            <div className="flex-1">
-                              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold">
+                    <article className="ng-lagerfeuer-record">
+                      <span className="ng-lagerfeuer-number">{String(index + 1).padStart(2, "0")}</span>
+                      <div className="ng-lagerfeuer-record-copy">
+                        <p className="ng-lagerfeuer-date"><Calendar aria-hidden="true" />{event.fileName}</p>
+                        <h3>
                                 Am Lagerfeuer {event.año}
-                              </h3>
-                              <p className="text-sm text-muted-foreground">
+                        </h3>
+                        <p className="ng-lagerfeuer-theme">
                                 {event.tema}
-                              </p>
+                        </p>
                               {event.editores && (
-                                <p className="text-xs text-muted-foreground">
+                                <p className="ng-lagerfeuer-editors">
                                   Editores: {event.editores}
                                 </p>
                               )}
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-2 text-muted-foreground pl-0 sm:pl-14">
-                            <Calendar className="w-4 h-4 text-primary" />
-                            <span className="text-sm">{event.fileName}</span>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-col sm:flex-row gap-2 md:ml-4">
+                      </div>
+                      <div className="ng-lagerfeuer-actions">
                           <a
                             href={event.url}
                             target="_blank"
@@ -254,7 +227,7 @@ const AmLagerfeuer = () => {
                             download
                           >
                             <Button
-                              className="w-full sm:w-auto gap-2"
+                              className="gap-2"
                               variant="default"
                             >
                               <Download className="w-4 h-4" />
@@ -266,23 +239,22 @@ const AmLagerfeuer = () => {
                               variant="destructive"
                               size="icon"
                               onClick={() => handleDelete(event.path)}
-                              className="opacity-0 group-hover:opacity-100 transition-opacity"
+                              aria-label={`Eliminar Am Lagerfeuer ${event.año}`}
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           )}
-                        </div>
                       </div>
-                    </CardContent>
-                  </Card>
+                    </article>
+                  </li>
                 ))}
-              </div>
+              </ol>
             )}
 
             {/* Mensaje informativo */}
-            <Card className="mt-8 sm:mt-12 border-2 border-accent/30 bg-muted/20">
-              <CardContent className="p-5 sm:p-6 lg:p-8 text-center">
-                <Flame className="w-12 h-12 text-primary mx-auto mb-4" />
+            <Card className="ng-lagerfeuer-invitation">
+              <CardContent>
+                <Flame aria-hidden="true" />
                 <h3 className="text-lg sm:text-xl font-bold mb-3">
                   ¿Tenés registros de Am Lagerfeuers anteriores?
                 </h3>
@@ -293,8 +265,6 @@ const AmLagerfeuer = () => {
                 </p>
               </CardContent>
             </Card>
-          </div>
-        </div>
       </section>
 
       {/* AlertDialog para confirmar eliminación */}
@@ -321,7 +291,7 @@ const AmLagerfeuer = () => {
       </AlertDialog>
 
       {/* Footer global en App.tsx */}
-    </div>
+    </main>
   );
 };
 

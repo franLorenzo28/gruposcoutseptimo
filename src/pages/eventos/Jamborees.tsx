@@ -96,8 +96,8 @@ const Jamborees = () => {
         <div className="container mx-auto px-4">
           <div className="nueva-jamborees__metrics grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <Reveal>
-              <Card className="h-full border-border/70 bg-card/80 shadow-lg">
-                <CardContent className="p-6">
+              <Card className="nueva-jamborees__metric h-full border-border/70 bg-card/80 shadow-lg">
+                <CardContent className="nueva-jamborees__metric-content p-6">
                   <Globe2 className="h-6 w-6 text-primary" />
                   <p className="mt-3 text-3xl font-black text-primary">{JAMBOREES.length + 15}</p>
                   <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Jamborees registrados</p>
@@ -105,8 +105,8 @@ const Jamborees = () => {
               </Card>
             </Reveal>
             <Reveal>
-              <Card className="h-full border-border/70 bg-card/80 shadow-lg">
-                <CardContent className="p-6">
+              <Card className="nueva-jamborees__metric h-full border-border/70 bg-card/80 shadow-lg">
+                <CardContent className="nueva-jamborees__metric-content p-6">
                   <Flag className="h-6 w-6 text-primary" />
                   <p className="mt-3 text-3xl font-black text-primary">1</p>
                   <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Mundiales</p>
@@ -114,8 +114,8 @@ const Jamborees = () => {
               </Card>
             </Reveal>
             <Reveal>
-              <Card className="h-full border-border/70 bg-card/80 shadow-lg">
-                <CardContent className="p-6">
+              <Card className="nueva-jamborees__metric h-full border-border/70 bg-card/80 shadow-lg">
+                <CardContent className="nueva-jamborees__metric-content p-6">
                   <CalendarDays className="h-6 w-6 text-primary" />
                   <p className="mt-3 text-3xl font-black text-primary">{panamericanos.length}</p>
                   <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Panamericanos</p>
@@ -123,8 +123,8 @@ const Jamborees = () => {
               </Card>
             </Reveal>
             <Reveal>
-              <Card className="h-full border-border/70 bg-card/80 shadow-lg">
-                <CardContent className="p-6">
+              <Card className="nueva-jamborees__metric h-full border-border/70 bg-card/80 shadow-lg">
+                <CardContent className="nueva-jamborees__metric-content p-6">
                   <BookOpen className="h-6 w-6 text-primary" />
                   <p className="mt-3 text-3xl font-black text-primary">14</p>
                   <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Históricos mundiales</p>
@@ -135,8 +135,8 @@ const Jamborees = () => {
 
           {JAMBOREES.length === 0 ? (
             <Reveal>
-              <Card className="mt-8 border border-dashed border-primary/35 bg-primary/5">
-                <CardContent className="p-8 text-center">
+              <Card className="nueva-jamborees__empty mt-8 border border-dashed border-primary/35 bg-primary/5">
+                <CardContent className="nueva-jamborees__empty-content p-8 text-center">
                   <Badge variant="outline" className="border-primary/35 text-primary bg-background/70">
                     Participaciones destacadas
                   </Badge>
@@ -153,8 +153,8 @@ const Jamborees = () => {
               {JAMBOREES.map((jamboree) => (
                 <Reveal key={jamboree.id}>
                   <Card className="nueva-jamborees__record h-full border-border/70 bg-card/85 shadow-md transition-shadow duration-300 hover:shadow-lg flex flex-col">
-                    <CardContent className="p-6 md:p-8 flex-1">
-                      <Badge className="mb-3">{TIPO_LABEL[jamboree.tipo]}</Badge>
+                    <CardContent className="nueva-jamborees__record-content p-6 md:p-8 flex-1">
+                      <Badge className="nueva-jamborees__type mb-3">{TIPO_LABEL[jamboree.tipo]}</Badge>
                       <h2 className="text-xl font-bold">{jamboree.anio}</h2>
                       <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
                         <MapPin className="h-4 w-4" />
@@ -215,9 +215,9 @@ const Jamborees = () => {
 
           <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             <Reveal>
-              <Card className="h-full border-border/70 bg-card/85 shadow-md transition-shadow duration-300 hover:shadow-lg flex flex-col">
-                <CardContent className="p-6 md:p-8 flex-1">
-                  <Badge className="mb-3">Mundial</Badge>
+              <Card className="nueva-jamborees__record nueva-jamborees__world-record h-full border-border/70 bg-card/85 shadow-md transition-shadow duration-300 hover:shadow-lg flex flex-col">
+                <CardContent className="nueva-jamborees__record-content p-6 md:p-8 flex-1">
+                  <Badge className="nueva-jamborees__type mb-3">Mundial</Badge>
                   <h2 className="text-xl font-bold">1967</h2>
                   <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-primary">
                     <MapPin className="h-4 w-4" />

@@ -11,9 +11,9 @@ export default function AreaMiembros() {
 
   return (
     <PageGridBackground>
-      <section className="container mx-auto space-y-8 px-4 py-10 sm:py-14">
+      <section className="ng-internal-member-entry container mx-auto space-y-8 px-4 py-10 sm:py-14">
         <Reveal>
-          <div className="mx-auto grid max-w-6xl gap-6 rounded-3xl border border-border/70 bg-card/80 p-6 shadow-xl backdrop-blur-sm sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="ng-member-entry-main mx-auto grid max-w-6xl gap-6 rounded-3xl border border-border/70 bg-card/80 p-6 shadow-xl backdrop-blur-sm sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary">
                 <Lock className="h-4 w-4" />
@@ -28,7 +28,7 @@ export default function AreaMiembros() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border/70 bg-background/80 p-4 sm:p-5">
+            <div className="ng-member-entry-actions rounded-2xl border border-border/70 bg-background/80 p-4 sm:p-5">
               {isAuthenticated && session ? (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">Sesión activa</p>
@@ -65,7 +65,7 @@ export default function AreaMiembros() {
         </Reveal>
 
         <Reveal>
-          <Card className="mx-auto max-w-6xl border-border/70 bg-card/80 shadow-md">
+          <Card className="ng-member-entry-guide mx-auto max-w-6xl border-border/70 bg-card/80 shadow-md">
             <CardContent className="space-y-3 p-5 sm:p-6">
               <h2 className="text-lg font-bold">Cómo funciona esta área</h2>
               <p className="text-sm text-muted-foreground">

@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Compass, Flame, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/Reveal";
 import { OptimizedImage } from "@/components/OptimizedImage";
 
 type RamaLandingProps = {

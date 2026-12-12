@@ -120,9 +120,9 @@ const Historia = () => {
                   }`}
                 >
                   <div className="flex-1">
-                    <Card className="nueva-linea-temporal__entry-card card-hover border-2 hover:border-primary/50 transition-all duration-500 shadow-lg">
-                      <CardContent className="p-5 sm:p-6 lg:p-8">
-                        <div className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary mb-3 sm:mb-4 transition-transform duration-300 hover:scale-110">
+                    <Card className="nueva-linea-temporal__entry-card card-hover border-2 hover:border-primary/50 transition-transform duration-500 shadow-lg">
+                      <CardContent className="nueva-linea-temporal__entry-content p-5 sm:p-6 lg:p-8">
+                        <div className="nueva-linea-temporal__year text-4xl sm:text-5xl md:text-6xl font-bold text-primary mb-3 sm:mb-4 transition-transform duration-300 hover:scale-110">
                           {milestone.year}
                         </div>
                         <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4">

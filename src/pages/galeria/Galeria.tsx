@@ -281,32 +281,22 @@ const Galeria = () => {
 
   return (
     <EmailVerificationGuard featureName="Galería">
-    <PageGridBackground>
+    <PageGridBackground className="ng-public-community ng-gallery-page">
       {/* Hero */}
-      <section className="pt-24 sm:pt-28 md:pt-32 pb-4 sm:pb-6">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 bg-muted/30 rounded-full mb-3 sm:mb-4">
-              <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
-              <span className="text-primary font-semibold text-xs sm:text-sm">
-                Galería
-              </span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">
-              Momentos del Grupo
-            </h1>
-            <p className="text-sm sm:text-base text-muted-foreground">
-              Explora los álbumes y revive nuestras actividades
-            </p>
-          </div>
+      <section className="ng-gallery-cover" aria-labelledby="gallery-title">
+        <div className="ng-gallery-cover-inner">
+          <p className="ng-kicker"><Camera aria-hidden="true" /> Galería</p>
+          <h1 id="gallery-title">Momentos <em>del Grupo</em></h1>
+          <p>Explora los álbumes y revive nuestras actividades</p>
         </div>
       </section>
 
+      <div className="ng-gallery-library">
       {/* Admin bar */}
       {isAdmin && (
-        <section className="pb-2 sm:pb-3">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 justify-center">
+        <section className="ng-gallery-admin" aria-label="Administrar galería">
+            <div>
+              <p>Herramientas del archivo</p>
               <Button
                 variant="outline"
                 size="sm"
@@ -348,70 +338,78 @@ const Galeria = () => {
                 </Button>
               )}
             </div>
-          </div>
         </section>
       )}
 
-      {/* Albums pills */}
-      <section className="pb-4 sm:pb-6">
-        <div className="container mx-auto px-4">
+      {/* Album index */}
+      <section className="ng-gallery-albums" aria-labelledby="gallery-albums-title">
+          <header><p className="ng-kicker">Índice visual</p><h2 id="gallery-albums-title">Álbumes</h2></header>
           {!loading && albums.length === 0 ? (
-            <div className="text-center text-muted-foreground py-4">
-              <p className="text-xs sm:text-sm">
+            <div className="ng-gallery-no-albums">
+              <p>
                 {isAdmin
                   ? "No hay álbumes todavía. Crea tu primer álbum arriba."
                   : "No hay álbumes disponibles."}
               </p>
             </div>
           ) : (
-            <div className="flex flex-wrap gap-2 justify-center">
-              {albums.map((a) => (
+            <div className="ng-gallery-album-list">
+              {albums.map((a, index) => (
                 <button
                   key={a.name}
                   type="button"
                   onClick={() => setSelected(a.name)}
                   disabled={loadingImages}
                   aria-pressed={selected === a.name}
-                  className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm border transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ring-offset-background ${
+                  className={`ng-gallery-album ${
                     selected === a.name
-                      ? "bg-primary text-primary-foreground border-primary"
-                      : "hover:bg-muted/30 border-border"
+                      ? "is-active"
+                      : ""
                   }`}
                 >
-                  {a.name}
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{a.name}
                 </button>
               ))}
             </div>
           )}
-        </div>
       </section>
 
-      {/* Instagram-like grid */}
-      <section className="pb-12 sm:pb-16">
-        <div className="container mx-auto px-1 sm:px-2 md:px-4">
+      {/* Photographic record */}
+      <section className="ng-gallery-wall" aria-label={selected ? `Fotos del álbum ${selected}` : "Fotos de la galería"}>
           {loadingImages ? (
-            <div className="flex justify-center py-16 sm:py-20">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+            <div className="ng-gallery-loading" role="status">
+              <div className="ng-gallery-spinner" aria-hidden="true" />
+              <p>Cargando fotografías...</p>
             </div>
           ) : images.length ? (
-            <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-0.5 sm:gap-1 md:gap-2">
+            <div className="ng-gallery-photo-grid">
               {images.map((img, idx) => (
                 <Card
                   key={idx}
-                  className="rounded-none overflow-hidden group relative cursor-pointer"
+                  className="ng-gallery-photo"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Abrir imagen ${idx + 1}`}
                   onClick={() => openLightbox(idx)}
+                  onKeyDown={(event) => {
+                    if (event.target !== event.currentTarget) return;
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      openLightbox(idx);
+                    }
+                  }}
                 >
-                  <div className="relative aspect-square">
+                  <div>
                     <OptimizedImage
                       src={img.url}
                       alt={`Foto de galería ${idx + 1}`}
                       aspectRatio="square"
                       loading="lazy"
                       showPlaceholder
-                      className="transition-transform duration-300 group-hover:scale-105"
+                      className="ng-gallery-photo-image"
                     />
                     {isAdmin && (
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                      <div className="ng-gallery-photo-controls">
                         <Button
                           variant="destructive"
                           size="icon"
@@ -419,7 +417,7 @@ const Galeria = () => {
                             e.stopPropagation();
                             handleDelete(img.path);
                           }}
-                          className="rounded-full w-8 h-8 sm:w-10 sm:h-10"
+                          aria-label={`Eliminar imagen ${idx + 1}`}
                         >
                           <Trash2 className="w-3 h-3 sm:w-4 sm:h-4" />
                         </Button>
@@ -430,15 +428,15 @@ const Galeria = () => {
               ))}
             </div>
           ) : (
-            <div className="text-center text-muted-foreground py-16 sm:py-20">
-              <Images className="w-8 h-8 sm:w-10 sm:h-10 mx-auto mb-3" />
-              <p className="text-xs sm:text-sm">
+            <div className="ng-gallery-empty">
+              <Images aria-hidden="true" />
+              <p>
                 No hay imágenes en este álbum todavía.
               </p>
             </div>
           )}
-        </div>
       </section>
+      </div>
 
       {/* Dialog para crear álbum */}
       <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>

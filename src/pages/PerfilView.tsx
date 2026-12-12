@@ -325,7 +325,7 @@ const PerfilView = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+      <div className="ng-internal-profile-view min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
         <div className="flex items-center justify-center py-20">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
         </div>
@@ -370,7 +370,7 @@ const PerfilView = () => {
   // Vista restringida temprana: solo nombre/usuario y botón de seguir
   if (!loading && isRestrictedView) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+      <div className="ng-internal-profile-view min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
         <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
           <div className="rounded-2xl border bg-card/80 backdrop-blur-sm p-5 sm:p-8 shadow-sm">
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 pb-6 border-b">
@@ -437,7 +437,7 @@ const PerfilView = () => {
   // Si el perfil no pudo cargarse (null) pero no es una vista restringida, mostrar error
   if (!loading && !profile && !isRestrictedView) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+      <div className="ng-internal-profile-view min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
         <div className="max-w-4xl mx-auto px-4 py-6 sm:py-8">
           <div className="flex flex-col items-center justify-center py-20">
             <h1 className="text-2xl font-semibold mb-4">Perfil no encontrado</h1>
@@ -455,10 +455,10 @@ const PerfilView = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
+    <div className="ng-internal-profile-view min-h-screen bg-gradient-to-b from-background via-background/95 to-muted/25">
       <div className="max-w-4xl mx-auto px-4 py-6 sm:py-8">
         {/* Header estilo Instagram (o vista restringida) */}
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 mb-6 sm:mb-8 pb-6 sm:pb-8 border-b">
+        <div className="ng-internal-profile-view-header flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 mb-6 sm:mb-8 pb-6 sm:pb-8 border-b">
           {/* Avatar */}
           <UserAvatar
             avatarUrl={profile?.avatar_url}

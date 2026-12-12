@@ -92,7 +92,7 @@ export default function PerfilPublic() {
             <p className="ng-profile-context-note">Un espacio para compartir la historia y el camino de cada integrante.</p>
           </div>
           <div className="ng-profile-content">
-            <PublicProfileCard profile={profile} />
+            <PublicProfileCard profile={profile} className="ng-public-profile-card" />
             <div className="ng-profile-actions">
               {user?.id === profile.user_id && <Button asChild variant="outline"><Link to="/mi-perfil"><Pencil aria-hidden="true" />Editar mi perfil</Link></Button>}
               {user?.internal_access === true && user.id !== profile.user_id && <Button type="button" disabled={followBusy} onClick={() => void toggleFollow()}><span>{followStatus === "accepted" ? <Check aria-hidden="true" /> : followStatus === "pending" ? <Clock3 aria-hidden="true" /> : <UserPlus aria-hidden="true" />}</span>{followBusy ? "Actualizando..." : followStatus === "accepted" ? "Siguiendo · dejar de seguir" : followStatus === "pending" ? "Solicitud pendiente · cancelar" : "Seguir"}</Button>}

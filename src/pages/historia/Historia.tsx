@@ -140,8 +140,8 @@ const Historia = () => {
         <div className="container mx-auto px-4">
           <div className="nueva-historia__facts-grid grid gap-4 md:grid-cols-3">
             <Reveal>
-              <Card className="h-full border-border/70 bg-card/80 shadow-lg">
-                <CardContent className="p-6">
+              <Card className="nueva-historia__fact h-full border-border/70 bg-card/80 shadow-lg">
+                <CardContent className="nueva-historia__fact-content p-6">
                   <p ref={fundacion.ref} className="text-4xl font-black text-primary">{fundacion.value}</p>
                   <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                     Año de fundación
@@ -150,8 +150,8 @@ const Historia = () => {
               </Card>
             </Reveal>
             <Reveal>
-              <Card className="h-full border-border/70 bg-card/80 shadow-lg">
-                <CardContent className="p-6">
+              <Card className="nueva-historia__fact h-full border-border/70 bg-card/80 shadow-lg">
+                <CardContent className="nueva-historia__fact-content p-6">
                   <p ref={anios.ref} className="text-4xl font-black text-primary">
                     {anios.value >= 60 ? "60+" : anios.value}
                   </p>
@@ -162,8 +162,8 @@ const Historia = () => {
               </Card>
             </Reveal>
             <Reveal>
-              <Card className="h-full border-border/70 bg-card/80 shadow-lg">
-                <CardContent className="p-6">
+              <Card className="nueva-historia__fact h-full border-border/70 bg-card/80 shadow-lg">
+                <CardContent className="nueva-historia__fact-content p-6">
                   <p ref={locales.ref} className="text-4xl font-black text-primary">{locales.value}</p>
                   <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                     Locales y etapas clave
@@ -215,10 +215,10 @@ const Historia = () => {
                       }`}
                     >
                       <div className="pl-12 sm:pl-0">
-                        <Card className="nueva-historia__moment-card group h-full rounded-2xl border border-border/70 bg-card/90 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <Card className="nueva-historia__moment-card group h-full rounded-2xl border border-border/70 bg-card/90 shadow-md transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl">
                           <CardContent className="flex h-full flex-col p-5 sm:p-6">
                             <div className="mb-3 flex items-center gap-3">
-                              <Badge className="rounded-full px-3 py-1 text-sm">{item.year}</Badge>
+                            <Badge className="nueva-historia__year rounded-full px-3 py-1 text-sm">{item.year}</Badge>
                             </div>
                             <h3 className="text-xl font-bold sm:text-2xl">{item.title}</h3>
                             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
