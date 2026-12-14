@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Loader2, Megaphone, RefreshCw, Trash2 } from "lucide-react";
 import type { MiembroRama } from "@/lib/member-auth";
@@ -88,105 +87,100 @@ export function RamaBroadcastChannel({
   };
 
   return (
-    <Card className="border-border/60 bg-card/80 shadow-sm">
-      <CardContent className="space-y-3 p-3 sm:p-3.5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <Megaphone className="h-5 w-5 text-primary" />
-              <h2 className="text-base font-bold">Canal de difusion</h2>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {isRamaAdmin
-                ? "Como educador/a, puedes publicar avisos para toda la unidad."
-                : "Solo lectura: aqui veras avisos oficiales de tu equipo educativo."}
-            </p>
-          </div>
+    <section className="ng-surface ng-bulletin" aria-labelledby="ng-bulletin-title">
+      <header className="ng-surface__head">
+        <div className="ng-surface__head-copy">
+          <p className="ng-surface__eyebrow"><Megaphone aria-hidden="true" /> Canal de difusión</p>
+          <h2 id="ng-bulletin-title" className="ng-surface__title">Avisos de la unidad</h2>
+          <p className="ng-surface__hint">
+            {isRamaAdmin
+              ? "Como educador/a, puedes publicar avisos para toda la unidad."
+              : "Solo lectura: aquí verás avisos oficiales de tu equipo educativo."}
+          </p>
+        </div>
+        <div className="ng-surface__actions">
           <Button
             size="sm"
             variant="outline"
             onClick={() => broadcastQuery.refetch()}
             disabled={broadcastQuery.isFetching}
+            aria-label="Actualizar difusión"
           >
             {broadcastQuery.isFetching ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             ) : (
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
             )}
+            Actualizar
           </Button>
         </div>
+      </header>
 
-        {isRamaAdmin && (
-          <div className="space-y-2 rounded-lg border border-border/70 bg-background/70 p-2.5">
-            <textarea
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              className="min-h-[72px] w-full resize-y rounded-lg border border-border bg-background px-2.5 py-2 text-sm"
-              placeholder="Escribe un aviso para toda la unidad..."
-              maxLength={2000}
-            />
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground">{draft.length}/2000</span>
-              <Button
-                onClick={handlePublish}
-                disabled={publishMutation.isPending || !draft.trim()}
-              >
-                {publishMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Enviando...
-                  </>
-                ) : (
-                  "Aceptar y enviar"
-                )}
-              </Button>
-            </div>
+      {isRamaAdmin && (
+        <div className="ng-bulletin__composer">
+          <label htmlFor="ng-bulletin-draft" className="ng-desk__label">Redactar aviso</label>
+          <textarea
+            id="ng-bulletin-draft"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder="Escribe un aviso para toda la unidad..."
+            maxLength={2000}
+          />
+          <div className="ng-bulletin__composer-bar">
+            <span className="ng-bulletin__counter">{draft.length}/2000</span>
+            <Button onClick={handlePublish} disabled={publishMutation.isPending || !draft.trim()}>
+              {publishMutation.isPending ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+                  Enviando...
+                </>
+              ) : (
+                "Publicar aviso"
+              )}
+            </Button>
           </div>
-        )}
-
-        <div className="space-y-2">
-          {broadcastQuery.isLoading ? (
-            <div className="flex items-center gap-2 rounded-lg border border-border/60 p-3 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Cargando difusion...
-            </div>
-          ) : (broadcastQuery.data || []).length === 0 ? (
-            <div className="rounded-lg border border-dashed border-border/70 p-3 text-sm text-muted-foreground">
-              Aun no hay mensajes de difusion para esta unidad.
-            </div>
-          ) : (
-            (broadcastQuery.data || []).map((message) => {
-              const author =
-                message.nombre_completo ||
-                (message.username ? `@${message.username}` : "Educador/a");
-              return (
-                <article key={message.id} className="rounded-lg border border-border/60 bg-background/80 p-2.5">
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.content}</p>
-                    {isRamaAdmin ? (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                        onClick={() => deleteMutation.mutate(message.id)}
-                        disabled={deleteMutation.isPending}
-                        title="Eliminar mensaje"
-                        aria-label="Eliminar mensaje"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    ) : null}
-                  </div>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {author} · {formatDateTime(message.created_at)}
-                  </p>
-                </article>
-              );
-            })
-          )}
         </div>
-      </CardContent>
-    </Card>
+      )}
+
+      {broadcastQuery.isLoading ? (
+        <p className="ng-surface__state" role="status">
+          <Loader2 className="animate-spin" aria-hidden="true" />
+          Cargando difusión...
+        </p>
+      ) : (broadcastQuery.data || []).length === 0 ? (
+        <p className="ng-surface__state">Aún no hay mensajes de difusión para esta unidad.</p>
+      ) : (
+        <ol className="ng-bulletin__entries">
+          {(broadcastQuery.data || []).map((message, index) => {
+            const author =
+              message.nombre_completo ||
+              (message.username ? `@${message.username}` : "Educador/a");
+            return (
+              <li key={message.id} className="ng-bulletin__entry">
+                <span className="ng-bulletin__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="ng-bulletin__body">{message.content}</p>
+                  <p className="ng-bulletin__meta">{author} · {formatDateTime(message.created_at)}</p>
+                </div>
+                {isRamaAdmin ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="text-muted-foreground hover:text-destructive"
+                    onClick={() => deleteMutation.mutate(message.id)}
+                    disabled={deleteMutation.isPending}
+                    title="Eliminar mensaje"
+                    aria-label="Eliminar mensaje"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                ) : <span aria-hidden="true" />}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
   );
 }

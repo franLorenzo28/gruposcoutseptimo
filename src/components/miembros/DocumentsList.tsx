@@ -27,17 +27,17 @@ export function DocumentsList({ rama }: DocumentsListProps) {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center py-8">
-        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-        <span className="ml-2 text-sm text-muted-foreground">Cargando documentos...</span>
-      </div>
+      <p className="ng-surface__state" role="status">
+        <Loader2 className="animate-spin" aria-hidden="true" />
+        Cargando documentos...
+      </p>
     );
   }
 
   if (error) {
     return (
-      <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-        <AlertCircle className="h-4 w-4 flex-shrink-0" />
+      <div className="ng-surface__state ng-surface__state--error" role="alert">
+        <AlertCircle aria-hidden="true" />
         <span>{error}</span>
       </div>
     );
@@ -45,46 +45,44 @@ export function DocumentsList({ rama }: DocumentsListProps) {
 
   if (documents.length === 0) {
     return (
-      <div className="py-8 text-center text-sm text-muted-foreground">
-        <p>No hay documentos disponibles aún</p>
-      </div>
+      <p className="ng-surface__state">No hay documentos disponibles aún.</p>
     );
   }
 
   return (
-    <div className="space-y-3">
-      {documents.map((doc) => (
-        <div
-          key={doc.id}
-          className="flex items-center justify-between rounded-lg border border-border/50 bg-card p-4 transition-colors hover:bg-accent/50"
-        >
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <File className="h-5 w-5 flex-shrink-0 text-primary" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{doc.nombre}</p>
-              <p className="text-xs text-muted-foreground">
-                {(doc.tamaño / 1024 / 1024).toFixed(2)} MB • {new Date(doc.created_at).toLocaleDateString("es-AR")}
+    <ul className="ng-file">
+      {documents.map((doc, index) => (
+        <li key={doc.id} className="ng-file__row">
+          <span className="ng-file__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div className="ng-file__main">
+            <span className="ng-file__icon"><File aria-hidden="true" /></span>
+            <div className="ng-file__copy">
+              <p className="ng-file__name">{doc.nombre}</p>
+              <p className="ng-file__meta">
+                {(doc.tamaño / 1024 / 1024).toFixed(2)} MB · {new Date(doc.created_at).toLocaleDateString("es-AR")}
               </p>
             </div>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => handleDownload(doc.id)}
-            disabled={downloading === doc.id}
-            className="ml-2 flex-shrink-0 gap-2"
-          >
-            {downloading === doc.id ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Download className="h-4 w-4" />
-            )}
-            <span className="hidden sm:inline">
-              {downloading === doc.id ? "Descargando" : "Abrir"}
-            </span>
-          </Button>
-        </div>
+          <div className="ng-file__actions">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => handleDownload(doc.id)}
+              disabled={downloading === doc.id}
+              aria-label={`Abrir ${doc.nombre}`}
+            >
+              {downloading === doc.id ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Download className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">
+                {downloading === doc.id ? "Descargando" : "Abrir"}
+              </span>
+            </Button>
+          </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

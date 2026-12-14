@@ -16,21 +16,22 @@ export default function InternalDocumentsPage() {
   if (!session) return null;
 
   return (
-    <section className="ng-internal-documents mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+    <section className="ng-internal-documents mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       <InternalPageHeader
         eyebrow="Centro documental"
         title="Documentos internos"
         description="Accede al material compartido por cada unidad sin salir de la plataforma interna."
-        meta={<Badge variant="outline" className="rounded-full bg-background/80">Unidad activa: {ramaConfig[activeRama].titulo}</Badge>}
+        meta={<Badge variant="outline">Unidad: {ramaConfig[activeRama].titulo}</Badge>}
       />
 
-      <div className="ng-internal-filter-tabs flex flex-wrap gap-2">
+      <div className="ng-internal-filter-tabs flex flex-wrap gap-2" role="tablist" aria-label="Seleccionar unidad">
         {allowedRamas.map((rama) => (
           <Button
             key={rama}
             type="button"
+            role="tab"
+            aria-pressed={activeRama === rama}
             variant={activeRama === rama ? "default" : "outline"}
-            className="rounded-full"
             onClick={() => setActiveRama(rama)}
           >
             {ramaConfig[rama].titulo}
@@ -38,7 +39,14 @@ export default function InternalDocumentsPage() {
         ))}
       </div>
 
-      <div className="ng-internal-documents-surface rounded-[26px] border border-border/70 bg-card/85 p-4 shadow-[0_14px_40px_-28px_hsla(0,0%,0%,0.35)] sm:p-5">
+      <div className="ng-surface">
+        <header className="ng-surface__head">
+          <div className="ng-surface__head-copy">
+            <p className="ng-surface__eyebrow">Archivo de la unidad</p>
+            <h2 className="ng-surface__title">Documentos de {ramaConfig[activeRama].titulo}</h2>
+            <p className="ng-surface__hint">Abre o descarga los archivos compartidos por tu equipo educativo.</p>
+          </div>
+        </header>
         <DocumentsList rama={activeRama} />
       </div>
     </section>

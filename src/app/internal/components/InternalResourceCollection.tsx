@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { Download, FileText, Loader2, Trash2, Upload } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { InternalPageHeader } from "@/app/internal/components/InternalPageHeader";
 import { ModulePending } from "@/app/internal/components/ModulePending";
 import { ramaConfig } from "@/app/internal/rama-storage";
@@ -110,36 +109,57 @@ export function InternalResourceCollection({ title, description, category }: Pro
   };
 
   return (
-    <section className="ng-internal-resource-collection mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6">
+    <section className="ng-internal-resource-collection mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6">
       <InternalPageHeader eyebrow="Recursos por unidad" title={title} description={description}
-        meta={<Badge variant="outline">{ramaConfig[activeRama].titulo}</Badge>} />
-      {allowedRamas.length > 1 && <div className="ng-internal-filter-tabs flex flex-wrap gap-2" aria-label="Seleccionar unidad">
-        {allowedRamas.map((rama) => <Button key={rama} variant={rama === activeRama ? "default" : "outline"} onClick={() => setActiveRama(rama)}>{ramaConfig[rama].titulo}</Button>)}
+        meta={<Badge variant="outline">Unidad: {ramaConfig[activeRama].titulo}</Badge>} />
+      {allowedRamas.length > 1 && <div className="ng-internal-filter-tabs flex flex-wrap gap-2" role="tablist" aria-label="Seleccionar unidad">
+        {allowedRamas.map((rama) => <Button key={rama} role="tab" aria-pressed={rama === activeRama} variant={rama === activeRama ? "default" : "outline"} onClick={() => setActiveRama(rama)}>{ramaConfig[rama].titulo}</Button>)}
       </div>}
-      {canPublish && <div className="ng-internal-upload-task rounded-xl border border-border bg-card p-4">
-        <label htmlFor={`resource-upload-${category}`} className="mb-2 block text-sm font-semibold">Publicar archivos para {ramaConfig[activeRama].titulo}</label>
-        <input id={`resource-upload-${category}`} type="file" multiple disabled={busy} onChange={(event) => void handleUpload(event)}
-          accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,.txt,.csv,.zip"
-          className="block w-full max-w-xl text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-4 file:py-2 file:font-semibold file:text-primary-foreground" />
-        <p className="mt-2 text-xs text-muted-foreground">PDF, documentos, imágenes o ZIP. Máximo 50 MB por archivo.</p>
-        {busy && <p role="status" className="mt-2 inline-flex items-center gap-2 text-sm"><Upload className="size-4" />Guardando archivos…</p>}
+
+      {canPublish && <div className="ng-desk">
+        <div>
+          <label htmlFor={`resource-upload-${category}`} className="ng-desk__label">Publicar archivos para {ramaConfig[activeRama].titulo}</label>
+          <p className="ng-desk__hint">PDF, documentos, imágenes o ZIP. Máximo 50 MB por archivo.</p>
+        </div>
+        <div className="ng-desk__input">
+          <input id={`resource-upload-${category}`} type="file" multiple disabled={busy} onChange={(event) => void handleUpload(event)}
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,.txt,.csv,.zip" />
+        </div>
+        {busy && <p role="status" className="ng-desk__status"><Upload aria-hidden="true" />Guardando archivos…</p>}
       </div>}
-      {error && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/40 bg-card p-4 text-sm">
+
+      {error && <div role="alert" className="ng-surface__state ng-surface__state--error">
         <span>{error}</span><Button variant="outline" size="sm" onClick={() => void (failedDownload ? handleDownload(failedDownload) : refresh())}>{failedDownload ? "Reintentar descarga" : "Actualizar lista"}</Button>
       </div>}
-      {loading ? <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Cargando archivos…</p>
-        : documents.length === 0 ? <Card><CardContent className="py-10 text-center text-sm text-muted-foreground">Todavía no hay archivos publicados para {ramaConfig[activeRama].titulo}.</CardContent></Card>
-          : <ul className="ng-internal-file-list space-y-3">{documents.map((document) => <li key={document.id}>
-            <Card><CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
-              <div className="flex min-w-0 items-center gap-3"><FileText className="size-5 shrink-0 text-primary" aria-hidden="true" /><div className="min-w-0">
-                <p className="break-words text-sm font-semibold">{document.nombre}</p>
-                <p className="text-xs text-muted-foreground">{formatFileSize(document.tamaño)} · {new Date(document.created_at).toLocaleDateString("es-UY")}</p>
-              </div></div>
-              <div className="flex gap-2"><Button variant="outline" size="sm" disabled={downloadingId !== null} onClick={() => void handleDownload(document)}>{downloadingId === document.id ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Download aria-hidden="true" />}{downloadingId === document.id ? "Preparando…" : "Descargar"}</Button>
+
+      <div className="ng-surface">
+        <header className="ng-surface__head">
+          <div className="ng-surface__head-copy">
+            <p className="ng-surface__eyebrow">Archivo compartido</p>
+            <h2 className="ng-surface__title">{title} · {ramaConfig[activeRama].titulo}</h2>
+            <p className="ng-surface__hint">Abre, descarga o administra los archivos disponibles para esta unidad.</p>
+          </div>
+        </header>
+        {loading ? <p role="status" className="ng-surface__state"><Loader2 className="animate-spin" aria-hidden="true" />Cargando archivos…</p>
+          : documents.length === 0 ? <p className="ng-surface__state">Todavía no hay archivos publicados para {ramaConfig[activeRama].titulo}.</p>
+            : <ol className="ng-file">{documents.map((document, index) => <li key={document.id} className="ng-file__row">
+              <span className="ng-file__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <div className="ng-file__main">
+                <span className="ng-file__icon"><FileText aria-hidden="true" /></span>
+                <div className="ng-file__copy">
+                  <p className="ng-file__name">{document.nombre}</p>
+                  <p className="ng-file__meta">{formatFileSize(document.tamaño)} · {new Date(document.created_at).toLocaleDateString("es-UY")}</p>
+                </div>
+              </div>
+              <div className="ng-file__actions">
+                <Button variant="outline" size="sm" disabled={downloadingId !== null} onClick={() => void handleDownload(document)} aria-label={`Descargar ${document.nombre}`}>
+                  {downloadingId === document.id ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Download aria-hidden="true" />}
+                  <span className="hidden sm:inline">{downloadingId === document.id ? "Preparando…" : "Descargar"}</span>
+                </Button>
                 {canPublish && <Button variant="ghost" size="icon" aria-label={`Eliminar ${document.nombre}`} disabled={busy} onClick={() => void handleDelete(document)}><Trash2 aria-hidden="true" /></Button>}
               </div>
-            </CardContent></Card>
-          </li>)}</ul>}
+            </li>)}</ol>}
+      </div>
     </section>
   );
 }

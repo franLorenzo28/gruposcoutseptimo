@@ -1,7 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useMemberAuth } from "@/context/MemberAuthContext";
 import type { MiembroRama } from "@/lib/member-auth";
 import {
@@ -11,9 +10,7 @@ import {
   FileText,
   Image,
   Info,
-  MapPin,
   Megaphone,
-  Sparkles,
   ShieldCheck,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -133,303 +130,178 @@ export default function PanelRama({ rama }: { rama: MiembroRama }) {
 
   return (
     <PageGridBackground>
-      <section className="ng-internal-branch container mx-auto px-4 py-5 sm:py-7">
-        <div className="mx-auto max-w-7xl space-y-5 sm:space-y-6">
-          <Reveal>
-            <header className="ng-internal-branch-intro relative overflow-hidden rounded-[28px] border border-border/70 bg-[linear-gradient(135deg,hsl(var(--card))_0%,hsl(var(--card))_48%,hsla(var(--primary)/0.08)_100%)] p-4 shadow-[0_18px_50px_-24px_hsla(0,0%,0%,0.45)] sm:p-6 lg:p-7">
-              <div className="pointer-events-none absolute inset-0">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsla(var(--accent)/0.16),transparent_35%),radial-gradient(circle_at_85%_20%,hsla(var(--primary)/0.16),transparent_28%)]" />
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent" />
-              </div>
-              <div className="relative grid gap-5 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
-                <div className="space-y-5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge className="rounded-full border border-primary/15 bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary hover:bg-primary/10">
-                      Unidad {config.titulo}
-                    </Badge>
-                    <Badge variant="outline" className="rounded-full bg-background/70 px-3 py-1 text-[11px] uppercase tracking-[0.18em]">
-                      Lema: {ramaContent.lema}
-                    </Badge>
-                  </div>
-                  <div>
-                    <h1 className="max-w-3xl text-3xl font-black leading-[0.95] tracking-[-0.04em] sm:text-4xl lg:text-5xl">
-                      Centro operativo de {config.titulo}
-                    </h1>
-                    <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-[15px]">
-                      Bienvenido, <strong>{session?.nombre}</strong>. Desde aca
-                      ves el pulso de la unidad, accedes a materiales y ordenas
-                      la agenda con una interfaz mas clara y ejecutiva.
-                    </p>
-                  </div>
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    {quickStats.map((item) => (
-                      <div
-                        key={item.label}
-                        className="rounded-2xl border border-border/70 bg-background/75 px-4 py-3 shadow-sm backdrop-blur"
-                      >
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                          {item.label}
-                        </p>
-                        <p className="mt-2 text-2xl font-black tracking-[-0.03em]">
-                          {item.value}
-                        </p>
-                        <p className="mt-1 text-xs text-muted-foreground">
-                          {item.detail}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="outline" className="rounded-full bg-background/70">
-                      Proximos eventos: {eventosProximos.length}
-                    </Badge>
-                    {isRamaAdmin && (
-                      <Badge className="rounded-full bg-emerald-600 text-white hover:bg-emerald-700">
-                        <ShieldCheck className="mr-1 h-4 w-4" />
-                        Educador admin activo
-                      </Badge>
-                    )}
-                  </div>
-                  {denied && (
-                    <p className="mt-3 flex items-center gap-2 text-sm text-amber-600">
-                      <AlertTriangle className="h-4 w-4" />
-                      Intentaste acceder a una unidad no permitida para tu
-                      perfil.
-                    </p>
-                  )}
-                </div>
-
-                <div className="space-y-4 rounded-[24px] border border-border/70 bg-background/85 p-4 shadow-sm backdrop-blur sm:p-5">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                      Acciones rapidas
-                    </p>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      Navegacion directa para mantener ritmo y foco dentro de la unidad.
-                    </p>
-                  </div>
-
-                  <div className="grid gap-2">
-                    <Button asChild variant="outline" className="justify-start rounded-xl border-border/80 bg-background/80">
-                      <Link to="/interno">Area de miembros</Link>
-                    </Button>
-                    {isRamaAdmin && (
-                      <Button asChild variant="secondary" className="justify-start rounded-xl">
-                        <a href="#panel-admin-rama">
-                          <Megaphone className="mr-1 h-4 w-4" />
-                          Ir a gestion
-                        </a>
-                      </Button>
-                    )}
-                    <Button variant="destructive" onClick={logout} className="justify-start rounded-xl">
-                      Cerrar sesion
-                    </Button>
-                  </div>
-
-                  <div className="rounded-2xl border border-primary/10 bg-primary/5 p-4">
-                    <div className="flex items-center gap-2 text-primary">
-                      <Sparkles className="h-4 w-4" />
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em]">
-                        En foco
-                      </p>
-                    </div>
-                    {nextEvent ? (
-                      <div className="mt-3 space-y-2">
-                        <p className="text-base font-bold">{nextEvent.titulo}</p>
-                        <div className="space-y-1 text-sm text-muted-foreground">
-                          <p className="flex items-center gap-2">
-                            <Calendar className="h-4 w-4 text-primary" />
-                            {nextEvent.fecha}
-                          </p>
-                          {nextEvent.hora && (
-                            <p className="flex items-center gap-2">
-                              <Clock3 className="h-4 w-4 text-primary" />
-                              {nextEvent.hora}
-                            </p>
-                          )}
-                          {nextEvent.lugar && (
-                            <p className="flex items-center gap-2">
-                              <MapPin className="h-4 w-4 text-primary" />
-                              {nextEvent.lugar}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    ) : (
-                      <p className="mt-3 text-sm text-muted-foreground">
-                        Todavia no hay un proximo evento destacado para esta unidad.
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </header>
-          </Reveal>
-
-          <div className="ng-internal-branch-grid grid gap-4 xl:grid-cols-12">
-            <section className="ng-internal-branch-docs rounded-[26px] border border-border/70 bg-card/80 p-4 shadow-[0_14px_40px_-28px_hsla(0,0%,0%,0.4)] backdrop-blur sm:p-5 xl:col-span-8">
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary" />
-                  <h2 className="text-lg font-black tracking-[-0.02em] sm:text-xl">
-                    Centro documental
-                  </h2>
-                </div>
-                <p className="text-xs text-muted-foreground sm:text-sm">
-                  Lectura clara, acceso rápido y gestión ordenada
+      <section className="ng-console container mx-auto px-4 py-6 sm:px-6 sm:py-8">
+        <Reveal>
+          <header className="ng-console__masthead">
+            <div className="ng-console__lede">
+              <p className="ng-console__eyebrow">Unidad {config.titulo} · {ramaContent.lema}</p>
+              <h1 className="ng-console__title">Centro operativo de {config.titulo}</h1>
+              <p className="ng-console__greeting">
+                Bienvenido/a, <strong>{session?.nombre}</strong>. Aquí ves el pulso de la unidad, accedes a materiales y ordenas la agenda desde una sola vista.
+              </p>
+              {denied && (
+                <p className="ng-console__denied" role="status">
+                  <AlertTriangle aria-hidden="true" />
+                  Intentaste acceder a una unidad no permitida para tu perfil.
                 </p>
+              )}
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/interno">Área de miembros</Link>
+                </Button>
+                {isRamaAdmin && (
+                  <Button asChild variant="secondary" size="sm">
+                    <a href="#panel-admin-rama">
+                      <Megaphone className="mr-1 h-4 w-4" aria-hidden="true" />
+                      Gestión de la unidad
+                    </a>
+                  </Button>
+                )}
+                <Button variant="ghost" size="sm" onClick={logout}>Cerrar sesión</Button>
+                {isRamaAdmin && (
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    Educador admin
+                  </span>
+                )}
               </div>
-              <div className="rounded-[20px] border border-border/60 bg-background/70 p-3 sm:p-4">
-                <DocumentsList rama={rama} />
-              </div>
+            </div>
+            <dl className="ng-console__register">
+              {quickStats.map((item) => (
+                <div key={item.label} className="ng-console__stat">
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                  <small>{item.detail}</small>
+                </div>
+              ))}
+            </dl>
+          </header>
+        </Reveal>
+
+        <section className="ng-console__focus" aria-label="Próximo encuentro">
+          <div>
+            <p className="ng-console__focus-eyebrow">En foco</p>
+            {nextEvent ? (
+              <>
+                <p className="ng-console__focus-title">{nextEvent.titulo}</p>
+                <p className="ng-console__focus-meta">
+                  {nextEvent.fecha}
+                  {nextEvent.hora ? ` · ${nextEvent.hora}` : ""}
+                  {nextEvent.lugar ? ` · ${nextEvent.lugar}` : ""}
+                </p>
+              </>
+            ) : (
+              <p className="ng-console__focus-empty">Todavía no hay un próximo encuentro cargado para esta unidad.</p>
+            )}
+          </div>
+          <span className="ng-console__focus-eyebrow">{eventosProximos.length} en agenda</span>
+        </section>
+
+        <div className="ng-console__grid">
+          <div className="ng-console__main">
+            <section className="ng-surface">
+              <header className="ng-surface__head">
+                <div className="ng-surface__head-copy">
+                  <p className="ng-surface__eyebrow"><FileText aria-hidden="true" /> Centro documental</p>
+                  <h2 className="ng-surface__title">Materiales de la unidad</h2>
+                  <p className="ng-surface__hint">Lectura clara, acceso rápido y gestión ordenada.</p>
+                </div>
+              </header>
+              <DocumentsList rama={rama} />
             </section>
 
-            <aside className="xl:col-span-4">
-              <section className="space-y-4 rounded-[26px] border border-border/70 bg-card/80 p-4 shadow-[0_14px_40px_-28px_hsla(0,0%,0%,0.4)] backdrop-blur sm:p-5">
-                <div className="rounded-[20px] border border-border/60 bg-background/70 p-4">
-                  <div className="mb-3 flex items-center gap-2">
-                    <Calendar className="h-5 w-5 text-primary" />
-                    <h2 className="text-base font-black tracking-[-0.02em]">
-                      Agenda de unidad
-                    </h2>
-                  </div>
-                  <div className="space-y-2">
-                    {ramaContent.reuniones.map((item: string) => (
-                      <div
-                        key={item}
-                        className="rounded-xl border border-border/60 bg-card/90 px-3 py-2 text-sm text-muted-foreground"
-                      >
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-[20px] border border-border/60 bg-background/70 p-4">
-                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                    Proximos eventos
-                  </p>
-                  {eventosProximos.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">
-                      Sin eventos proximos publicados.
-                    </p>
-                  ) : (
-                    <div className="space-y-3">
-                      {eventosProximos.slice(0, 3).map((evento, index) => (
-                        <div
-                          key={evento.id}
-                          className="rounded-2xl border border-border/70 bg-card/90 px-3.5 py-3 shadow-sm"
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <div>
-                              <p className="text-sm font-bold">{evento.titulo}</p>
-                              <p className="mt-1 text-xs text-muted-foreground">
-                                {evento.fecha} {evento.hora ? `- ${evento.hora}` : ""}
-                              </p>
-                              {evento.lugar && (
-                                <p className="mt-1 text-xs text-muted-foreground">
-                                  {evento.lugar}
-                                </p>
-                              )}
-                            </div>
-                            <Badge
-                              variant={index === 0 ? "default" : "outline"}
-                              className="shrink-0 rounded-full"
-                            >
-                              {index === 0 ? "Siguiente" : `#${index + 1}`}
-                            </Badge>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="rounded-[20px] border border-border/60 bg-background/70 p-4">
-                  <div className="mb-3 flex items-center gap-2">
-                    <Info className="h-5 w-5 text-primary" />
-                    <h2 className="text-base font-black tracking-[-0.02em]">
-                      Informacion interna
-                    </h2>
-                  </div>
-                  <ul className="space-y-2 text-sm text-muted-foreground">
-                    {ramaContent.info.map((item: string) => (
-                      <li
-                        key={item}
-                        className="rounded-xl border border-border/60 bg-card/90 px-3 py-2"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  {ramaContent.avisos.length > 0 && (
-                    <div className="mt-4 rounded-2xl border border-amber-300/60 bg-amber-50/80 p-3 dark:bg-amber-950/20">
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">
-                        Avisos rapidos
-                      </p>
-                      {ramaContent.avisos.slice(0, 2).map((aviso: string, idx: number) => (
-                        <p key={`${idx}-${aviso}`} className="mb-1 text-xs text-amber-800 dark:text-amber-200">
-                          [!] {aviso.substring(0, 90)}
-                        </p>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="rounded-[20px] border border-border/60 bg-background/70 p-4">
-                  <div className="mb-3 flex items-center gap-2">
-                    <Image className="h-5 w-5 text-primary" />
-                    <h2 className="text-base font-black tracking-[-0.02em]">Fotos</h2>
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    Proximamente: galeria privada por unidad con salidas,
-                    campamentos y actividades internas.
-                  </p>
-                </div>
-              </section>
-            </aside>
+            <RamaBroadcastChannel rama={rama} isRamaAdmin={isRamaAdmin} />
           </div>
 
-          <RamaBroadcastChannel rama={rama} isRamaAdmin={isRamaAdmin} />
+          <aside className="ng-console__side">
+            <section className="ng-console__block">
+              <h2 className="ng-console__block-title"><Calendar aria-hidden="true" /> Reuniones</h2>
+              <ul className="ng-console__list">
+                {ramaContent.reuniones.map((item: string) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
 
-          {isRamaAdmin && (
-            <div id="panel-admin-rama" className="space-y-4">
-              <div className="rounded-[22px] border border-emerald-200 bg-[linear-gradient(135deg,rgba(16,185,129,0.12),rgba(255,255,255,0.82))] p-4 shadow-sm dark:bg-[linear-gradient(135deg,rgba(16,185,129,0.14),rgba(17,24,39,0.86))]">
-                <h2 className="text-base font-black tracking-[-0.02em] text-emerald-900 dark:text-emerald-200">
-                  Panel de administracion de unidad
-                </h2>
-                <p className="mt-1 text-xs sm:text-sm text-emerald-700">
-                  Como educador/a de {config.titulo}, tienes control operativo
-                  de contenido, eventos y documentos de tu unidad.
-                </p>
-              </div>
-              <RamaAdminSection
-                ramaName={config.titulo}
-                rama={rama}
-                ramaContent={ramaContent}
-                eventos={eventos}
-                onSaveContent={handleSaveContent}
-                onAddEvent={handleAddEvent}
-                onUpdateEvent={handleUpdateEvent}
-                onDeleteEvent={handleDeleteEvent}
-              />
-            </div>
-          )}
+            <section className="ng-console__block">
+              <h2 className="ng-console__block-title"><Clock3 aria-hidden="true" /> Próximos eventos</h2>
+              {eventosProximos.length === 0 ? (
+                <p className="ng-surface__hint">Sin eventos próximos publicados.</p>
+              ) : (
+                <ul className="ng-console__list">
+                  {eventosProximos.slice(0, 3).map((evento) => (
+                    <li key={evento.id} className="ng-console__agenda-entry">
+                      <strong>{evento.titulo}</strong>
+                      <span>
+                        {evento.fecha}
+                        {evento.hora ? ` · ${evento.hora}` : ""}
+                        {evento.lugar ? ` · ${evento.lugar}` : ""}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
 
-          {isGlobalAdmin && !isRamaAdmin && (
-            <div id="panel-admin-documentos" className="space-y-4">
-              <div className="rounded-[22px] border border-amber-200 bg-amber-50/70 p-4 shadow-sm dark:border-amber-900 dark:bg-amber-950/20">
-                <h2 className="text-base font-black tracking-[-0.02em] text-amber-950 dark:text-amber-200">
-                  Gestión administrativa de documentos
-                </h2>
-                <p className="mt-1 text-xs text-amber-900/75 dark:text-amber-200/75">
-                  Como administrador o moderador puedes eliminar documentos de esta unidad.
-                </p>
-              </div>
-              <AdminDocuments ramaName={config.titulo} rama={rama} />
-            </div>
-          )}
+            <section className="ng-console__block">
+              <h2 className="ng-console__block-title"><Info aria-hidden="true" /> Información interna</h2>
+              <ul className="ng-console__list">
+                {ramaContent.info.map((item: string) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {ramaContent.avisos.length > 0 && (
+                <ul className="ng-console__list">
+                  {ramaContent.avisos.slice(0, 2).map((aviso: string, idx: number) => (
+                    <li key={`${idx}-${aviso}`}>
+                      <strong>Aviso: </strong>{aviso.substring(0, 90)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section className="ng-console__block">
+              <h2 className="ng-console__block-title"><Image aria-hidden="true" /> Fotos</h2>
+              <p className="ng-surface__hint">
+                Próximamente: galería privada por unidad con salidas, campamentos y actividades internas.
+              </p>
+            </section>
+          </aside>
         </div>
+
+        {isRamaAdmin && (
+          <div id="panel-admin-rama" className="space-y-5">
+            <div className="ng-console__admin">
+              <h2 className="ng-console__admin-title">Panel de administración de unidad</h2>
+              <p className="ng-console__admin-hint">
+                Como educador/a de {config.titulo}, tienes control operativo de contenido, eventos y documentos de tu unidad.
+              </p>
+            </div>
+            <RamaAdminSection
+              ramaName={config.titulo}
+              rama={rama}
+              ramaContent={ramaContent}
+              eventos={eventos}
+              onSaveContent={handleSaveContent}
+              onAddEvent={handleAddEvent}
+              onUpdateEvent={handleUpdateEvent}
+              onDeleteEvent={handleDeleteEvent}
+            />
+          </div>
+        )}
+
+        {isGlobalAdmin && !isRamaAdmin && (
+          <div id="panel-admin-documentos" className="space-y-5">
+            <div className="ng-console__admin">
+              <h2 className="ng-console__admin-title">Gestión administrativa de documentos</h2>
+              <p className="ng-console__admin-hint">
+                Como administrador o moderador puedes eliminar documentos de esta unidad.
+              </p>
+            </div>
+            <AdminDocuments ramaName={config.titulo} rama={rama} />
+          </div>
+        )}
       </section>
     </PageGridBackground>
   );

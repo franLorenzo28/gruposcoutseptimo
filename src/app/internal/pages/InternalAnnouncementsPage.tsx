@@ -17,30 +17,27 @@ export default function InternalAnnouncementsPage() {
   if (!session) return null;
 
   return (
-    <section className="ng-internal-announcements mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+    <section className="ng-internal-announcements mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       <InternalPageHeader
         eyebrow="Canal interno"
         title="Anuncios y difusión"
         description="Consulta avisos oficiales de tu unidad y, si eres educador/a, publica comunicaciones operativas desde un solo lugar."
         meta={
           <div className="flex flex-wrap gap-2">
-            <Badge variant="outline" className="rounded-full bg-background/80">
-              Rama activa: {ramaConfig[activeRama].titulo}
-            </Badge>
-            <Badge variant="outline" className="rounded-full bg-background/80">
-              Modo: {canAdminActiveRama ? "publicación" : "lectura"}
-            </Badge>
+            <Badge variant="outline">Unidad: {ramaConfig[activeRama].titulo}</Badge>
+            <Badge variant="outline">Modo: {canAdminActiveRama ? "publicación" : "lectura"}</Badge>
           </div>
         }
       />
 
-      <div className="ng-internal-filter-tabs flex flex-wrap gap-2">
+      <div className="ng-internal-filter-tabs flex flex-wrap gap-2" role="tablist" aria-label="Seleccionar unidad">
         {allowedRamas.map((rama) => (
           <Button
             key={rama}
             type="button"
+            role="tab"
+            aria-pressed={activeRama === rama}
             variant={activeRama === rama ? "default" : "outline"}
-            className="rounded-full"
             onClick={() => setActiveRama(rama)}
           >
             {ramaConfig[rama].titulo}

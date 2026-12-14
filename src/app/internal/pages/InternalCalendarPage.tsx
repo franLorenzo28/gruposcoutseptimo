@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { InternalPageHeader } from "@/app/internal/components/InternalPageHeader";
 import { AdminEvents } from "@/components/miembros/AdminEvents";
 import { useMemberAuth } from "@/context/MemberAuthContext";
+import { cn } from "@/lib/utils";
 import {
   getUpcomingRamaEvents,
   ramaConfig,
@@ -74,13 +74,14 @@ export default function InternalCalendarPage() {
         }
       />
 
-      <div className="ng-internal-filter-tabs flex flex-wrap gap-2">
+      <div className="ng-internal-filter-tabs flex flex-wrap gap-2" role="tablist" aria-label="Seleccionar unidad">
         {allowedRamas.map((rama) => (
           <Button
             key={rama}
             type="button"
+            role="tab"
+            aria-pressed={activeRama === rama}
             variant={activeRama === rama ? "default" : "outline"}
-            className="rounded-full"
             onClick={() => setActiveRama(rama)}
           >
             {ramaConfig[rama].titulo}
@@ -88,48 +89,50 @@ export default function InternalCalendarPage() {
         ))}
       </div>
 
-      <div className="ng-internal-calendar-layout grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
-        <Card className="border-border/70 bg-card/85 shadow-sm">
-          <CardContent className="space-y-4 p-5">
-            <div className="flex items-center gap-2">
-              <CalendarDays className="h-5 w-5 text-primary" />
-              <h2 className="text-lg font-bold">Vista rápida</h2>
-            </div>
-            {sortedEvents.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-border/70 bg-background/70 p-4 text-sm text-muted-foreground">
-                No hay eventos cargados para esta unidad.
+      <div className="ng-internal-calendar-layout grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
+        <div className="ng-surface">
+          <header className="ng-surface__head">
+            <div className="ng-surface__head-copy">
+              <p className="ng-surface__eyebrow"><CalendarDays aria-hidden="true" /> Agenda de la unidad</p>
+              <h2 className="ng-surface__title">Encuentros de {ramaConfig[activeRama].titulo}</h2>
+              <p className="ng-surface__hint">
+                {upcomingEvents.length > 0
+                  ? `${upcomingEvents.length} encuentro${upcomingEvents.length === 1 ? "" : "s"} por venir en esta unidad.`
+                  : "Aún no hay encuentros próximos cargados para esta unidad."}
               </p>
-            ) : (
-              <div className="space-y-3">
-                {sortedEvents.map((event) => (
-                  <article key={event.id} className="rounded-2xl border border-border/70 bg-background/80 p-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-bold">{event.titulo}</p>
-                        <p className="mt-1 inline-flex items-center gap-2 text-xs text-muted-foreground">
-                          <Clock3 className="h-3.5 w-3.5" />
-                          {event.fecha} {event.hora ? `- ${event.hora}` : ""}
-                        </p>
+            </div>
+          </header>
+          {sortedEvents.length === 0 ? (
+            <p className="ng-surface__state">No hay eventos cargados para esta unidad.</p>
+          ) : (
+            <ol className="ng-schedule">
+              {sortedEvents.map((event) => {
+                const isNext = upcomingEvents.some((item) => item.id === event.id);
+                return (
+                  <li key={event.id} className={cn("ng-schedule__entry", isNext && "ng-schedule__entry--next")}>
+                    <span className="ng-schedule__date">{event.fecha}</span>
+                    <div>
+                      <p className="ng-schedule__title">{event.titulo}</p>
+                      <p className="ng-schedule__meta">
+                        <Clock3 aria-hidden="true" />
+                        {event.fecha}{event.hora ? ` · ${event.hora}` : ""}
                         {event.lugar ? (
-                          <p className="mt-1 inline-flex items-center gap-2 text-xs text-muted-foreground">
-                            <MapPin className="h-3.5 w-3.5" />
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <MapPin aria-hidden="true" />
                             {event.lugar}
-                          </p>
+                          </>
                         ) : null}
-                      </div>
-                      <Badge variant={upcomingEvents.some((item) => item.id === event.id) ? "default" : "secondary"}>
-                        {upcomingEvents.some((item) => item.id === event.id) ? "Próximo" : "Histórico"}
-                      </Badge>
+                      </p>
+                      {event.descripcion ? <p className="ng-schedule__body">{event.descripcion}</p> : null}
                     </div>
-                    {event.descripcion ? (
-                      <p className="mt-3 text-sm text-muted-foreground">{event.descripcion}</p>
-                    ) : null}
-                  </article>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                    <span className="ng-schedule__badge">{isNext ? "Próximo" : "Histórico"}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </div>
 
         {canAdminActiveRama ? (
           <AdminEvents
@@ -140,14 +143,17 @@ export default function InternalCalendarPage() {
             onDeleteEvent={handleDeleteEvent}
           />
         ) : (
-          <Card className="border-border/70 bg-card/85 shadow-sm">
-            <CardContent className="space-y-3 p-5">
-              <h2 className="text-lg font-bold">Permisos de edición</h2>
-              <p className="text-sm text-muted-foreground">
-                Tu perfil actual tiene acceso de lectura para la agenda de {ramaConfig[activeRama].titulo}. Si necesitas editar eventos, esa acción queda reservada al equipo educativo habilitado.
-              </p>
-            </CardContent>
-          </Card>
+          <div className="ng-surface">
+            <header className="ng-surface__head">
+              <div className="ng-surface__head-copy">
+                <p className="ng-surface__eyebrow">Permisos de edición</p>
+                <h2 className="ng-surface__title">Agenda en modo lectura</h2>
+              </div>
+            </header>
+            <p className="ng-surface__hint">
+              Tu perfil tiene acceso de lectura para la agenda de {ramaConfig[activeRama].titulo}. La edición de eventos queda reservada al equipo educativo habilitado.
+            </p>
+          </div>
         )}
       </div>
     </section>
