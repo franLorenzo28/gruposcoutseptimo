@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, FileText, Loader2, Trash2, Upload } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,7 @@ export function InternalResourceCollection({ title, description, category }: Pro
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [failedDownload, setFailedDownload] = useState<Documento | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const uploadInputRef = useRef<HTMLInputElement | null>(null);
   const localBackend = isLocalBackend();
   const allowedRamas = session?.allowedRamas?.length ? session.allowedRamas : session ? [session.rama] : [];
   const canPublish = !!session?.isRamaAdmin && allowedRamas.includes(activeRama);
@@ -122,8 +123,11 @@ export function InternalResourceCollection({ title, description, category }: Pro
           <p className="ng-desk__hint">PDF, documentos, imágenes o ZIP. Máximo 50 MB por archivo.</p>
         </div>
         <div className="ng-desk__input">
-          <input id={`resource-upload-${category}`} type="file" multiple disabled={busy} onChange={(event) => void handleUpload(event)}
-            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,.txt,.csv,.zip" />
+          <input ref={uploadInputRef} id={`resource-upload-${category}`} type="file" multiple disabled={busy} onChange={(event) => void handleUpload(event)}
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,.txt,.csv,.zip" className="sr-only" />
+          <Button type="button" variant="outline" onClick={() => uploadInputRef.current?.click()} disabled={busy}>
+            Elegir archivos
+          </Button>
         </div>
         {busy && <p role="status" className="ng-desk__status"><Upload aria-hidden="true" />Guardando archivos…</p>}
       </div>}

@@ -397,6 +397,9 @@
 .ng-gallery-album:disabled { opacity: 0.55; }
 .ng-gallery-no-albums { padding: 1rem 0; color: var(--ng-muted); font-size: 0.82rem; line-height: 1.55; }
 .ng-gallery-wall { grid-column: 2; grid-row: 2; min-height: 15rem; }
+.ng-gallery-admin, .ng-gallery-albums, .ng-gallery-wall { min-width: 0; }
+.ng-gallery-album-list { max-width: 100%; }
+.ng-gallery-photo-grid { min-width: 0; }
 .ng-gallery-photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(5rem, 10vw, 9rem); gap: 0.45rem; }
 .ng-gallery-photo { position: relative; grid-column: span 4; grid-row: span 2; min-width: 0; padding: 0; overflow: hidden; border: 0; background: var(--ng-paper-2); cursor: zoom-in; }
 .ng-gallery-photo:nth-child(7n + 1), .ng-gallery-photo:nth-child(7n + 5) { grid-column: span 6; grid-row: span 3; }

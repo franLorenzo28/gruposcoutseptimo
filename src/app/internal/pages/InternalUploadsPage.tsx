@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, FileText, Loader2, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,7 @@ export default function InternalUploadsPage() {
   const [failedDownload, setFailedDownload] = useState<PppFile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const localBackend = isLocalBackend();
+  const uploadInputRef = useRef<HTMLInputElement | null>(null);
 
   const refresh = useCallback(async () => {
     if (localBackend || availableRamas.length === 0) return;
@@ -106,8 +107,11 @@ export default function InternalUploadsPage() {
         <p className="ng-desk__hint">PDF o imágenes JPG, PNG y WebP. Máximo 20 MB por archivo. Solo tú y los educadores autorizados de tu unidad pueden verlos.</p>
       </div>
       <div className="ng-desk__input">
-        <input id="ppp-upload" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" disabled={busy}
-          onChange={(event) => void handleUpload(event)} />
+        <input ref={uploadInputRef} id="ppp-upload" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" disabled={busy}
+          onChange={(event) => void handleUpload(event)} className="sr-only" />
+        <Button type="button" variant="outline" onClick={() => uploadInputRef.current?.click()} disabled={busy}>
+          Elegir archivos
+        </Button>
       </div>
     </div>}
 
